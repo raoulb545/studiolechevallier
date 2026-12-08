@@ -495,16 +495,21 @@ window.STUDIO_PROJECTS = [
   },
   {
     id: "louvet-positioning-campaign",
-    title: "Louvet & Partners — Campaña de Posicionamiento",
+    title: "Louvet & Partners — Campaña & Brand Consulting",
     category: "marketing",
-    source: "Louvet & Partners · LinkedIn & IG",
+    source: "Louvet & Partners · 9 Piezas",
     artstationUrl: "",
     image: "assets/louvet/louvet-1.webp",
-    gallery: [
-      "assets/louvet/louvet-1.webp",
-      "assets/louvet/louvet-2.webp",
-      "assets/louvet/louvet-3.webp",
-      "assets/louvet/louvet-4.webp"
+    mediaGallery: [
+      { type: "image", src: "assets/louvet/louvet-1.webp", label: "Positioning 1" },
+      { type: "image", src: "assets/louvet/louvet-2.webp", label: "Positioning 2" },
+      { type: "image", src: "assets/louvet/louvet-3.webp", label: "Positioning 3" },
+      { type: "image", src: "assets/louvet/louvet-4.webp", label: "Positioning 4" },
+      { type: "image", src: "assets/louvet/louvet-5.jpg", label: "Report Cover" },
+      { type: "image", src: "assets/louvet/louvet-6.jpg", label: "KPIs Overview" },
+      { type: "image", src: "assets/louvet/louvet-7.jpg", label: "Insights" },
+      { type: "image", src: "assets/louvet/louvet-8.jpg", label: "Optimización" },
+      { type: "image", src: "assets/louvet/louvet-9.jpg", label: "Cierre" }
     ],
     videos: [],
     tools: ["Canva", "Social Media", "Dirección de Arte"],
@@ -529,16 +534,19 @@ window.STUDIO_PROJECTS = [
     id: "american-inn-social-media",
     title: "American Inn Hotel & Suites — Estrategia Instagram",
     category: "marketing",
-    source: "Louvet & Partners · 6 Piezas",
+    source: "Louvet & Partners · 9 Piezas",
     artstationUrl: "",
     image: "assets/louvet/american-inn-1.webp",
-    gallery: [
-      "assets/louvet/american-inn-1.webp",
-      "assets/louvet/american-inn-2.webp",
-      "assets/louvet/american-inn-3.webp",
-      "assets/louvet/american-inn-4.webp",
-      "assets/louvet/american-inn-5.webp",
-      "assets/louvet/american-inn-6.webp"
+    mediaGallery: [
+      { type: "image", src: "assets/louvet/american-inn-1.webp", label: "Alberca" },
+      { type: "image", src: "assets/louvet/american-inn-2.webp", label: "Reserva" },
+      { type: "image", src: "assets/louvet/american-inn-3.webp", label: "Lifestyle" },
+      { type: "image", src: "assets/louvet/american-inn-4.webp", label: "Habitaciones" },
+      { type: "image", src: "assets/louvet/american-inn-5.webp", label: "Acceso" },
+      { type: "image", src: "assets/louvet/american-inn-6.webp", label: "Detalle" },
+      { type: "image", src: "assets/louvet/american-inn-10.jpg", label: "Polaroid" },
+      { type: "image", src: "assets/louvet/american-inn-11.jpg", label: "Desayuno" },
+      { type: "image", src: "assets/louvet/american-inn-12.jpg", label: "Editorial" }
     ],
     videos: [],
     tools: ["Canva", "Instagram", "Hospitality Marketing"],
@@ -563,10 +571,19 @@ window.STUDIO_PROJECTS = [
     id: "alejandra-ramos-brand-guidelines",
     title: "Alejandra Ramos — Brand Guidelines & Paleta",
     category: "marketing",
-    source: "Louvet & Partners · Brand Book",
+    source: "Louvet & Partners · 8 Láminas",
     artstationUrl: "",
     image: "assets/louvet/alejandra-ramos-1.webp",
-    gallery: ["assets/louvet/alejandra-ramos-1.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/louvet/alejandra-ramos-1.webp", label: "Paleta Color" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-2.jpg", label: "Portada" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-3.jpg", label: "Firma" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-4.jpg", label: "Servicios" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-5.jpg", label: "Diferenciadores" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-6.jpg", label: "Equipo" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-7.jpg", label: "Fundadora" },
+      { type: "image", src: "assets/louvet/alejandra-ramos-8.jpg", label: "Cierre" }
+    ],
     videos: [],
     tools: ["Canva", "Brand Guidelines", "Color Systems"],
     es: {
