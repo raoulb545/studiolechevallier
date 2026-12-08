@@ -15,6 +15,20 @@ define('SLC_TOKEN_OPTION', 'slc_github_deploy_token');
 define('SLC_DEPLOY_LOG_OPTION', 'slc_github_last_deploy');
 
 /**
+ * Always render Studio Le Chevallier's index.php on the public frontend,
+ * preventing legacy page builders (e.g. Elementor) from hijacking template_include.
+ */
+add_filter('template_include', function ($template) {
+    if (!is_admin()) {
+        $slc_index = get_template_directory() . '/index.php';
+        if (file_exists($slc_index)) {
+            return $slc_index;
+        }
+    }
+    return $template;
+}, PHP_INT_MAX);
+
+/**
  * Ensure a cryptographically strong deploy token exists in WP options (never in Git).
  */
 function slc_get_or_create_deploy_token() {
