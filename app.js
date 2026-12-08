@@ -71,20 +71,34 @@
 
       aboutEyebrow: "PERFIL PROFESIONAL",
       aboutTitle: "Arte técnico con visión comercial",
-      aboutLead: "Licenciado en Artes Digitales enfocado en unir el detalle técnico del rigging y la animación con estrategias visuales claras para comunicar y vender.",
-      aboutP1: "Desde sistemas de rigging mecánico y orgánico en Maya hasta proyectos narrativos en 2D, logos animados y campañas digitales en agencia, disfruto construir piezas que no solo se ven bien, sino que funcionan de verdad en producción.",
-      aboutP2: "Actualmente disponible para proyectos freelance internacionales, colaboraciones con agencias y posiciones de tiempo completo o contrato como Rigging / Technical Artist o Diseñador Visual.",
-      exp1Role: "Pasantías en Diseño & Marketing Digital",
-      exp1Place: "Louvet & Partners · Agencia Franco-Mexicana",
-      exp1Tag: "Marketing & Motion",
-      exp2Role: "Rigging & Technical Artist Independiente",
-      exp2Place: "Studio Le Chevallier · Puebla, MX",
-      exp2Tag: "3D / 2D / Freelance",
-      exp3Role: "Licenciatura en Artes Digitales",
-      exp3Place: "Especialidad en Animación y Rigging",
-      exp3Tag: "Formación",
+      aboutLead: "Licenciado en Arte Digital por el Tecnológico de Monterrey con Especialidad en Rigging (Coco School) y certificación INSIDE LVMH.",
+      aboutP1: "Desde sistemas de rigging mecánico, facial y orgánico en Maya y Blender hasta animación 2D, videojuegos, diseño web (Save Democracy AL) y campañas de marca en agencia (Louvet & Partners), combino rigor técnico con sensibilidad creativa.",
+      aboutP2: "Además colaboro desde hace más de 10 años como columnista en la revista La Llave de Pandora («Crónicas de un Universitario»). Disponible para proyectos freelance internacionales, estudios de animación/videojuegos y agencias.",
+      exp1Role: "Auxiliar de Diseño Gráfico & Motion",
+      exp1Place: "Louvet & Partners · Monterrey (Remoto)",
+      exp1Tag: "Jun – Sept 2026",
+      exp2Role: "Encargado de Diseño y Página Web",
+      exp2Place: "Save Democracy AL · México",
+      exp2Tag: "2023 – Actualidad",
+      exp3Role: "Rigging & Technical Artist Independiente",
+      exp3Place: "Studio Le Chevallier · Puebla, MX",
+      exp3Tag: "3D / 2D / Freelance",
+      exp4Role: "Columnista — «Crónicas de un Universitario»",
+      exp4Place: "Revista La Llave de Pandora",
+      exp4Link: "Leer columna ↗",
+      exp4Tag: "2014 – Actualidad",
+      exp5Role: "Lic. en Arte Digital + Especialidad en Rigging",
+      exp5Place: "Tecnológico de Monterrey (2022–2026) · Coco School (2025)",
+      exp5Tag: "Formación",
       stackTitle1: "Software & Pipeline",
       stackTitle2: "Especialidades",
+      stackTitleCerts: "Certificaciones Verificadas",
+      cert1Meta: "LVMH · Creation & Branding, Retail & Client Experience · Nov 2026",
+      cert2Title: "Fundamentos Personales para el Liderazgo",
+      cert2Meta: "Tecnológico de Monterrey · Jun 2026",
+      certVerify: "Ver ↗",
+      stackTitleLangs: "Idiomas",
+      languages: ["Español · Nativo", "Inglés · C1 Avanzado"],
       stackTitle3: "Modalidades de trabajo",
       modalities: ["Freelance por proyecto", "Contrato por producción", "Tiempo completo (Remoto / Híbrido)"],
 
@@ -191,20 +205,34 @@
 
       aboutEyebrow: "ARTIST PROFILE",
       aboutTitle: "Technical craft meets commercial clarity",
-      aboutLead: "Bachelor's Degree in Digital Arts bridging technical rigging and animation with practical visual marketing.",
-      aboutP1: "From mechanical and creature rigs in Maya to narrative 2D animation, animated brand marks, and agency campaigns, I build work that looks striking and performs cleanly in real production pipelines.",
-      aboutP2: "Currently open to international freelance projects, agency collaborations, and full-time or contract roles as a Rigging / Technical Artist or Visual Designer.",
-      exp1Role: "Digital Design & Marketing Intern",
-      exp1Place: "Louvet & Partners · Franco-Mexican Agency",
-      exp1Tag: "Marketing & Motion",
-      exp2Role: "Independent Rigging & Technical Artist",
-      exp2Place: "Studio Le Chevallier · Puebla, MX",
-      exp2Tag: "3D / 2D / Freelance",
-      exp3Role: "Bachelor's Degree in Digital Arts",
-      exp3Place: "Focus on Animation & Technical Rigging",
-      exp3Tag: "Education",
+      aboutLead: "Bachelor's Degree in Digital Arts from Tecnológico de Monterrey, Rigging Specialization (Coco School), and INSIDE LVMH Certificate holder.",
+      aboutP1: "From mechanical, facial, and creature rigs in Maya and Blender to 2D animation, indie games, web design (Save Democracy AL), and agency brand campaigns (Louvet & Partners), I build creative work engineered for real production pipelines.",
+      aboutP2: "Also a long-standing columnist for La Llave de Pandora magazine (“Crónicas de un Universitario”). Open to international freelance projects, studio roles in animation/games, and agency collaborations.",
+      exp1Role: "Graphic Design & Motion Assistant",
+      exp1Place: "Louvet & Partners · Monterrey (Remote)",
+      exp1Tag: "Jun – Sep 2026",
+      exp2Role: "Web & Visual Design Lead",
+      exp2Place: "Save Democracy AL · Mexico",
+      exp2Tag: "2023 – Present",
+      exp3Role: "Independent Rigging & Technical Artist",
+      exp3Place: "Studio Le Chevallier · Puebla, MX",
+      exp3Tag: "3D / 2D / Freelance",
+      exp4Role: "Columnist — “Crónicas de un Universitario”",
+      exp4Place: "La Llave de Pandora Magazine",
+      exp4Link: "Read column ↗",
+      exp4Tag: "2014 – Present",
+      exp5Role: "B.A. in Digital Arts + Rigging Specialization",
+      exp5Place: "Tecnológico de Monterrey (2022–2026) · Coco School (2025)",
+      exp5Tag: "Education",
       stackTitle1: "Software & Pipeline",
       stackTitle2: "Core Skills",
+      stackTitleCerts: "Verified Certifications",
+      cert1Meta: "LVMH · Creation & Branding, Retail & Client Experience · Nov 2026",
+      cert2Title: "Personal Foundations for Leadership",
+      cert2Meta: "Tecnológico de Monterrey · Jun 2026",
+      certVerify: "Verify ↗",
+      stackTitleLangs: "Languages",
+      languages: ["Spanish · Native", "English · C1 Advanced"],
       stackTitle3: "Availability",
       modalities: ["Project-based Freelance", "Production Contracts", "Full-time (Remote / Hybrid)"],
 
@@ -448,9 +476,27 @@
     setText("[data-i18n='exp3Role']", t.exp3Role);
     setText("[data-i18n='exp3Place']", t.exp3Place);
     setText("[data-i18n='exp3Tag']", t.exp3Tag);
+    setText("[data-i18n='exp4Role']", t.exp4Role);
+    setText("[data-i18n='exp4Place']", t.exp4Place);
+    setText("[data-i18n='exp4Link']", t.exp4Link);
+    setText("[data-i18n='exp4Tag']", t.exp4Tag);
+    setText("[data-i18n='exp5Role']", t.exp5Role);
+    setText("[data-i18n='exp5Place']", t.exp5Place);
+    setText("[data-i18n='exp5Tag']", t.exp5Tag);
     setText("[data-i18n='stackTitle1']", t.stackTitle1);
     setText("[data-i18n='stackTitle2']", t.stackTitle2);
+    setText("[data-i18n='stackTitleCerts']", t.stackTitleCerts);
+    setText("[data-i18n='cert1Meta']", t.cert1Meta);
+    setText("[data-i18n='cert2Title']", t.cert2Title);
+    setText("[data-i18n='cert2Meta']", t.cert2Meta);
+    setText("[data-i18n='certVerify']", t.certVerify);
+    setText("[data-i18n='stackTitleLangs']", t.stackTitleLangs);
     setText("[data-i18n='stackTitle3']", t.stackTitle3);
+
+    const langWrap = document.getElementById("languages-tags");
+    if (langWrap) {
+      langWrap.innerHTML = t.languages.map((l) => `<span class="stack-tag">${l}</span>`).join("");
+    }
 
     const modWrap = document.getElementById("modalities-tags");
     if (modWrap) {
