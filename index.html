@@ -23,6 +23,7 @@
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#articulos" data-i18n="navArticles">Artículos</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
       </nav>
 
@@ -61,6 +62,7 @@
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#articulos" data-i18n="navArticles">Artículos</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
         <a href="#contacto" data-i18n="navCta">Contactar</a>
         <div class="mobile-social-row">
@@ -389,6 +391,35 @@
       </div>
     </section>
 
+    <!-- Editorial Articles (La Llave de Pandora) -->
+    <section id="articulos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="articlesEyebrow">COLUMNA EDITORIAL · REVISTA LA LLAVE DE PANDORA</p>
+            <h2 class="section-title" data-i18n="articlesTitle">Crónicas de un Universitario</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="articlesSubtitle">
+            Mi columna recurrente en la revista cultural La Llave de Pandora: 33 artículos publicados donde comparto anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.
+          </p>
+        </div>
+
+        <div class="articles-toolbar">
+          <div id="articles-filters" class="articles-filters" role="group" aria-label="Filtrar por año"></div>
+          <div class="articles-ext-links">
+            <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesColBtn">Ver columna oficial ↗</a>
+            <a href="https://lallavedepandora.com/2018/06/26/raoul-le-chevallier-jimenez/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesAuthorBtn">Perfil de autor ↗</a>
+          </div>
+        </div>
+
+        <div id="articles-grid" class="articles-grid"></div>
+
+        <div id="articles-footer" class="articles-footer">
+          <button type="button" id="articles-toggle-btn" class="btn btn-secondary"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contacto" class="section contact-section">
       <div class="contact-backdrop" aria-hidden="true">
@@ -538,6 +569,7 @@
   </div>
 
   <script src="projects-data.js"></script>
+  <script src="articles-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

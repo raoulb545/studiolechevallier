@@ -7,6 +7,7 @@
       navWork: "Portafolio",
       navServices: "Servicios",
       navAbout: "Perfil",
+      navArticles: "Artículos",
       navCv: "CV",
       navCta: "Contactar",
 
@@ -102,6 +103,16 @@
       stackTitle3: "Modalidades de trabajo",
       modalities: ["Freelance por proyecto", "Contrato por producción", "Tiempo completo (Remoto / Híbrido)"],
 
+      articlesEyebrow: "COLUMNA EDITORIAL · REVISTA LA LLAVE DE PANDORA",
+      articlesTitle: "Crónicas de un Universitario",
+      articlesSubtitle: "Mi columna recurrente en la revista cultural La Llave de Pandora: 33 artículos publicados donde comparto anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.",
+      articlesColBtn: "Ver columna oficial ↗",
+      articlesAuthorBtn: "Perfil de autor ↗",
+      articlesAllFilter: "Todos",
+      articlesReadCta: "Leer artículo ↗",
+      articlesShowAll: "Explorar los {n} artículos ↓",
+      articlesShowLess: "Mostrar los 6 más recientes ↑",
+
       contactEyebrow: "CONTACTO DIRECTO",
       contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
       contactDesc: "Cuéntame qué necesitas producir —un rig, una animación, un logo animado, una campaña de marca o sumar talento a tu estudio— y te respondo directo a tu correo.",
@@ -141,6 +152,7 @@
       navWork: "Portfolio",
       navServices: "Services",
       navAbout: "Profile",
+      navArticles: "Writing",
       navCv: "Resume",
       navCta: "Contact",
 
@@ -235,6 +247,16 @@
       languages: ["Spanish · Native", "English · C1 Advanced"],
       stackTitle3: "Availability",
       modalities: ["Project-based Freelance", "Production Contracts", "Full-time (Remote / Hybrid)"],
+
+      articlesEyebrow: "EDITORIAL COLUMN · LA LLAVE DE PANDORA MAGAZINE",
+      articlesTitle: "Crónicas de un Universitario",
+      articlesSubtitle: "My recurring Spanish-language column for cultural magazine La Llave de Pandora: 33 published essays sharing stories, humor, and reflections on university life, studying animation, and creative growth.",
+      articlesColBtn: "Official column ↗",
+      articlesAuthorBtn: "Author profile ↗",
+      articlesAllFilter: "All",
+      articlesReadCta: "Read article ↗",
+      articlesShowAll: "Explore all {n} articles ↓",
+      articlesShowLess: "Show 6 latest ↑",
 
       contactEyebrow: "DIRECT INQUIRY",
       contactTitle: "Have a project, studio role, or campaign in mind?",
@@ -379,8 +401,12 @@
     lang: "es",
     activeCategory: null, // Starts clean: carousel + 5 category cards; drawer opens on click or search
     query: "",
-    activeProjectId: null
+    activeProjectId: null,
+    articlesYear: "all",
+    articlesExpanded: false
   };
+
+  const articles = Array.isArray(window.STUDIO_ARTICLES) ? window.STUDIO_ARTICLES : [];
 
   const slcConfig = window.SLC_CONFIG || {};
   const assetBase = slcConfig.assetBase || "";
@@ -411,6 +437,7 @@
     setText("[data-i18n='navWork']", t.navWork);
     setText("[data-i18n='navServices']", t.navServices);
     setText("[data-i18n='navAbout']", t.navAbout);
+    setText("[data-i18n='navArticles']", t.navArticles);
     setText("[data-i18n='navCv']", t.navCv);
     setText("[data-i18n='navCta']", t.navCta);
     setText("[data-i18n='cvModalTitle']", t.cvModalTitle);
@@ -503,6 +530,12 @@
       modWrap.innerHTML = t.modalities.map((m) => `<span class="stack-tag">${m}</span>`).join("");
     }
 
+    setText("[data-i18n='articlesEyebrow']", t.articlesEyebrow);
+    setText("[data-i18n='articlesTitle']", t.articlesTitle);
+    setText("[data-i18n='articlesSubtitle']", t.articlesSubtitle);
+    setText("[data-i18n='articlesColBtn']", t.articlesColBtn);
+    setText("[data-i18n='articlesAuthorBtn']", t.articlesAuthorBtn);
+
     setText("[data-i18n='contactEyebrow']", t.contactEyebrow);
     setText("[data-i18n='contactTitle']", t.contactTitle);
     setText("[data-i18n='contactDesc']", t.contactDesc);
@@ -530,7 +563,94 @@
     renderPreviewCarousel();
     renderCategoryCards();
     renderCategoryDrawer();
+    renderArticles();
     if (state.activeProjectId) openModal(state.activeProjectId);
+  }
+
+  function formatArticleDate(isoDate) {
+    if (!isoDate) return "";
+    const [y, m] = isoDate.split("-");
+    const monthsEs = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const idx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+    return `${(state.lang === "es" ? monthsEs : monthsEn)[idx]} ${y}`;
+  }
+
+  function renderArticles() {
+    const grid = document.getElementById("articles-grid");
+    const filtersEl = document.getElementById("articles-filters");
+    const footerEl = document.getElementById("articles-footer");
+    const toggleBtn = document.getElementById("articles-toggle-btn");
+    if (!grid || !articles.length) return;
+
+    const t = I18N[state.lang];
+    const years = Array.from(new Set(articles.map((a) => a.year))).sort((a, b) => b - a);
+
+    if (filtersEl) {
+      const pills = [
+        { key: "all", label: `${t.articlesAllFilter} (${articles.length})` },
+        ...years.map((y) => ({ key: String(y), label: `${y}` }))
+      ];
+      filtersEl.innerHTML = pills
+        .map(
+          (p) =>
+            `<button type="button" class="article-filter-pill ${state.articlesYear === p.key ? "active" : ""}" data-art-year="${p.key}">${p.label}</button>`
+        )
+        .join("");
+
+      filtersEl.querySelectorAll("[data-art-year]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.articlesYear = btn.dataset.artYear;
+          state.articlesExpanded = state.articlesYear !== "all";
+          renderArticles();
+        });
+      });
+    }
+
+    const filtered = state.articlesYear === "all"
+      ? articles
+      : articles.filter((a) => String(a.year) === state.articlesYear);
+
+    const visible = state.articlesExpanded ? filtered : filtered.slice(0, 6);
+
+    grid.innerHTML = visible
+      .map(
+        (a) => `
+          <a href="${a.url}" target="_blank" rel="noopener" class="article-card">
+            <div class="article-thumb">
+              ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+              <span class="article-date-pill">${formatArticleDate(a.date)}</span>
+            </div>
+            <div class="article-body">
+              <h3 class="article-title">${a.title}</h3>
+              <p class="article-excerpt">${a.excerpt}</p>
+              <span class="article-cta">
+                <span>La Llave de Pandora</span>
+                <span>${t.articlesReadCta}</span>
+              </span>
+            </div>
+          </a>
+        `
+      )
+      .join("");
+
+    if (footerEl && toggleBtn) {
+      if (state.articlesYear === "all" && filtered.length > 6) {
+        footerEl.style.display = "flex";
+        toggleBtn.textContent = state.articlesExpanded
+          ? t.articlesShowLess
+          : t.articlesShowAll.replace("{n}", String(filtered.length));
+        toggleBtn.onclick = () => {
+          state.articlesExpanded = !state.articlesExpanded;
+          renderArticles();
+          if (!state.articlesExpanded) {
+            document.getElementById("articulos").scrollIntoView({ behavior: "smooth" });
+          }
+        };
+      } else {
+        footerEl.style.display = "none";
+      }
+    }
   }
 
   function renderList(id, items) {
