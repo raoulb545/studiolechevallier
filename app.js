@@ -652,6 +652,9 @@
 
     const modalImg = document.getElementById("modal-img");
     const modalVideo = document.getElementById("modal-video");
+    const modalYoutube = document.getElementById("modal-youtube");
+    const modalPrevBtn = document.getElementById("modal-prev-btn");
+    const modalNextBtn = document.getElementById("modal-next-btn");
     const canvaSlot = document.getElementById("modal-canva-slot");
     const galleryEl = document.getElementById("modal-gallery");
 
@@ -660,13 +663,28 @@
         modalVideo.pause();
         modalVideo.removeAttribute("src");
         modalVideo.style.display = "none";
+        if (modalYoutube) {
+          modalYoutube.src = "";
+          modalYoutube.style.display = "none";
+        }
         modalImg.style.display = "none";
         canvaSlot.style.display = "flex";
         document.getElementById("modal-canva-heading").textContent = project.title;
         return;
       }
       canvaSlot.style.display = "none";
-      if (item.type === "video") {
+      if (item.type === "youtube" && modalYoutube) {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.style.display = "none";
+        modalImg.style.display = "none";
+        modalYoutube.style.display = "block";
+        modalYoutube.src = `https://www.youtube-nocookie.com/embed/${item.videoId}?rel=0`;
+      } else if (item.type === "video") {
+        if (modalYoutube) {
+          modalYoutube.src = "";
+          modalYoutube.style.display = "none";
+        }
         modalImg.style.display = "none";
         modalVideo.style.display = "block";
         modalVideo.poster = item.poster || project.image || "";
@@ -677,6 +695,10 @@
         modalVideo.pause();
         modalVideo.removeAttribute("src");
         modalVideo.style.display = "none";
+        if (modalYoutube) {
+          modalYoutube.src = "";
+          modalYoutube.style.display = "none";
+        }
         modalImg.style.display = "block";
         modalImg.src = item.src;
         modalImg.alt = item.label || project.title;
@@ -692,19 +714,45 @@
       mediaItems = [{ type: "image", src: project.image, label: project.title }];
     }
 
+    let currentIdx = 0;
+    function selectSlide(idx) {
+      if (!mediaItems.length) return;
+      currentIdx = (idx + mediaItems.length) % mediaItems.length;
+      showMediaItem(mediaItems[currentIdx]);
+      galleryEl.querySelectorAll(".modal-gallery-thumb").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.galleryIdx) === currentIdx);
+      });
+      const activeThumb = galleryEl.querySelector(`.modal-gallery-thumb[data-gallery-idx="${currentIdx}"]`);
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
+    }
+
+    state.selectModalSlide = selectSlide;
+    state.getModalSlideIdx = () => currentIdx;
+
     showMediaItem(mediaItems[0] || null);
 
     if (mediaItems.length > 1) {
+      if (modalPrevBtn) {
+        modalPrevBtn.style.display = "grid";
+        modalPrevBtn.onclick = () => selectSlide(currentIdx - 1);
+      }
+      if (modalNextBtn) {
+        modalNextBtn.style.display = "grid";
+        modalNextBtn.onclick = () => selectSlide(currentIdx + 1);
+      }
       galleryEl.style.display = "flex";
       galleryEl.innerHTML = mediaItems
         .map((item, idx) => {
-          const thumbSrc = item.type === "video" ? (item.poster || project.image) : item.src;
-          const badge = item.type === "video"
+          const isPlayable = item.type === "video" || item.type === "youtube";
+          const thumbSrc = isPlayable ? (item.poster || project.image) : item.src;
+          const badge = isPlayable
             ? `<span class="thumb-badge">▶ ${item.label || "Video"}</span>`
             : (item.label && isNaN(Number(item.label)) ? `<span class="thumb-badge">${item.label}</span>` : "");
           return `
             <button type="button" class="modal-gallery-thumb ${idx === 0 ? "active" : ""}" data-gallery-idx="${idx}">
-              <img src="${thumbSrc}" alt="${item.label || project.title}" />
+              <img src="${thumbSrc}" alt="${item.label || project.title}" referrerpolicy="no-referrer" />
               ${badge}
             </button>
           `;
@@ -712,13 +760,12 @@
         .join("");
       galleryEl.querySelectorAll("[data-gallery-idx]").forEach((thumbBtn) => {
         thumbBtn.addEventListener("click", () => {
-          const idx = Number(thumbBtn.dataset.galleryIdx);
-          showMediaItem(mediaItems[idx]);
-          galleryEl.querySelectorAll(".modal-gallery-thumb").forEach((b) => b.classList.remove("active"));
-          thumbBtn.classList.add("active");
+          selectSlide(Number(thumbBtn.dataset.galleryIdx));
         });
       });
     } else {
+      if (modalPrevBtn) modalPrevBtn.style.display = "none";
+      if (modalNextBtn) modalNextBtn.style.display = "none";
       galleryEl.style.display = "none";
       galleryEl.innerHTML = "";
     }
@@ -778,10 +825,16 @@
 
   function closeModal() {
     state.activeProjectId = null;
+    state.selectModalSlide = null;
     const modalVideo = document.getElementById("modal-video");
     if (modalVideo) {
       modalVideo.pause();
       modalVideo.removeAttribute("src");
+    }
+    const modalYoutube = document.getElementById("modal-youtube");
+    if (modalYoutube) {
+      modalYoutube.src = "";
+      modalYoutube.style.display = "none";
     }
     document.getElementById("project-modal").classList.remove("open");
     document.body.style.overflow = "";
@@ -904,6 +957,9 @@
       if (e.key === "Escape") {
         if (state.activeProjectId) closeModal();
         if (cvModal && cvModal.classList.contains("open")) closeCvModal();
+      } else if (state.activeProjectId && typeof state.selectModalSlide === "function") {
+        if (e.key === "ArrowRight") state.selectModalSlide(state.getModalSlideIdx() + 1);
+        if (e.key === "ArrowLeft") state.selectModalSlide(state.getModalSlideIdx() - 1);
       }
     });
 

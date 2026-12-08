@@ -10,7 +10,12 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 3 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/P6ALl3",
     image: "assets/artstation/centinel-ball-robot.webp",
-    gallery: ["assets/artstation/centinel-ball-robot.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/centinel-ball-robot.webp", label: "Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/232/293/trans-rota-bola.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/316/689/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776727680", label: "Transformación" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/234/371/bola-playblast-feat-render.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/347/729/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776807706", label: "Playblast + Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/275/709/diseno-sin-titulo.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/054/599/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778794015", label: "Rig Demo" }
+    ],
     videos: [],
     tools: ["Character Design", "Mechanical Rigging", "Maya"],
     featured: true,
@@ -40,7 +45,13 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 4 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/eRExVG",
     image: "assets/artstation/robomichael.webp",
-    gallery: ["assets/artstation/robomichael.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/robomichael.webp", label: "Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/332/320/robotdani-final-0001.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/978/740/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781539152", label: "Demo Final 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/332/322/robotdani-final-2.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/978/756/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781539185", label: "Demo Final 2" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/833/robomichael-04-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-robomichael-project-scenes-robomichael-04-ma-valve-auto-ctrl-2025-12-16-12-44-36.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/140/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706529", label: "Maya Válvulas 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/834/robomichael-04-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-robomichael-project-scenes-robomichael-04-ma-valve-auto-ctrl-2025-12-16-12-45-04.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/204/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706680", label: "Maya Válvulas 2" }
+    ],
     videos: [],
     tools: ["Custom Rigging", "Secondary Motion", "Maya"],
     es: {
@@ -69,7 +80,11 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 2 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/GvblJB",
     image: "assets/artstation/metal-sonic.webp",
-    gallery: ["assets/artstation/metal-sonic.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/metal-sonic.webp", label: "Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/324/579/metalsonic-rig-0001.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/848/674/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781132514", label: "Rig Demo 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/332/318/metalsonic-rig21-1.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/978/698/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781539069", label: "Rig Demo 2" }
+    ],
     videos: [],
     tools: ["IK/FK Setup", "Custom Scripts", "Maya"],
     es: {
@@ -98,7 +113,14 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 5 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/x3lqZr",
     image: "assets/artstation/ori-rig.webp",
-    gallery: ["assets/artstation/ori-rig.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/ori-rig.webp", label: "Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/800/ori-01-0006-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-ori-real-ori-01-0006-ma-2025-12-16-11-29-31.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/021/888/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706078", label: "Maya Rig 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/806/ori-01-0006-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-ori-real-ori-01-0006-ma-2025-12-16-11-32-18.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/021/929/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706132", label: "Maya Rig 2" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/812/ori-01-0006-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-ori-real-ori-01-0006-ma-2025-12-16-11-27-09.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/021/945/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706158", label: "Maya Rig 3" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/816/ori-01-0006-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-ori-real-ori-01-0006-ma-2025-12-16-11-31-52.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/021/961/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706190", label: "Maya Rig 4" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/819/ori-01-0006-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-ori-real-ori-01-0006-ma-2025-12-16-11-35-41.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/021/988/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706235", label: "Maya Rig 5" }
+    ],
     videos: [],
     tools: ["Facial Rigging", "Blend Shapes", "IK/FK"],
     es: {
@@ -127,7 +149,14 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 5 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/nJaWDK",
     image: "assets/artstation/tanana.webp",
-    gallery: ["assets/artstation/tanana.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/tanana.webp", label: "Render" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/835/tanana01-0005-1-0001-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-proyecto-final-tanana01-0005-1-0001-ma-2025-12-16-14-48-12.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/246/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778708107", label: "Rig Demo 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/837/tanana01-0005-1-0001-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-proyecto-final-tanana01-0005-1-0001-ma-2025-12-16-14-40-36.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/282/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706941", label: "Rig Demo 2" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/838/tanana01-0005-1-0001-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-proyecto-final-tanana01-0005-1-0001-ma-2025-12-16-14-35-12.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/304/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778706975", label: "Rig Demo 3" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/277/630/diseno-sin-titulo-1.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/086/002/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778880870", label: "Showcase" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/273/843/tanana01-0005-1-0001-ma-autodesk-maya-2023-3-1-c-users-usuario-desktop-raoullechevallier-proyecto-final-tanana01-0005-1-0001-ma-arm-l-ik-ctrl-2025-12-16-14-32-45.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/022/754/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1778708071", label: "IK & Báculo" }
+    ],
     videos: [],
     tools: ["Dynamic Hair Rig", "Prop Switching", "IK/FK"],
     es: {
@@ -156,7 +185,11 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 3 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/lG3P9V",
     image: "assets/artstation/lizard.jpg",
-    gallery: ["assets/artstation/lizard.jpg"],
+    mediaGallery: [
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/324/431/downlox.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/099/845/866/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781124679", label: "Rig Demo 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/324/433/diseno-sin-titulo-2.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/845/873/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781124503", label: "Rig Demo 2" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/324/434/lagarto.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/099/845/881/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1781124535", label: "Dinámica Cola" }
+    ],
     videos: [],
     tools: ["Creature Rigging", "Tail Dynamics", "IK/FK"],
     es: {
@@ -183,7 +216,13 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 4 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/BkBWR4",
     image: "assets/artstation/museum-robbery.webp",
-    gallery: ["assets/artstation/museum-robbery.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/museum-robbery.webp", label: "Escena" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/167/portafolio-oficial-1.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/127/233/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776198996", label: "Corto Final" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/165/entrega4.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/098/127/200/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776198936", label: "Animación" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/174/portafolio-oficial-2.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/127/457/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776199374", label: "Breakdown 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/181/portafolio-oficial-3.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/127/525/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776199456", label: "Breakdown 2" }
+    ],
     videos: [],
     tools: ["3D Modeling", "Rigging", "Lighting & Render"],
     es: {
@@ -211,14 +250,16 @@ window.STUDIO_PROJECTS = [
     id: "pita-y-los-girasoles",
     title: "Pita Y los Girasoles",
     category: "2d",
-    source: "ArtStation · 4 Láminas + YouTube",
+    source: "ArtStation · 4 Láminas + 2 Videos",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/L4AV4v",
     image: "assets/artstation/pita-1.webp",
-    gallery: [
-      "assets/artstation/pita-1.webp",
-      "assets/artstation/pita-2.webp",
-      "assets/artstation/pita-3.webp",
-      "assets/artstation/pita-4.webp"
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/pita-1.webp", label: "Lámina 1" },
+      { type: "youtube", videoId: "TYkHENEcHJA", poster: "https://cdna.artstation.com/p/assets/videos/images/098/132/158/large/raoul-bernard-le-chevallier-jimenez-hqdefault.jpg?1776210114", label: "Video YouTube" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/518/portafolio-oficial-4.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/098/132/146/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776210092", label: "Clip Animado" },
+      { type: "image", src: "assets/artstation/pita-2.webp", label: "Lámina 2" },
+      { type: "image", src: "assets/artstation/pita-3.webp", label: "Lámina 3" },
+      { type: "image", src: "assets/artstation/pita-4.webp", label: "Lámina 4" }
     ],
     videos: [
       { label: "Ver Video Animado en YouTube", url: "https://www.youtube.com/watch?v=TYkHENEcHJA" }
@@ -281,10 +322,18 @@ window.STUDIO_PROJECTS = [
     id: "museums-anahuacali-tamayo",
     title: "The History of the Museums Anahuacali and Tamayo",
     category: "2d",
-    source: "ArtStation · 3 Videos YouTube",
+    source: "ArtStation · 7 Videos & Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/XJAXrY",
     image: "assets/artstation/museums-anahuacali-tamayo.jpg",
-    gallery: ["assets/artstation/museums-anahuacali-tamayo.jpg"],
+    mediaGallery: [
+      { type: "youtube", videoId: "p2rTlLyH3ms", poster: "https://cdna.artstation.com/p/assets/videos/images/098/199/006/large/raoul-bernard-le-chevallier-jimenez-maxresdefault.jpg?1776373816", label: "Anahuacali" },
+      { type: "youtube", videoId: "HjjJRE-niOo", poster: "https://cdnb.artstation.com/p/assets/videos/images/098/199/013/large/raoul-bernard-le-chevallier-jimenez-maxresdefault.jpg?1776373832", label: "Tamayo" },
+      { type: "youtube", videoId: "vGO9c9G0_HA", poster: "https://cdnb.artstation.com/p/assets/videos/images/098/198/993/large/raoul-bernard-le-chevallier-jimenez-maxresdefault.jpg?1776374036", label: "Mi Reel" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/227/171/whatsapp-video-2026-03-06-at-11-53-06-pm.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/230/601/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776465327", label: "Clip 1" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/227/173/whatsapp-video-2026-03-06-at-11-53-07-pm.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/098/230/612/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776465342", label: "Clip 2" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/227/174/whatsapp-video-2026-03-06-at-11-53-20-pm.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/230/621/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776465356", label: "Clip 3" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/227/175/whatsapp-video-2026-03-06-at-11-53-21-pm.mp4", poster: "https://cdna.artstation.com/p/assets/video_clips/images/098/230/628/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776465372", label: "Clip 4" }
+    ],
     videos: [
       { label: "Anahuacali — Video Final", url: "https://www.youtube.com/watch?v=p2rTlLyH3ms" },
       { label: "Tamayo — Video Final", url: "https://www.youtube.com/watch?v=HjjJRE-niOo" },
@@ -315,7 +364,10 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · Video Clip",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/nJAe4O",
     image: "assets/artstation/jedis-tlant-show.webp",
-    gallery: ["assets/artstation/jedis-tlant-show.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/jedis-tlant-show.webp", label: "Frame" },
+      { type: "video", src: "https://cdn.artstation.com/p/video_sources/003/221/557/portafolio-oficial-5.mp4", poster: "https://cdnb.artstation.com/p/assets/video_clips/images/098/132/601/large/raoul-bernard-le-chevallier-jimenez-thumb.jpg?1776211649", label: "Animación" }
+    ],
     videos: [],
     tools: ["2D Animation", "Toon Boom", "Comedy Timing"],
     es: {
@@ -344,7 +396,10 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · 2 Videos YouTube",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/98Yoaa",
     image: "assets/artstation/videomapping.jpg",
-    gallery: ["assets/artstation/videomapping.jpg"],
+    mediaGallery: [
+      { type: "youtube", videoId: "SXGGgZBHpzk", poster: "https://cdna.artstation.com/p/assets/videos/images/098/230/940/large/raoul-bernard-le-chevallier-jimenez-maxresdefault.jpg?1776466257", label: "Edificio Tec" },
+      { type: "youtube", videoId: "dMUKL5Jpt7w", poster: "https://cdnb.artstation.com/p/assets/videos/images/098/231/037/large/raoul-bernard-le-chevallier-jimenez-hqdefault.jpg?1776466545", label: "En Vivo" }
+    ],
     videos: [
       { label: "Videomapping Edificio Tec", url: "https://www.youtube.com/watch?v=SXGGgZBHpzk" },
       { label: "Presentación en Vivo", url: "https://www.youtube.com/watch?v=dMUKL5Jpt7w" }
@@ -374,7 +429,10 @@ window.STUDIO_PROJECTS = [
     source: "ArtStation · Jugable en Itch.io",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/kNYdQy",
     image: "assets/artstation/venitos-taqueria.webp",
-    gallery: ["assets/artstation/venitos-taqueria.webp"],
+    mediaGallery: [
+      { type: "image", src: "assets/artstation/venitos-taqueria.webp", label: "Portada" },
+      { type: "youtube", videoId: "wlHYQMvFuyc", poster: "https://cdnb.artstation.com/p/assets/videos/images/098/131/875/large/raoul-bernard-le-chevallier-jimenez-maxresdefault.jpg?1776209234", label: "Gameplay" }
+    ],
     videos: [
       { label: "Ver Gameplay en YouTube", url: "https://www.youtube.com/watch?v=wlHYQMvFuyc" },
       { label: "Jugar en Itch.io ↗", url: "https://raoulb545.itch.io/venitos-taqueria" }

@@ -221,10 +221,6 @@
     <!-- About / Profile -->
     <section id="perfil" class="section">
       <div class="container">
-        <div class="studio-banner-frame profile-banner-frame">
-          <img src="assets/brand/banner-clean.webp" alt="Studio Le Chevallier — Rigging and Technical Artist" loading="lazy" />
-        </div>
-
         <div class="about-grid">
         <div>
           <p class="section-eyebrow" data-i18n="aboutEyebrow">PERFIL PROFESIONAL</p>
@@ -300,7 +296,10 @@
     </section>
 
     <!-- Contact -->
-    <section id="contacto" class="section">
+    <section id="contacto" class="section contact-section">
+      <div class="contact-backdrop" aria-hidden="true">
+        <img src="assets/brand/banner-clean.webp" alt="" loading="lazy" />
+      </div>
       <div class="container contact-grid">
         <div>
           <p class="section-eyebrow" data-i18n="contactEyebrow">CONTACTO DIRECTO</p>
@@ -374,8 +373,11 @@
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-media">
-        <img id="modal-img" src="" alt="" />
-        <video id="modal-video" controls autoplay loop muted playsinline style="display: none;"></video>
+        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        <video id="modal-video" controls autoplay loop muted playsinline preload="metadata" style="display: none;"></video>
+        <iframe id="modal-youtube" class="modal-youtube-frame" title="Video del proyecto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
+        <button type="button" id="modal-prev-btn" class="modal-nav modal-nav-prev" aria-label="Anterior" style="display: none;">‹</button>
+        <button type="button" id="modal-next-btn" class="modal-nav modal-nav-next" aria-label="Siguiente" style="display: none;">›</button>
         <div id="modal-canva-slot" class="canva-slot-thumb" style="display: none;">
           <span class="canva-slot-kicker">CANVA · LOUVET &amp; PARTNERS</span>
           <p id="modal-canva-heading" class="canva-slot-heading" style="font-size: 1.45rem;"></p>
