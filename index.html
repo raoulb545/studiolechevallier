@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Le Chevallier — Rigging 3D, Animación &amp; Marketing Visual</title>
+  <meta name="description" content="Portafolio oficial de Raoul Bernard Le Chevallier Jiménez (Studio Le Chevallier): Rigging 3D en Maya, Animación 2D/3D, Video Mapping y Diseño de Marketing Digital." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Studio Le Chevallier">
+        <div class="brand-mark">LC</div>
+        <div class="brand-text">
+          <span class="brand-name">Studio Le Chevallier</span>
+          <span class="brand-sub">Rigging · Animation · Visual Marketing</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#portafolio" data-i18n="navWork">Portafolio</a>
+        <a href="#servicios" data-i18n="navServices">Servicios</a>
+        <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#contacto" class="btn btn-primary btn-sm header-cta" data-i18n="navCta">Contactar</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav>
+        <a href="#portafolio" data-i18n="navWork">Portafolio</a>
+        <a href="#servicios" data-i18n="navServices">Servicios</a>
+        <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
+        <a href="#contacto" data-i18n="navCta">Contactar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="studio-banner-frame">
+          <img src="assets/brand/banner-showcase.webp" alt="Studio Le Chevallier — Rigging and Technical Artist Banner" />
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow" data-i18n="heroEyebrow">RAOUL LE CHEVALLIER · PUEBLA, MÉXICO · DISPONIBLE REMOTO</p>
+            <h1 class="hero-title" data-i18n="heroTitle">Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.</h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.
+            </p>
+            <div class="hero-cta">
+              <a href="#portafolio" class="btn btn-primary" data-i18n="heroBtnWork">Explorar portafolio</a>
+              <a href="#contacto" class="btn btn-secondary" data-i18n="heroBtnContact">Contactar</a>
+              <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCv">Ver CV</button>
+            </div>
+
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-value">20</span>
+              <span class="metric-label" data-i18n="metricProjectsLabel">Proyectos reales (ArtStation + Louvet)</span>
+            </div>
+            <div>
+              <span class="metric-value">5</span>
+              <span class="metric-label" data-i18n="metricDisciplinesLabel">Categorías especializadas</span>
+            </div>
+            <div>
+              <span class="metric-value">ES / EN</span>
+              <span class="metric-label" data-i18n="metricAvailLabel">Freelance, contrato y empleo</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="hero-showcase">
+          <div class="hero-showcase-media">
+            <img src="assets/artstation/centinel-ball-robot.webp" alt="Centinel Ball Robot — Diseño y Rigging Mecánico por Raoul Le Chevallier" />
+          </div>
+          <div class="hero-showcase-caption">
+            <div class="caption-meta">
+              <span class="caption-kicker" data-i18n="heroKicker">PROYECTO REAL · ARTSTATION</span>
+              <span class="caption-title">Centinel Ball Robot · Maya Rigging</span>
+            </div>
+            <button type="button" id="hero-inspect-btn" class="btn btn-secondary btn-sm" data-i18n="heroCaptionBtn">Ver ficha</button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio: Preview Carousel + Categorized Explorer -->
+    <section id="portafolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="workEyebrow">PORTAFOLIO INTERACTIVO</p>
+            <h2 class="section-title" data-i18n="workTitle">Vista Previa &amp; Categorías por Disciplina</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="workSubtitle">
+            Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, galerías y animaciones.
+          </p>
+        </div>
+
+        <!-- 1. Featured Highlights Carousel -->
+        <div class="carousel-block">
+          <div class="carousel-head">
+            <span class="carousel-label" data-i18n="carouselLabel">VISTA PREVIA DESTACADA · TODAS LAS DISCIPLINAS</span>
+            <div class="carousel-controls">
+              <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Anterior">←</button>
+              <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Siguiente">→</button>
+            </div>
+          </div>
+          <div id="preview-carousel" class="carousel-track"></div>
+        </div>
+
+        <!-- 2. Categorías por tipo de proyecto -->
+        <div class="categories-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="catEyebrow">EXPLORAR POR TIPO DE PROYECTO</p>
+            <h3 class="section-title" style="font-size: clamp(1.35rem, 2.2vw, 1.85rem);" data-i18n="catTitle">Elige una categoría para abrir sus proyectos</h3>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar proyecto o software (Maya, Canva...)" />
+          </div>
+        </div>
+
+        <div id="category-cards" class="categories-grid"></div>
+
+        <!-- Hint when no category is open yet -->
+        <div id="category-prompt" class="category-prompt-bar">
+          <span data-i18n="catPromptText">Haz clic en cualquiera de las 5 categorías arriba para desplegar únicamente los proyectos de esa disciplina.</span>
+          <button type="button" id="open-first-cat-btn" class="btn btn-secondary btn-sm" data-i18n="catPromptBtn">Abrir Rigging 3D</button>
+        </div>
+
+        <!-- 3. Expandable Active Category Drawer -->
+        <div id="category-drawer" class="category-drawer" aria-live="polite">
+          <div class="category-drawer-header">
+            <div>
+              <h3 id="drawer-title" class="category-drawer-title"></h3>
+              <p id="drawer-sub" class="category-drawer-sub"></p>
+            </div>
+            <button type="button" id="drawer-close-btn" class="btn btn-secondary btn-sm" data-i18n="drawerClose">Ocultar proyectos ✕</button>
+          </div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="servicesEyebrow">SERVICIOS &amp; COLABORACIÓN</p>
+            <h2 class="section-title" data-i18n="servicesTitle">Cómo puedo ayudarte a producir y vender mejor</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="servicesSubtitle">
+            Trabajo tanto por proyecto freelance con marcas y creadores, como integrado en equipos de estudios de animación, videojuegos o agencias.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card featured">
+            <span class="service-num">01 / TECHNICAL ART</span>
+            <h3 class="service-title" data-i18n="s1Title">Rigging 3D para Producción</h3>
+            <p class="service-desc" data-i18n="s1Desc"></p>
+            <ul id="s1-list" class="service-list"></ul>
+            <div class="service-meta">
+              <span class="service-turnaround" data-i18n="s1Meta"></span>
+              <button type="button" class="btn btn-primary btn-sm" data-service-quote="rig" data-i18n="serviceCta">Contactar</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02 / MOTION &amp; 2D</span>
+            <h3 class="service-title" data-i18n="s2Title">Animación 2D, Motion &amp; Mapping</h3>
+            <p class="service-desc" data-i18n="s2Desc"></p>
+            <ul id="s2-list" class="service-list"></ul>
+            <div class="service-meta">
+              <span class="service-turnaround" data-i18n="s2Meta"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-service-quote="2d" data-i18n="serviceCta">Contactar</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03 / BRAND &amp; GROWTH</span>
+            <h3 class="service-title" data-i18n="s3Title">Diseño Visual &amp; Marketing Digital</h3>
+            <p class="service-desc" data-i18n="s3Desc"></p>
+            <ul id="s3-list" class="service-list"></ul>
+            <div class="service-meta">
+              <span class="service-turnaround" data-i18n="s3Meta"></span>
+              <button type="button" class="btn btn-secondary btn-sm" data-service-quote="marketing" data-i18n="serviceCta">Contactar</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Profile -->
+    <section id="perfil" class="section">
+      <div class="container">
+        <div class="studio-banner-frame profile-banner-frame">
+          <img src="assets/brand/banner-clean.webp" alt="Studio Le Chevallier — Rigging and Technical Artist" loading="lazy" />
+        </div>
+
+        <div class="about-grid">
+        <div>
+          <p class="section-eyebrow" data-i18n="aboutEyebrow">PERFIL PROFESIONAL</p>
+          <h2 class="section-title" style="margin-bottom: 1.4rem;" data-i18n="aboutTitle">Arte técnico con visión comercial</h2>
+          <p class="about-lead" data-i18n="aboutLead"></p>
+          <p class="about-copy" data-i18n="aboutP1"></p>
+          <p class="about-copy" data-i18n="aboutP2"></p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-primary" data-open-cv data-i18n="btnCvFull">Ver Currículum (CV)</button>
+            <a href="https://www.artstation.com/raoullechevallier/albums/9886518" target="_blank" rel="noopener" class="btn btn-secondary">ArtStation ↗</a>
+            <a href="https://www.linkedin.com/in/raoul-bernard-le-chevallier-ji" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+          </div>
+
+          <div class="experience-list">
+            <div class="exp-row">
+              <div>
+                <div class="exp-role" data-i18n="exp1Role"></div>
+                <div class="exp-place" data-i18n="exp1Place"></div>
+              </div>
+              <span class="exp-tag" data-i18n="exp1Tag"></span>
+            </div>
+            <div class="exp-row">
+              <div>
+                <div class="exp-role" data-i18n="exp2Role"></div>
+                <div class="exp-place" data-i18n="exp2Place"></div>
+              </div>
+              <span class="exp-tag" data-i18n="exp2Tag"></span>
+            </div>
+            <div class="exp-row">
+              <div>
+                <div class="exp-role" data-i18n="exp3Role"></div>
+                <div class="exp-place" data-i18n="exp3Place"></div>
+              </div>
+              <span class="exp-tag" data-i18n="exp3Tag"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stack-panel">
+          <div class="stack-group">
+            <h3 class="stack-label" data-i18n="stackTitle1">Software &amp; Pipeline</h3>
+            <div class="stack-tags">
+              <span class="stack-tag">Autodesk Maya</span>
+              <span class="stack-tag">ZBrush</span>
+              <span class="stack-tag">Toon Boom Studio</span>
+              <span class="stack-tag">After Effects</span>
+              <span class="stack-tag">Photoshop</span>
+              <span class="stack-tag">Canva</span>
+            </div>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-label" data-i18n="stackTitle2">Especialidades</h3>
+            <div class="stack-tags">
+              <span class="stack-tag">Rigging 3D</span>
+              <span class="stack-tag">Facial Rigging</span>
+              <span class="stack-tag">3D &amp; 2D Animation</span>
+              <span class="stack-tag">Motion Logos</span>
+              <span class="stack-tag">Video Editing</span>
+              <span class="stack-tag">Video Mapping</span>
+              <span class="stack-tag">Brand &amp; Marketing</span>
+            </div>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-label" data-i18n="stackTitle3">Modalidades de trabajo</h3>
+            <div id="modalities-tags" class="stack-tags"></div>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="section">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-eyebrow" data-i18n="contactEyebrow">CONTACTO DIRECTO</p>
+          <h2 class="section-title" style="margin-bottom: 1.1rem;" data-i18n="contactTitle">¿Tienes un proyecto, vacante o idea en mente?</h2>
+          <p class="about-copy" data-i18n="contactDesc"></p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <span class="contact-item-label" data-i18n="contactEmailLabel">Correo directo</span>
+              <a href="mailto:raoul@studiolechevallier.com" class="contact-item-value">raoul@studiolechevallier.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label" data-i18n="contactLocationLabel">Ubicación</span>
+              <span class="contact-item-value" data-i18n="contactLocationVal">Puebla, México · Proyectos internacionales</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label" data-i18n="contactProfilesLabel">Perfiles &amp; CV</span>
+              <div class="footer-links" style="margin-top: 0.3rem;">
+                <a href="#cv" data-open-cv>Currículum (CV)</a>
+                <a href="https://www.artstation.com/raoullechevallier/albums/9886518" target="_blank" rel="noopener">ArtStation ↗</a>
+                <a href="https://www.linkedin.com/in/raoul-bernard-le-chevallier-ji" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="quote-form" class="quote-form">
+          <input type="text" name="website" id="q-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+          <div class="form-row">
+            <div class="field">
+              <label for="q-name" data-i18n="formName">Tu nombre</label>
+              <input id="q-name" type="text" required placeholder="Alex Rivera" />
+            </div>
+            <div class="field">
+              <label for="q-email" data-i18n="formEmail">Tu correo electrónico</label>
+              <input id="q-email" type="email" required placeholder="alex@estudio.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q-service" data-i18n="formService">Motivo de contacto</label>
+            <select id="q-service"></select>
+          </div>
+
+          <div class="field">
+            <label for="q-message" data-i18n="formMessage">Mensaje</label>
+            <textarea id="q-message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" data-i18n="formSubmit">Enviar mensaje a raoul@studiolechevallier.com</button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez</span>
+      <div class="footer-links">
+        <a href="https://studiolechevallier.com">studiolechevallier.com</a>
+        <a href="#cv" data-open-cv>CV</a>
+        <a href="https://www.artstation.com/raoullechevallier/albums/9886518" target="_blank" rel="noopener">ArtStation</a>
+        <a href="https://www.linkedin.com/in/raoul-bernard-le-chevallier-ji" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:raoul@studiolechevallier.com">raoul@studiolechevallier.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+        <video id="modal-video" controls autoplay loop muted playsinline style="display: none;"></video>
+        <div id="modal-canva-slot" class="canva-slot-thumb" style="display: none;">
+          <span class="canva-slot-kicker">CANVA · LOUVET &amp; PARTNERS</span>
+          <p id="modal-canva-heading" class="canva-slot-heading" style="font-size: 1.45rem;"></p>
+          <p class="canva-slot-hint" data-i18n="canvaSlotHint">Espacio reservado para tus archivos reales exportados de Canva (PNG / JPG / PDF / MP4).</p>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modal-gallery" class="modal-gallery" style="display: none;"></div>
+      <div class="modal-content">
+        <div class="modal-meta-row">
+          <span id="modal-cat" class="project-category"></span>
+          <span style="color: var(--text-muted);">·</span>
+          <span id="modal-role" style="font-size: 0.85rem; color: var(--text-secondary);"></span>
+        </div>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <div id="modal-desc" class="modal-desc"></div>
+        <div id="modal-videos" class="modal-videos" style="display: none;"></div>
+        <div id="modal-note" class="modal-note" style="display: none;"></div>
+        <div id="modal-tools" class="stack-tags" style="margin-bottom: 1.5rem;"></div>
+        <div class="modal-actions">
+          <button type="button" id="modal-quote-btn" class="btn btn-primary"></button>
+          <a id="modal-artstation-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in CV Viewer Modal -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="cv-modal-dialog">
+      <div class="cv-modal-bar">
+        <h3 id="cv-modal-title" class="cv-modal-title" data-i18n="cvModalTitle">Currículum · Raoul Bernard Le Chevallier Jiménez</h3>
+        <div class="cv-modal-actions">
+          <a href="https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="cvOpenTab">Abrir en pestaña nueva ↗</a>
+          <button type="button" id="cv-close-btn" class="btn btn-primary btn-sm" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <div class="cv-embed-wrap">
+        <iframe
+          id="cv-iframe"
+          class="cv-embed-frame"
+          title="Currículum Raoul Bernard Le Chevallier Jiménez"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <div class="cv-embed-footer">
+          <span data-i18n="cvFooterHint">Vista integrada del CV en Canva. Si tu navegador bloquea el visor, usa «Abrir en pestaña nueva».</span>
+          <a href="https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;" data-i18n="cvDirectLink">Ver en Canva ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

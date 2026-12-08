@@ -1,0 +1,16 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & local backups (never commit)
+.env
+.env.*
+*.sql
+*.tar.gz
+*.zip
+backups/

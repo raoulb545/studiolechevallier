@@ -1,0 +1,957 @@
+// Studio Le Chevallier — Interactive Portfolio Logic
+// Preview Carousel + 5 Categorized Disciplines + Native Video/Image Modal + ES/EN + Quote Form
+
+(function () {
+  const I18N = {
+    es: {
+      navWork: "Portafolio",
+      navServices: "Servicios",
+      navAbout: "Perfil",
+      navCv: "CV",
+      navCta: "Contactar",
+
+      heroEyebrow: "RAOUL LE CHEVALLIER · PUEBLA, MÉXICO · DISPONIBLE REMOTO",
+      heroTitle: "Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.",
+      heroDesc: "Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.",
+      heroBtnWork: "Explorar portafolio",
+      heroBtnContact: "Contactar",
+      btnCv: "Ver CV",
+      btnCvFull: "Ver Currículum (CV)",
+      metricProjectsLabel: "Proyectos reales (ArtStation + Louvet)",
+      metricDisciplinesLabel: "Categorías especializadas",
+      metricAvailLabel: "Freelance, contrato y empleo",
+      heroKicker: "PROYECTO REAL · ARTSTATION",
+      heroCaptionBtn: "Ver ficha",
+
+      workEyebrow: "PORTAFOLIO INTERACTIVO",
+      workTitle: "Vista Previa & Categorías por Disciplina",
+      workSubtitle: "Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, galerías y animaciones sin saturar la pantalla.",
+      carouselLabel: "VISTA PREVIA DESTACADA · SELECCIÓN DE LAS 5 DISCIPLINAS",
+      catEyebrow: "EXPLORAR POR TIPO DE PROYECTO",
+      catTitle: "Elige una categoría para abrir sus proyectos",
+      catPromptText: "Haz clic en cualquiera de las 5 categorías arriba para desplegar únicamente los proyectos de esa disciplina.",
+      catPromptBtn: "Abrir Rigging 3D",
+      catExploreCta: "Ver proyectos →",
+      catOpenCta: "Abierta ✓",
+      drawerClose: "Ocultar proyectos ✕",
+      searchPlaceholder: "Buscar proyecto o software (Maya, Canva, Bruna...)",
+      searchResultsTitle: "Resultados de búsqueda",
+      viewDetails: "Ver ficha →",
+      emptyState: "No encontré proyectos con esa búsqueda. Prueba con otra palabra clave.",
+      canvaSlotHint: "Espacio listo para tus archivos reales exportados de Canva.",
+
+      servicesEyebrow: "SERVICIOS & COLABORACIÓN",
+      servicesTitle: "Cómo puedo ayudarte a producir y comunicar mejor",
+      servicesSubtitle: "Trabajo tanto por proyecto freelance con marcas y creadores, como integrado en equipos de estudios de animación, videojuegos o agencias.",
+      s1Title: "Rigging 3D para Producción",
+      s1Desc: "Personajes, criaturas y rigs mecánicos listos para animar sin fricción en cine, cortometrajes o videojuegos.",
+      s1List: [
+        "Rigs bípedos, cuadrúpedos y mecánicos en Maya",
+        "Controles limpios IK/FK y rigging facial expresivo",
+        "Skinning optimizado y pruebas de deformación"
+      ],
+      s1Meta: "Entrega según complejidad",
+      s2Title: "Animación 2D, Motion & Mapping",
+      s2Desc: "Narrativa visual dinámica para piezas culturales, videojuegos, logos animados y proyecciones arquitectónicas.",
+      s2List: [
+        "Animación 2D tradicional/digital en Toon Boom",
+        "Logos animados, motion graphics y edición en After Effects",
+        "Visuales para video mapping y storytelling de marca"
+      ],
+      s2Meta: "Proyectos a medida",
+      s3Title: "Diseño Visual & Marketing Digital",
+      s3Desc: "Experiencia práctica en agencia (Louvet & Partners) creando piezas visuales que posicionan y venden marcas.",
+      s3List: [
+        "Campañas de redes sociales y anuncios en Canva / Photoshop",
+        "Identidad visual, manuales de marca y mockups de empaque",
+        "Videos cortos y creatividades enfocadas en conversión"
+      ],
+      s3Meta: "Proyectos o colaboraciones",
+      serviceCta: "Contactar",
+
+      aboutEyebrow: "PERFIL PROFESIONAL",
+      aboutTitle: "Arte técnico con visión comercial",
+      aboutLead: "Licenciado en Artes Digitales enfocado en unir el detalle técnico del rigging y la animación con estrategias visuales claras para comunicar y vender.",
+      aboutP1: "Desde sistemas de rigging mecánico y orgánico en Maya hasta proyectos narrativos en 2D, logos animados y campañas digitales en agencia, disfruto construir piezas que no solo se ven bien, sino que funcionan de verdad en producción.",
+      aboutP2: "Actualmente disponible para proyectos freelance internacionales, colaboraciones con agencias y posiciones de tiempo completo o contrato como Rigging / Technical Artist o Diseñador Visual.",
+      exp1Role: "Pasantías en Diseño & Marketing Digital",
+      exp1Place: "Louvet & Partners · Agencia Franco-Mexicana",
+      exp1Tag: "Marketing & Motion",
+      exp2Role: "Rigging & Technical Artist Independiente",
+      exp2Place: "Studio Le Chevallier · Puebla, MX",
+      exp2Tag: "3D / 2D / Freelance",
+      exp3Role: "Licenciatura en Artes Digitales",
+      exp3Place: "Especialidad en Animación y Rigging",
+      exp3Tag: "Formación",
+      stackTitle1: "Software & Pipeline",
+      stackTitle2: "Especialidades",
+      stackTitle3: "Modalidades de trabajo",
+      modalities: ["Freelance por proyecto", "Contrato por producción", "Tiempo completo (Remoto / Híbrido)"],
+
+      contactEyebrow: "CONTACTO DIRECTO",
+      contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
+      contactDesc: "Cuéntame qué necesitas producir —un rig, una animación, un logo animado, una campaña de marca o sumar talento a tu estudio— y te respondo directo a tu correo.",
+      contactEmailLabel: "Correo directo",
+      contactLocationLabel: "Ubicación",
+      contactLocationVal: "Puebla, México · Proyectos internacionales",
+      contactProfilesLabel: "Perfiles & CV",
+
+      formName: "Tu nombre",
+      formEmail: "Tu correo electrónico",
+      formService: "Motivo de contacto",
+      formServiceOpts: [
+        "Rigging 3D (Personaje / Criatura / Mecánico)",
+        "Animación 2D / Motion Logos / Video Mapping",
+        "Diseño Visual, Branding & Marketing Digital",
+        "Oferta de empleo / Colaboración con estudio",
+        "Consulta general"
+      ],
+      formMessage: "Mensaje",
+      formPlaceholder: "Hola Raoul, me gustaría platicar contigo sobre un proyecto, vacante o colaboración...",
+      formSubmit: "Enviar mensaje a raoul@studiolechevallier.com",
+      formSending: "Enviando mensaje...",
+      formSentOk: "¡Mensaje enviado con éxito a raoul@studiolechevallier.com! Gracias por escribir, te responderé pronto.",
+      formSuccess: "¡Mensaje listo! Puedes enviarlo directo desde tu cliente de correo:",
+      formMailtoBtn: "Abrir en mi cliente de correo →",
+
+      cvModalTitle: "Currículum · Raoul Bernard Le Chevallier Jiménez",
+      cvOpenTab: "Abrir en pestaña nueva ↗",
+      cvFooterHint: "Vista integrada del CV en Canva. Si tu navegador bloquea el visor, usa «Abrir en pestaña nueva».",
+      cvDirectLink: "Ver en Canva ↗",
+
+      modalArtstation: "Ver proyecto en ArtStation ↗",
+      modalContactSimilar: "Contactar sobre este proyecto",
+      footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
+    },
+    en: {
+      navWork: "Portfolio",
+      navServices: "Services",
+      navAbout: "Profile",
+      navCv: "Resume",
+      navCta: "Contact",
+
+      heroEyebrow: "RAOUL LE CHEVALLIER · PUEBLA, MEXICO · AVAILABLE WORLDWIDE",
+      heroTitle: "3D Rigging, Animation & Visual Direction built to move audiences.",
+      heroDesc: "I'm Raoul Bernard Le Chevallier Jiménez—a Digital Artist, Rigger, and Visual Designer combining technical Maya rigging and 2D/3D animation with real-world digital marketing experience for studios, games, and brands.",
+      heroBtnWork: "Explore portfolio",
+      heroBtnContact: "Contact",
+      btnCv: "View Resume",
+      btnCvFull: "View Resume (CV)",
+      metricProjectsLabel: "Real works (ArtStation + Louvet)",
+      metricDisciplinesLabel: "Specialized categories",
+      metricAvailLabel: "Freelance, contract & full-time",
+      heroKicker: "ORIGINAL WORK · ARTSTATION",
+      heroCaptionBtn: "Inspect",
+
+      workEyebrow: "SELECTED PORTFOLIO",
+      workTitle: "Preview Reel & Categorized Disciplines",
+      workSubtitle: "Browse a quick visual preview in the carousel or open any discipline below to inspect its dedicated projects, galleries, and looping animations.",
+      carouselLabel: "FEATURED PREVIEW · HIGHLIGHTS ACROSS ALL 5 DISCIPLINES",
+      catEyebrow: "EXPLORE BY PROJECT TYPE",
+      catTitle: "Choose a category to open its projects",
+      catPromptText: "Click any of the 5 categories above to reveal only the works from that discipline.",
+      catPromptBtn: "Open 3D Rigging",
+      catExploreCta: "Open category →",
+      catOpenCta: "Opened ✓",
+      drawerClose: "Collapse projects ✕",
+      searchPlaceholder: "Search project or software (Maya, Canva, Bruna...)",
+      searchResultsTitle: "Search results",
+      viewDetails: "View details →",
+      emptyState: "No projects match that search query. Try another keyword.",
+      canvaSlotHint: "Dedicated slot ready for your exported Canva assets.",
+
+      servicesEyebrow: "SERVICES & HIRE",
+      servicesTitle: "How we can collaborate and grow your brand or production",
+      servicesSubtitle: "Available for freelance commissions, brand campaigns, and studio contracts across animation, games, and digital media.",
+      s1Title: "Production 3D Rigging",
+      s1Desc: "Animator-friendly character, creature, and mechanical rigs engineered for film, shorts, and game pipelines.",
+      s1List: [
+        "Biped, creature, and mechanical rigs in Autodesk Maya",
+        "Clean IK/FK switches and expressive facial controls",
+        "Optimized skinning and deformation stress-testing"
+      ],
+      s1Meta: "Scoped per asset",
+      s2Title: "2D Animation, Motion & Mapping",
+      s2Desc: "Expressive visual storytelling for cultural projects, games, animated logos, and architectural projection mapping.",
+      s2List: [
+        "Hand-crafted 2D animation in Toon Boom Studio",
+        "Animated logos, motion graphics & editing in After Effects",
+        "Projection mapping visuals and branded motion pieces"
+      ],
+      s2Meta: "Custom production timelines",
+      s3Title: "Visual Design & Digital Marketing",
+      s3Desc: "Agency-tested experience (Louvet & Partners) delivering cohesive brand graphics and campaigns that convert.",
+      s3List: [
+        "Social media campaigns and ad sets in Canva & Photoshop",
+        "Visual identity manuals, packaging mockups & pitch decks",
+        "Short-form animated ads built for scroll-stopping recall"
+      ],
+      s3Meta: "Projects & collaborations",
+      serviceCta: "Contact",
+
+      aboutEyebrow: "ARTIST PROFILE",
+      aboutTitle: "Technical craft meets commercial clarity",
+      aboutLead: "Bachelor's Degree in Digital Arts bridging technical rigging and animation with practical visual marketing.",
+      aboutP1: "From mechanical and creature rigs in Maya to narrative 2D animation, animated brand marks, and agency campaigns, I build work that looks striking and performs cleanly in real production pipelines.",
+      aboutP2: "Currently open to international freelance projects, agency collaborations, and full-time or contract roles as a Rigging / Technical Artist or Visual Designer.",
+      exp1Role: "Digital Design & Marketing Intern",
+      exp1Place: "Louvet & Partners · Franco-Mexican Agency",
+      exp1Tag: "Marketing & Motion",
+      exp2Role: "Independent Rigging & Technical Artist",
+      exp2Place: "Studio Le Chevallier · Puebla, MX",
+      exp2Tag: "3D / 2D / Freelance",
+      exp3Role: "Bachelor's Degree in Digital Arts",
+      exp3Place: "Focus on Animation & Technical Rigging",
+      exp3Tag: "Education",
+      stackTitle1: "Software & Pipeline",
+      stackTitle2: "Core Skills",
+      stackTitle3: "Availability",
+      modalities: ["Project-based Freelance", "Production Contracts", "Full-time (Remote / Hybrid)"],
+
+      contactEyebrow: "DIRECT INQUIRY",
+      contactTitle: "Have a project, studio role, or campaign in mind?",
+      contactDesc: "Tell me what you want to build—a character rig, animated piece, motion logo, brand campaign, or studio collaboration—and I'll reply straight to your inbox.",
+      contactEmailLabel: "Direct email",
+      contactLocationLabel: "Location",
+      contactLocationVal: "Puebla, Mexico · Worldwide remote",
+      contactProfilesLabel: "Profiles & Resume",
+
+      formName: "Your name",
+      formEmail: "Your email",
+      formService: "Reason for reaching out",
+      formServiceOpts: [
+        "3D Rigging (Character / Creature / Mechanical)",
+        "2D Animation / Motion Logos / Video Mapping",
+        "Visual Design, Branding & Digital Marketing",
+        "Job opportunity / Studio collaboration",
+        "General inquiry"
+      ],
+      formMessage: "Message",
+      formPlaceholder: "Hi Raoul, I'd love to connect about a project, studio role, or collaboration...",
+      formSubmit: "Send message to raoul@studiolechevallier.com",
+      formSending: "Sending message...",
+      formSentOk: "Message sent to raoul@studiolechevallier.com! Thanks for reaching out—I'll reply soon.",
+      formSuccess: "Message ready! You can send it directly via your email app:",
+      formMailtoBtn: "Open in email app →",
+
+      cvModalTitle: "Resume · Raoul Bernard Le Chevallier Jiménez",
+      cvOpenTab: "Open in new tab ↗",
+      cvFooterHint: "Embedded Canva resume preview. If your browser blocks embeds, use “Open in new tab”.",
+      cvDirectLink: "Open on Canva ↗",
+
+      modalArtstation: "Open on ArtStation ↗",
+      modalContactSimilar: "Contact about this project",
+      footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
+    }
+  };
+
+  const CATEGORIES = [
+    {
+      id: "rig",
+      coverProjectId: "centinel-ball-robot",
+      es: {
+        title: "Rigging 3D",
+        shortDesc: "Rigs mecánicos, de personajes, criaturas y faciales en Maya.",
+        drawerSub: "7 proyectos técnicos de rigging y pipeline 3D de mi portafolio en ArtStation."
+      },
+      en: {
+        title: "3D Rigging",
+        shortDesc: "Mechanical, character, creature, and facial rigs in Maya.",
+        drawerSub: "7 technical 3D rigging and pipeline works from my ArtStation portfolio."
+      }
+    },
+    {
+      id: "2d",
+      coverProjectId: "pita-y-los-girasoles",
+      es: {
+        title: "Animación 2D & Ilustración",
+        shortDesc: "Cortos animados, cuentos ilustrados y narrativa cultural.",
+        drawerSub: "4 obras de animación 2D, desarrollo visual e ilustración narrativa."
+      },
+      en: {
+        title: "2D Animation & Illustration",
+        shortDesc: "Animated shorts, illustrated tales, and cultural storytelling.",
+        drawerSub: "4 works spanning 2D animation, visual development, and illustrated storytelling."
+      }
+    },
+    {
+      id: "motion",
+      coverProjectId: "louvet-motion-logos",
+      es: {
+        title: "Motion Logos & Identidad",
+        shortDesc: "Logotipos animados en 3D y 2D con reproducción en vivo.",
+        drawerSub: "3 proyectos de animación de logotipo y motion branding con videos integrados."
+      },
+      en: {
+        title: "Motion Logos & Identity",
+        shortDesc: "Animated 3D & 2D brand reveals with live video playback.",
+        drawerSub: "3 logo animation and motion branding projects playable right inside the page."
+      }
+    },
+    {
+      id: "marketing",
+      coverProjectId: "bruna-brand-packaging",
+      es: {
+        title: "Branding & Marketing Digital",
+        shortDesc: "Campañas, empaques, redes y manuales para Louvet & Partners.",
+        drawerSub: "4 casos reales de branding, packaging y estrategia de redes desarrollados en agencia."
+      },
+      en: {
+        title: "Branding & Digital Marketing",
+        shortDesc: "Campaigns, luxury packaging, social media & brand books.",
+        drawerSub: "4 real client branding, packaging, and social strategy cases at Louvet & Partners."
+      }
+    },
+    {
+      id: "other",
+      coverProjectId: "videomapping-abstract-art",
+      es: {
+        title: "Video Mapping & Videojuegos",
+        shortDesc: "Proyección arquitectónica en vivo y juego cooperativo jugable.",
+        drawerSub: "2 proyectos interactivos y audiovisuales: proyección en fachada y juego en Itch.io."
+      },
+      en: {
+        title: "Video Mapping & Games",
+        shortDesc: "Live architectural projection mapping and a playable co-op game.",
+        drawerSub: "2 interactive & audiovisual projects: live façade mapping and a playable Itch.io game."
+      }
+    }
+  ];
+
+  // Curated highlights order for the top Preview Carousel
+  const PREVIEW_IDS = [
+    "centinel-ball-robot",
+    "louvet-motion-logos",
+    "bruna-brand-packaging",
+    "pita-y-los-girasoles",
+    "chere-monterrey-motion",
+    "robomichael",
+    "american-inn-social-media",
+    "videomapping-abstract-art"
+  ];
+
+  const CATEGORY_LABELS = {
+    es: {
+      rig: "Rigging 3D",
+      "2d": "Animación 2D",
+      motion: "Motion Logos",
+      marketing: "Branding & Marketing",
+      other: "Mapping & Juegos"
+    },
+    en: {
+      rig: "3D Rigging",
+      "2d": "2D Animation",
+      motion: "Motion Logos",
+      marketing: "Branding & Marketing",
+      other: "Mapping & Games"
+    }
+  };
+
+  let state = {
+    lang: "es",
+    activeCategory: null, // Starts clean: carousel + 5 category cards; drawer opens on click or search
+    query: "",
+    activeProjectId: null
+  };
+
+  const projects = window.STUDIO_PROJECTS || [];
+
+  function setText(selector, text) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.textContent = text;
+    });
+  }
+
+  function applyTranslations() {
+    const t = I18N[state.lang];
+
+    document.documentElement.lang = state.lang;
+    setText("[data-i18n='navWork']", t.navWork);
+    setText("[data-i18n='navServices']", t.navServices);
+    setText("[data-i18n='navAbout']", t.navAbout);
+    setText("[data-i18n='navCv']", t.navCv);
+    setText("[data-i18n='navCta']", t.navCta);
+    setText("[data-i18n='cvModalTitle']", t.cvModalTitle);
+    setText("[data-i18n='cvOpenTab']", t.cvOpenTab);
+    setText("[data-i18n='cvFooterHint']", t.cvFooterHint);
+    setText("[data-i18n='cvDirectLink']", t.cvDirectLink);
+
+    setText("[data-i18n='heroEyebrow']", t.heroEyebrow);
+    setText("[data-i18n='heroTitle']", t.heroTitle);
+    setText("[data-i18n='heroDesc']", t.heroDesc);
+    setText("[data-i18n='heroBtnWork']", t.heroBtnWork);
+    setText("[data-i18n='heroBtnContact']", t.heroBtnContact);
+    setText("[data-i18n='btnCv']", t.btnCv);
+    setText("[data-i18n='btnCvFull']", t.btnCvFull);
+    setText("[data-i18n='metricProjectsLabel']", t.metricProjectsLabel);
+    setText("[data-i18n='metricDisciplinesLabel']", t.metricDisciplinesLabel);
+    setText("[data-i18n='metricAvailLabel']", t.metricAvailLabel);
+    setText("[data-i18n='heroKicker']", t.heroKicker);
+    setText("[data-i18n='heroCaptionBtn']", t.heroCaptionBtn);
+
+    setText("[data-i18n='workEyebrow']", t.workEyebrow);
+    setText("[data-i18n='workTitle']", t.workTitle);
+    setText("[data-i18n='workSubtitle']", t.workSubtitle);
+    setText("[data-i18n='carouselLabel']", t.carouselLabel);
+    setText("[data-i18n='catEyebrow']", t.catEyebrow);
+    setText("[data-i18n='catTitle']", t.catTitle);
+    setText("[data-i18n='catPromptText']", t.catPromptText);
+    setText("[data-i18n='catPromptBtn']", t.catPromptBtn);
+    setText("[data-i18n='drawerClose']", t.drawerClose);
+
+    const searchInput = document.getElementById("portfolio-search");
+    if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+
+    setText("[data-i18n='servicesEyebrow']", t.servicesEyebrow);
+    setText("[data-i18n='servicesTitle']", t.servicesTitle);
+    setText("[data-i18n='servicesSubtitle']", t.servicesSubtitle);
+    setText("[data-i18n='s1Title']", t.s1Title);
+    setText("[data-i18n='s1Desc']", t.s1Desc);
+    setText("[data-i18n='s1Meta']", t.s1Meta);
+    setText("[data-i18n='s2Title']", t.s2Title);
+    setText("[data-i18n='s2Desc']", t.s2Desc);
+    setText("[data-i18n='s2Meta']", t.s2Meta);
+    setText("[data-i18n='s3Title']", t.s3Title);
+    setText("[data-i18n='s3Desc']", t.s3Desc);
+    setText("[data-i18n='s3Meta']", t.s3Meta);
+    setText("[data-i18n='serviceCta']", t.serviceCta);
+
+    renderList("s1-list", t.s1List);
+    renderList("s2-list", t.s2List);
+    renderList("s3-list", t.s3List);
+
+    setText("[data-i18n='aboutEyebrow']", t.aboutEyebrow);
+    setText("[data-i18n='aboutTitle']", t.aboutTitle);
+    setText("[data-i18n='aboutLead']", t.aboutLead);
+    setText("[data-i18n='aboutP1']", t.aboutP1);
+    setText("[data-i18n='aboutP2']", t.aboutP2);
+    setText("[data-i18n='exp1Role']", t.exp1Role);
+    setText("[data-i18n='exp1Place']", t.exp1Place);
+    setText("[data-i18n='exp1Tag']", t.exp1Tag);
+    setText("[data-i18n='exp2Role']", t.exp2Role);
+    setText("[data-i18n='exp2Place']", t.exp2Place);
+    setText("[data-i18n='exp2Tag']", t.exp2Tag);
+    setText("[data-i18n='exp3Role']", t.exp3Role);
+    setText("[data-i18n='exp3Place']", t.exp3Place);
+    setText("[data-i18n='exp3Tag']", t.exp3Tag);
+    setText("[data-i18n='stackTitle1']", t.stackTitle1);
+    setText("[data-i18n='stackTitle2']", t.stackTitle2);
+    setText("[data-i18n='stackTitle3']", t.stackTitle3);
+
+    const modWrap = document.getElementById("modalities-tags");
+    if (modWrap) {
+      modWrap.innerHTML = t.modalities.map((m) => `<span class="stack-tag">${m}</span>`).join("");
+    }
+
+    setText("[data-i18n='contactEyebrow']", t.contactEyebrow);
+    setText("[data-i18n='contactTitle']", t.contactTitle);
+    setText("[data-i18n='contactDesc']", t.contactDesc);
+    setText("[data-i18n='contactEmailLabel']", t.contactEmailLabel);
+    setText("[data-i18n='contactLocationLabel']", t.contactLocationLabel);
+    setText("[data-i18n='contactLocationVal']", t.contactLocationVal);
+    setText("[data-i18n='contactProfilesLabel']", t.contactProfilesLabel);
+
+    setText("[data-i18n='formName']", t.formName);
+    setText("[data-i18n='formEmail']", t.formEmail);
+    setText("[data-i18n='formService']", t.formService);
+    setText("[data-i18n='formMessage']", t.formMessage);
+    setText("[data-i18n='formSubmit']", t.formSubmit);
+    setText("[data-i18n='footerCopy']", t.footerCopy);
+
+    const msgEl = document.getElementById("q-message");
+    if (msgEl) msgEl.placeholder = t.formPlaceholder;
+
+    populateSelect("q-service", t.formServiceOpts);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+    });
+
+    renderPreviewCarousel();
+    renderCategoryCards();
+    renderCategoryDrawer();
+    if (state.activeProjectId) openModal(state.activeProjectId);
+  }
+
+  function renderList(id, items) {
+    const ul = document.getElementById(id);
+    if (!ul) return;
+    ul.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+  }
+
+  function populateSelect(id, options) {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+    sel.innerHTML = options.map((opt, idx) => `<option value="${idx}">${opt}</option>`).join("");
+    sel.selectedIndex = Math.min(prevIdx, options.length - 1);
+  }
+
+  function projectCardHTML(p, extraClass) {
+    const t = I18N[state.lang];
+    const copy = p[state.lang];
+    const catLabels = CATEGORY_LABELS[state.lang];
+    const catClass = (p.category === "marketing" || p.category === "motion") ? "marketing" : p.category === "2d" ? "two-d" : "";
+    const sourceClass = (p.category === "marketing" || p.category === "motion") ? "canva" : "";
+
+    return `
+      <button type="button" class="${extraClass}" data-project-id="${p.id}">
+        <div class="project-thumb">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <span class="project-source-tag ${sourceClass}">${p.source}</span>
+        </div>
+        <div class="project-body">
+          <span class="project-category ${catClass}">${catLabels[p.category]}</span>
+          <h3 class="project-title">${p.title}</h3>
+          <p class="project-excerpt">${copy.excerpt}</p>
+          <div class="project-footer">
+            <div class="tool-chips">
+              ${p.tools.slice(0, 2).map((tool) => `<span class="tool-chip">${tool}</span>`).join("")}
+            </div>
+            <span>${t.viewDetails}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  function renderPreviewCarousel() {
+    const track = document.getElementById("preview-carousel");
+    if (!track) return;
+
+    const previewItems = PREVIEW_IDS
+      .map((id) => projects.find((p) => p.id === id))
+      .filter(Boolean);
+
+    track.innerHTML = previewItems.map((p) => projectCardHTML(p, "carousel-slide")).join("");
+
+    track.querySelectorAll("[data-project-id]").forEach((card) => {
+      card.addEventListener("click", () => openModal(card.dataset.projectId));
+    });
+  }
+
+  function renderCategoryCards() {
+    const container = document.getElementById("category-cards");
+    if (!container) return;
+
+    const t = I18N[state.lang];
+
+    container.innerHTML = CATEGORIES.map((cat) => {
+      const catProjects = projects.filter((p) => p.category === cat.id);
+      const coverProj = projects.find((p) => p.id === cat.coverProjectId) || catProjects[0];
+      const coverSrc = coverProj ? coverProj.image : "";
+      const copy = cat[state.lang];
+      const isActive = state.activeCategory === cat.id && !state.query.trim();
+
+      return `
+        <button type="button" class="category-card ${isActive ? "active" : ""}" data-cat-id="${cat.id}">
+          <div class="category-card-media">
+            <img src="${coverSrc}" alt="${copy.title}" loading="lazy" />
+            <span class="category-count-pill">${catProjects.length}</span>
+          </div>
+          <div class="category-card-body">
+            <h4 class="category-card-title">${copy.title}</h4>
+            <p class="category-card-desc">${copy.shortDesc}</p>
+            <span class="category-card-cta">${isActive ? t.catOpenCta : t.catExploreCta}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-cat-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.catId;
+        state.query = "";
+        const searchInput = document.getElementById("portfolio-search");
+        if (searchInput) searchInput.value = "";
+
+        state.activeCategory = state.activeCategory === id ? null : id;
+        renderCategoryCards();
+        renderCategoryDrawer();
+
+        if (state.activeCategory) {
+          const drawer = document.getElementById("category-drawer");
+          if (drawer) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  }
+
+  function renderCategoryDrawer() {
+    const drawer = document.getElementById("category-drawer");
+    const prompt = document.getElementById("category-prompt");
+    const grid = document.getElementById("projects-grid");
+    const titleEl = document.getElementById("drawer-title");
+    const subEl = document.getElementById("drawer-sub");
+    if (!drawer || !grid) return;
+
+    const t = I18N[state.lang];
+    const q = state.query.trim().toLowerCase();
+
+    if (!q && !state.activeCategory) {
+      drawer.classList.remove("open");
+      if (prompt) prompt.style.display = "flex";
+      return;
+    }
+
+    drawer.classList.add("open");
+    if (prompt) prompt.style.display = "none";
+
+    let items = [];
+    if (q) {
+      items = projects.filter((p) => {
+        const copy = p[state.lang];
+        const hay = `${p.title} ${p.source} ${p.tools.join(" ")} ${copy.role} ${copy.excerpt}`.toLowerCase();
+        return hay.includes(q);
+      });
+      titleEl.textContent = `${t.searchResultsTitle}: "${state.query.trim()}" (${items.length})`;
+      subEl.textContent = "";
+    } else {
+      const catMeta = CATEGORIES.find((c) => c.id === state.activeCategory);
+      items = projects.filter((p) => p.category === state.activeCategory);
+      if (catMeta) {
+        titleEl.textContent = `${catMeta[state.lang].title} (${items.length})`;
+        subEl.textContent = catMeta[state.lang].drawerSub;
+      }
+    }
+
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty-state">${t.emptyState}</div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map((p) => projectCardHTML(p, "project-card")).join("");
+
+    grid.querySelectorAll("[data-project-id]").forEach((card) => {
+      card.addEventListener("click", () => openModal(card.dataset.projectId));
+    });
+  }
+
+  function openModal(id) {
+    const project = projects.find((p) => p.id === id);
+    if (!project) return;
+    state.activeProjectId = id;
+
+    const t = I18N[state.lang];
+    const copy = project[state.lang];
+    const catLabel = CATEGORY_LABELS[state.lang][project.category];
+
+    const modalImg = document.getElementById("modal-img");
+    const modalVideo = document.getElementById("modal-video");
+    const canvaSlot = document.getElementById("modal-canva-slot");
+    const galleryEl = document.getElementById("modal-gallery");
+
+    function showMediaItem(item) {
+      if (!item) {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.style.display = "none";
+        modalImg.style.display = "none";
+        canvaSlot.style.display = "flex";
+        document.getElementById("modal-canva-heading").textContent = project.title;
+        return;
+      }
+      canvaSlot.style.display = "none";
+      if (item.type === "video") {
+        modalImg.style.display = "none";
+        modalVideo.style.display = "block";
+        modalVideo.poster = item.poster || project.image || "";
+        modalVideo.src = item.src;
+        modalVideo.load();
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.style.display = "none";
+        modalImg.style.display = "block";
+        modalImg.src = item.src;
+        modalImg.alt = item.label || project.title;
+      }
+    }
+
+    let mediaItems = [];
+    if (Array.isArray(project.mediaGallery) && project.mediaGallery.length) {
+      mediaItems = project.mediaGallery;
+    } else if (Array.isArray(project.gallery) && project.gallery.length) {
+      mediaItems = project.gallery.map((src, idx) => ({ type: "image", src, label: `${idx + 1}` }));
+    } else if (project.image) {
+      mediaItems = [{ type: "image", src: project.image, label: project.title }];
+    }
+
+    showMediaItem(mediaItems[0] || null);
+
+    if (mediaItems.length > 1) {
+      galleryEl.style.display = "flex";
+      galleryEl.innerHTML = mediaItems
+        .map((item, idx) => {
+          const thumbSrc = item.type === "video" ? (item.poster || project.image) : item.src;
+          const badge = item.type === "video"
+            ? `<span class="thumb-badge">▶ ${item.label || "Video"}</span>`
+            : (item.label && isNaN(Number(item.label)) ? `<span class="thumb-badge">${item.label}</span>` : "");
+          return `
+            <button type="button" class="modal-gallery-thumb ${idx === 0 ? "active" : ""}" data-gallery-idx="${idx}">
+              <img src="${thumbSrc}" alt="${item.label || project.title}" />
+              ${badge}
+            </button>
+          `;
+        })
+        .join("");
+      galleryEl.querySelectorAll("[data-gallery-idx]").forEach((thumbBtn) => {
+        thumbBtn.addEventListener("click", () => {
+          const idx = Number(thumbBtn.dataset.galleryIdx);
+          showMediaItem(mediaItems[idx]);
+          galleryEl.querySelectorAll(".modal-gallery-thumb").forEach((b) => b.classList.remove("active"));
+          thumbBtn.classList.add("active");
+        });
+      });
+    } else {
+      galleryEl.style.display = "none";
+      galleryEl.innerHTML = "";
+    }
+
+    document.getElementById("modal-cat").textContent = `${catLabel} · ${project.source}`;
+    document.getElementById("modal-role").textContent = copy.role;
+    document.getElementById("modal-title").textContent = project.title;
+
+    const descEl = document.getElementById("modal-desc");
+    if (Array.isArray(copy.description)) {
+      descEl.innerHTML = copy.description.map((para) => `<p>${para}</p>`).join("");
+    } else {
+      descEl.innerHTML = `<p>${copy.description}</p>`;
+    }
+
+    const videosEl = document.getElementById("modal-videos");
+    const videos = Array.isArray(project.videos) ? project.videos : [];
+    if (videos.length) {
+      videosEl.style.display = "flex";
+      videosEl.innerHTML = videos
+        .map(
+          (v) =>
+            `<a href="${v.url}" target="_blank" rel="noopener" class="video-link-btn">▶ ${v.label}</a>`
+        )
+        .join("");
+    } else {
+      videosEl.style.display = "none";
+      videosEl.innerHTML = "";
+    }
+
+    const noteEl = document.getElementById("modal-note");
+    noteEl.style.display = "none";
+
+    document.getElementById("modal-tools").innerHTML = project.tools
+      .map((tool) => `<span class="stack-tag">${tool}</span>`)
+      .join("");
+
+    const artBtn = document.getElementById("modal-artstation-btn");
+    if (project.artstationUrl) {
+      artBtn.href = project.artstationUrl;
+      artBtn.textContent = t.modalArtstation;
+      artBtn.style.display = "inline-flex";
+    } else {
+      artBtn.style.display = "none";
+    }
+
+    const quoteBtn = document.getElementById("modal-quote-btn");
+    quoteBtn.textContent = t.modalContactSimilar;
+    quoteBtn.onclick = () => {
+      closeModal();
+      preselectInquiry(project.category, project.title);
+    };
+
+    document.getElementById("project-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    state.activeProjectId = null;
+    const modalVideo = document.getElementById("modal-video");
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+    }
+    document.getElementById("project-modal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function preselectInquiry(category, refTitle) {
+    const mapIdx = { rig: 0, "2d": 1, motion: 1, other: 1, marketing: 2 };
+    const sel = document.getElementById("q-service");
+    if (sel && mapIdx[category] !== undefined) {
+      sel.selectedIndex = mapIdx[category];
+    }
+    const msg = document.getElementById("q-message");
+    if (msg && refTitle) {
+      const prefix = state.lang === "es"
+        ? `Hola Raoul, me gustó mucho tu proyecto "${refTitle}" y me gustaría contactarte para platicar sobre algo similar: `
+        : `Hi Raoul, I really liked your project "${refTitle}" and would love to get in touch about something similar: `;
+      msg.value = prefix;
+    }
+    document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => msg && msg.focus(), 450);
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        applyTranslations();
+      });
+    });
+
+    const track = document.getElementById("preview-carousel");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    if (track && prevBtn && nextBtn) {
+      prevBtn.addEventListener("click", () => {
+        track.scrollBy({ left: -Math.max(320, track.clientWidth * 0.72), behavior: "smooth" });
+      });
+      nextBtn.addEventListener("click", () => {
+        track.scrollBy({ left: Math.max(320, track.clientWidth * 0.72), behavior: "smooth" });
+      });
+    }
+
+    const openFirstBtn = document.getElementById("open-first-cat-btn");
+    if (openFirstBtn) {
+      openFirstBtn.addEventListener("click", () => {
+        state.activeCategory = "rig";
+        renderCategoryCards();
+        renderCategoryDrawer();
+      });
+    }
+
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    if (drawerCloseBtn) {
+      drawerCloseBtn.addEventListener("click", () => {
+        state.activeCategory = null;
+        state.query = "";
+        const searchInput = document.getElementById("portfolio-search");
+        if (searchInput) searchInput.value = "";
+        renderCategoryCards();
+        renderCategoryDrawer();
+      });
+    }
+
+    const searchInput = document.getElementById("portfolio-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderCategoryCards();
+        renderCategoryDrawer();
+      });
+    }
+
+    const heroInspectBtn = document.getElementById("hero-inspect-btn");
+    if (heroInspectBtn) {
+      heroInspectBtn.addEventListener("click", () => openModal("centinel-ball-robot"));
+    }
+
+    document.querySelectorAll("[data-service-quote]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        preselectInquiry(btn.dataset.serviceQuote, "");
+      });
+    });
+
+    const CV_EMBED_URL = "https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view?embed";
+    const cvModal = document.getElementById("cv-modal");
+    const cvIframe = document.getElementById("cv-iframe");
+    const cvCloseBtn = document.getElementById("cv-close-btn");
+
+    function openCvModal(e) {
+      if (e) e.preventDefault();
+      if (!cvModal) return;
+      if (cvIframe && !cvIframe.getAttribute("src")) {
+        cvIframe.setAttribute("src", CV_EMBED_URL);
+      }
+      cvModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-open-cv]").forEach((el) => {
+      el.addEventListener("click", openCvModal);
+    });
+    if (cvCloseBtn) cvCloseBtn.addEventListener("click", closeCvModal);
+    if (cvModal) {
+      cvModal.addEventListener("click", (e) => {
+        if (e.target.id === "cv-modal") closeCvModal();
+      });
+    }
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    document.getElementById("project-modal").addEventListener("click", (e) => {
+      if (e.target.id === "project-modal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (state.activeProjectId) closeModal();
+        if (cvModal && cvModal.classList.contains("open")) closeCvModal();
+      }
+    });
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener("click", () => {
+        mobileDrawer.classList.toggle("open");
+      });
+      mobileDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileDrawer.classList.remove("open"));
+      });
+    }
+
+    const form = document.getElementById("quote-form");
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const t = I18N[state.lang];
+        const name = document.getElementById("q-name").value.trim();
+        const email = document.getElementById("q-email").value.trim();
+        const website = (document.getElementById("q-website") || {}).value || "";
+        const serviceSel = document.getElementById("q-service");
+        const serviceText = serviceSel.options[serviceSel.selectedIndex].text;
+        const message = document.getElementById("q-message").value.trim();
+
+        const subject = encodeURIComponent(`[Studio Le Chevallier] ${serviceText} — ${name}`);
+        const body = encodeURIComponent(
+          `Nombre / Name: ${name}\nEmail: ${email}\nMotivo / Topic: ${serviceText}\n\nMensaje / Message:\n${message}`
+        );
+        const mailtoHref = `mailto:raoul@studiolechevallier.com?subject=${subject}&body=${body}`;
+
+        const status = document.getElementById("form-status");
+        status.textContent = t.formSending;
+        status.classList.add("visible");
+
+        // Try live Hostinger contact.php first; gracefully fall back to mailto in static/preview mode
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const resp = await fetch("contact.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, email, topic: serviceText, message, website })
+            });
+            if (resp.ok) {
+              const json = await resp.json().catch(() => ({}));
+              if (json && json.ok) {
+                status.textContent = t.formSentOk;
+                form.reset();
+                return;
+              }
+            }
+          }
+        } catch (_) {
+          // Preview or offline mode: fall through to mailto link
+        }
+
+        status.innerHTML = `${t.formSuccess}<br><a href="${mailtoHref}" style="color: var(--accent); font-weight: 600; display: inline-block; margin-top: 0.4rem;">${t.formMailtoBtn}</a>`;
+      });
+    }
+  }
+
+  bindEvents();
+  applyTranslations();
+})();
