@@ -23,7 +23,7 @@
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#perfil" data-i18n="navAbout">Perfil</a>
-        <a href="#articulos" data-i18n="navArticles">Artículos</a>
+        <a href="articulos.html" data-i18n="navArticles">Artículos</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
       </nav>
 
@@ -62,7 +62,7 @@
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#perfil" data-i18n="navAbout">Perfil</a>
-        <a href="#articulos" data-i18n="navArticles">Artículos</a>
+        <a href="articulos.html" data-i18n="navArticles">Artículos</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
         <a href="#contacto" data-i18n="navCta">Contactar</a>
         <div class="mobile-social-row">
@@ -391,31 +391,33 @@
       </div>
     </section>
 
-    <!-- Editorial Articles (La Llave de Pandora) -->
-    <section id="articulos" class="section">
+    <!-- Editorial Articles Preview (La Llave de Pandora) -->
+    <section id="articulos" class="section articles-preview-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
           <div>
             <p class="section-eyebrow" data-i18n="articlesEyebrow">COLUMNA EDITORIAL · REVISTA LA LLAVE DE PANDORA</p>
             <h2 class="section-title" data-i18n="articlesTitle">Crónicas de un Universitario</h2>
           </div>
-          <p class="section-subtitle" data-i18n="articlesSubtitle">
-            Mi columna recurrente en la revista cultural La Llave de Pandora: 33 artículos publicados donde comparto anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.
-          </p>
+          <a href="articulos.html" class="btn btn-primary btn-sm" data-i18n="articlesAllPageBtn">Ver las 33 columnas →</a>
         </div>
 
-        <div class="articles-toolbar">
-          <div id="articles-filters" class="articles-filters" role="group" aria-label="Filtrar por año"></div>
-          <div class="articles-ext-links">
-            <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesColBtn">Ver columna oficial ↗</a>
-            <a href="https://lallavedepandora.com/2018/06/26/raoul-le-chevallier-jimenez/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesAuthorBtn">Perfil de autor ↗</a>
+        <div id="article-latest"></div>
+
+        <div class="articles-mini-block">
+          <div class="carousel-head" style="margin-bottom: 0.9rem;">
+            <span class="carousel-label" data-i18n="articlesMiniLabel">COLUMNAS RECIENTES · VISTA PREVIA</span>
+            <div class="carousel-controls">
+              <button type="button" id="articles-mini-prev" class="carousel-arrow" aria-label="Anterior">←</button>
+              <button type="button" id="articles-mini-next" class="carousel-arrow" aria-label="Siguiente">→</button>
+            </div>
           </div>
+          <div id="articles-mini-carousel" class="articles-mini-track"></div>
         </div>
 
-        <div id="articles-grid" class="articles-grid"></div>
-
-        <div id="articles-footer" class="articles-footer">
-          <button type="button" id="articles-toggle-btn" class="btn btn-secondary"></button>
+        <div class="articles-preview-footer">
+          <a href="articulos.html" class="btn btn-secondary" data-i18n="articlesMoreBtn">Mostrar más — Ir a todas las columnas (33) →</a>
+          <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesColBtn">Revista La Llave de Pandora ↗</a>
         </div>
       </div>
     </section>

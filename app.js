@@ -105,13 +105,12 @@
 
       articlesEyebrow: "COLUMNA EDITORIAL · REVISTA LA LLAVE DE PANDORA",
       articlesTitle: "Crónicas de un Universitario",
-      articlesSubtitle: "Mi columna recurrente en la revista cultural La Llave de Pandora: 33 artículos publicados donde comparto anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.",
-      articlesColBtn: "Ver columna oficial ↗",
-      articlesAuthorBtn: "Perfil de autor ↗",
-      articlesAllFilter: "Todos",
+      articlesAllPageBtn: "Ver las 33 columnas →",
+      articlesLatestKicker: "ÚLTIMA COLUMNA PUBLICADA",
+      articlesMiniLabel: "COLUMNAS RECIENTES · VISTA PREVIA",
+      articlesMoreBtn: "Mostrar más — Ir a todas las columnas (33) →",
+      articlesColBtn: "Revista La Llave de Pandora ↗",
       articlesReadCta: "Leer artículo ↗",
-      articlesShowAll: "Explorar los {n} artículos ↓",
-      articlesShowLess: "Mostrar los 6 más recientes ↑",
 
       contactEyebrow: "CONTACTO DIRECTO",
       contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
@@ -250,13 +249,12 @@
 
       articlesEyebrow: "EDITORIAL COLUMN · LA LLAVE DE PANDORA MAGAZINE",
       articlesTitle: "Crónicas de un Universitario",
-      articlesSubtitle: "My recurring Spanish-language column for cultural magazine La Llave de Pandora: 33 published essays sharing stories, humor, and reflections on university life, studying animation, and creative growth.",
-      articlesColBtn: "Official column ↗",
-      articlesAuthorBtn: "Author profile ↗",
-      articlesAllFilter: "All",
+      articlesAllPageBtn: "View all 33 columns →",
+      articlesLatestKicker: "LATEST PUBLISHED COLUMN",
+      articlesMiniLabel: "RECENT COLUMNS · QUICK PREVIEW",
+      articlesMoreBtn: "Show more — Browse all 33 columns →",
+      articlesColBtn: "La Llave de Pandora Magazine ↗",
       articlesReadCta: "Read article ↗",
-      articlesShowAll: "Explore all {n} articles ↓",
-      articlesShowLess: "Show 6 latest ↑",
 
       contactEyebrow: "DIRECT INQUIRY",
       contactTitle: "Have a project, studio role, or campaign in mind?",
@@ -397,13 +395,15 @@
     }
   };
 
+  const savedLang = (() => {
+    try { return localStorage.getItem("slc_lang"); } catch (_) { return null; }
+  })();
+
   let state = {
-    lang: "es",
+    lang: savedLang === "en" ? "en" : "es",
     activeCategory: null, // Starts clean: carousel + 5 category cards; drawer opens on click or search
     query: "",
-    activeProjectId: null,
-    articlesYear: "all",
-    articlesExpanded: false
+    activeProjectId: null
   };
 
   const articles = Array.isArray(window.STUDIO_ARTICLES) ? window.STUDIO_ARTICLES : [];
@@ -532,9 +532,10 @@
 
     setText("[data-i18n='articlesEyebrow']", t.articlesEyebrow);
     setText("[data-i18n='articlesTitle']", t.articlesTitle);
-    setText("[data-i18n='articlesSubtitle']", t.articlesSubtitle);
+    setText("[data-i18n='articlesAllPageBtn']", t.articlesAllPageBtn);
+    setText("[data-i18n='articlesMiniLabel']", t.articlesMiniLabel);
+    setText("[data-i18n='articlesMoreBtn']", t.articlesMoreBtn);
     setText("[data-i18n='articlesColBtn']", t.articlesColBtn);
-    setText("[data-i18n='articlesAuthorBtn']", t.articlesAuthorBtn);
 
     setText("[data-i18n='contactEyebrow']", t.contactEyebrow);
     setText("[data-i18n='contactTitle']", t.contactTitle);
@@ -577,79 +578,51 @@
   }
 
   function renderArticles() {
-    const grid = document.getElementById("articles-grid");
-    const filtersEl = document.getElementById("articles-filters");
-    const footerEl = document.getElementById("articles-footer");
-    const toggleBtn = document.getElementById("articles-toggle-btn");
-    if (!grid || !articles.length) return;
+    const latestEl = document.getElementById("article-latest");
+    const miniTrack = document.getElementById("articles-mini-carousel");
+    if (!articles.length) return;
 
     const t = I18N[state.lang];
-    const years = Array.from(new Set(articles.map((a) => a.year))).sort((a, b) => b - a);
+    const latest = articles[0];
 
-    if (filtersEl) {
-      const pills = [
-        { key: "all", label: `${t.articlesAllFilter} (${articles.length})` },
-        ...years.map((y) => ({ key: String(y), label: `${y}` }))
-      ];
-      filtersEl.innerHTML = pills
-        .map(
-          (p) =>
-            `<button type="button" class="article-filter-pill ${state.articlesYear === p.key ? "active" : ""}" data-art-year="${p.key}">${p.label}</button>`
-        )
-        .join("");
-
-      filtersEl.querySelectorAll("[data-art-year]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.articlesYear = btn.dataset.artYear;
-          state.articlesExpanded = state.articlesYear !== "all";
-          renderArticles();
-        });
-      });
+    if (latestEl && latest) {
+      latestEl.innerHTML = `
+        <a href="${latest.url}" target="_blank" rel="noopener" class="article-latest-card">
+          <div class="article-latest-media">
+            ${latest.image ? `<img src="${latest.image}" alt="${latest.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+            <span class="article-date-pill">${formatArticleDate(latest.date)}</span>
+          </div>
+          <div class="article-latest-body">
+            <span class="article-latest-kicker">${t.articlesLatestKicker}</span>
+            <h3 class="article-latest-title">${latest.title}</h3>
+            <p class="article-latest-excerpt">${latest.excerpt}</p>
+            <div class="article-latest-meta">
+              <span>Revista La Llave de Pandora</span>
+              <span class="article-latest-cta">${t.articlesReadCta}</span>
+            </div>
+          </div>
+        </a>
+      `;
     }
 
-    const filtered = state.articlesYear === "all"
-      ? articles
-      : articles.filter((a) => String(a.year) === state.articlesYear);
-
-    const visible = state.articlesExpanded ? filtered : filtered.slice(0, 6);
-
-    grid.innerHTML = visible
-      .map(
-        (a) => `
-          <a href="${a.url}" target="_blank" rel="noopener" class="article-card">
-            <div class="article-thumb">
-              ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
-              <span class="article-date-pill">${formatArticleDate(a.date)}</span>
-            </div>
-            <div class="article-body">
-              <h3 class="article-title">${a.title}</h3>
-              <p class="article-excerpt">${a.excerpt}</p>
-              <span class="article-cta">
-                <span>La Llave de Pandora</span>
-                <span>${t.articlesReadCta}</span>
-              </span>
-            </div>
-          </a>
-        `
-      )
-      .join("");
-
-    if (footerEl && toggleBtn) {
-      if (state.articlesYear === "all" && filtered.length > 6) {
-        footerEl.style.display = "flex";
-        toggleBtn.textContent = state.articlesExpanded
-          ? t.articlesShowLess
-          : t.articlesShowAll.replace("{n}", String(filtered.length));
-        toggleBtn.onclick = () => {
-          state.articlesExpanded = !state.articlesExpanded;
-          renderArticles();
-          if (!state.articlesExpanded) {
-            document.getElementById("articulos").scrollIntoView({ behavior: "smooth" });
-          }
-        };
-      } else {
-        footerEl.style.display = "none";
-      }
+    if (miniTrack) {
+      const recent = articles.slice(1, 9);
+      miniTrack.innerHTML = recent
+        .map(
+          (a) => `
+            <a href="${a.url}" target="_blank" rel="noopener" class="articles-mini-card">
+              <div class="articles-mini-thumb">
+                ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+                <span class="article-date-pill">${formatArticleDate(a.date)}</span>
+              </div>
+              <div class="articles-mini-body">
+                <h4 class="articles-mini-title">${a.title}</h4>
+                <span class="articles-mini-cta">${t.articlesReadCta}</span>
+              </div>
+            </a>
+          `
+        )
+        .join("");
     }
   }
 
@@ -1027,9 +1000,22 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.lang = btn.dataset.lang;
+        try { localStorage.setItem("slc_lang", state.lang); } catch (_) {}
         applyTranslations();
       });
     });
+
+    const miniTrack = document.getElementById("articles-mini-carousel");
+    const miniPrev = document.getElementById("articles-mini-prev");
+    const miniNext = document.getElementById("articles-mini-next");
+    if (miniTrack && miniPrev && miniNext) {
+      miniPrev.addEventListener("click", () => {
+        miniTrack.scrollBy({ left: -Math.max(280, miniTrack.clientWidth * 0.7), behavior: "smooth" });
+      });
+      miniNext.addEventListener("click", () => {
+        miniTrack.scrollBy({ left: Math.max(280, miniTrack.clientWidth * 0.7), behavior: "smooth" });
+      });
+    }
 
     const track = document.getElementById("preview-carousel");
     const prevBtn = document.getElementById("carousel-prev");

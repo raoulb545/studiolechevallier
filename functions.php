@@ -15,6 +15,26 @@ define('SLC_TOKEN_OPTION', 'slc_github_deploy_token');
 define('SLC_DEPLOY_LOG_OPTION', 'slc_github_last_deploy');
 
 /**
+ * Check if current request targets the dedicated Articles / Columns route.
+ */
+function slc_is_articles_route() {
+    $req = isset($_SERVER['REQUEST_URI']) ? wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+    $path = trim((string) $req, '/');
+    return in_array($path, ['articulos', 'columnas', 'writing', 'articulos.html'], true);
+}
+
+/**
+ * Prevent WordPress from returning HTTP 404 on our virtual /articulos/ route.
+ */
+add_filter('pre_handle_404', function ($preempt, $wp_query) {
+    if (!is_admin() && slc_is_articles_route()) {
+        $wp_query->is_404 = false;
+        return true;
+    }
+    return $preempt;
+}, 10, 2);
+
+/**
  * Always render Studio Le Chevallier's index.php on the public frontend,
  * preventing legacy page builders (e.g. Elementor) from hijacking template_include.
  */
