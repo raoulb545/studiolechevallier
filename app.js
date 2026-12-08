@@ -354,7 +354,21 @@
     activeProjectId: null
   };
 
-  const projects = window.STUDIO_PROJECTS || [];
+  const slcConfig = window.SLC_CONFIG || {};
+  const assetBase = slcConfig.assetBase || "";
+  const resolveAsset = (p) => (!p || /^(https?:|data:|\/)/i.test(p)) ? p : `${assetBase}${p}`;
+  const projects = (window.STUDIO_PROJECTS || []).map((p) => ({
+    ...p,
+    image: resolveAsset(p.image),
+    gallery: Array.isArray(p.gallery) ? p.gallery.map(resolveAsset) : p.gallery,
+    mediaGallery: Array.isArray(p.mediaGallery)
+      ? p.mediaGallery.map((m) => ({
+          ...m,
+          src: resolveAsset(m.src),
+          poster: resolveAsset(m.poster)
+        }))
+      : p.mediaGallery
+  }));
 
   function setText(selector, text) {
     document.querySelectorAll(selector).forEach((el) => {
@@ -926,10 +940,11 @@
         status.textContent = t.formSending;
         status.classList.add("visible");
 
-        // Try live Hostinger contact.php first; gracefully fall back to mailto in static/preview mode
+        // Try live endpoint (WordPress REST API or Hostinger contact.php); gracefully fall back to mailto
         try {
           if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-            const resp = await fetch("contact.php", {
+            const contactUrl = slcConfig.contactUrl || "contact.php";
+            const resp = await fetch(contactUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ name, email, topic: serviceText, message, website })

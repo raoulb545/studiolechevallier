@@ -1,0 +1,34 @@
+name: Deploy to Studio Le Chevallier (WordPress)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger WordPress GitHub Sync
+        run: |
+          if [ -z "${{ secrets.WP_DEPLOY_TOKEN }}" ]; then
+            echo "WP_DEPLOY_TOKEN secret is not configured yet. Skipping live deploy."
+            exit 0
+          fi
+
+          response=$(curl -sS -w "\n%{http_code}" -X POST \
+            -H "X-SLC-Deploy-Token: ${{ secrets.WP_DEPLOY_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            "https://studiolechevallier.com/wp-json/slc/v1/deploy")
+
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+
+          echo "HTTP Status: $http_code"
+          echo "Response: $body"
+
+          if [ "$http_code" -ne 200 ]; then
+            echo "Deployment failed!"
+            exit 1
+          fi
