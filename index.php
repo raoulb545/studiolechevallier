@@ -42,6 +42,8 @@ $config_script = '<script>window.SLC_CONFIG = ' . $slc_config . ';</script>' . "
 
 $replacements = [
     'href="styles.css"'       => 'href="' . esc_url($theme_uri . 'styles.css?v=' . $css_ver) . '"',
+    'href="assets/'           => 'href="' . esc_url($theme_uri . 'assets/'),
+    'content="assets/'        => 'content="' . esc_url($theme_uri . 'assets/'),
     'src="assets/'            => 'src="' . esc_url($theme_uri . 'assets/'),
     'href="articulos.html"'   => 'href="' . esc_url($home_url . 'articulos/') . '"',
     'href="index.html#'       => 'href="' . esc_url($home_url) . '#',

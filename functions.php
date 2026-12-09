@@ -35,6 +35,54 @@ add_filter('pre_handle_404', function ($preempt, $wp_query) {
 }, 10, 2);
 
 /**
+ * Serve a clean, canonical sitemap.xml listing only real Studio Le Chevallier URLs
+ * (overrides legacy AI Globe / WooCommerce demo sitemaps from AIOSEO).
+ */
+add_action('init', function () {
+    $req  = isset($_SERVER['REQUEST_URI']) ? wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+    $path = trim((string) $req, '/');
+
+    if ($path === 'sitemap.xml' || $path === 'wp-sitemap.xml') {
+        $theme_dir = get_template_directory();
+        $home_mod  = file_exists($theme_dir . '/index.html') ? gmdate('c', filemtime($theme_dir . '/index.html')) : gmdate('c');
+        $art_mod   = file_exists($theme_dir . '/articles-data.js') ? gmdate('c', filemtime($theme_dir . '/articles-data.js')) : gmdate('c');
+
+        status_header(200);
+        header('Content-Type: application/xml; charset=UTF-8');
+        header('X-Robots-Tag: noindex, follow');
+        echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        echo "  <url>\n";
+        echo "    <loc>https://studiolechevallier.com/</loc>\n";
+        echo "    <lastmod>{$home_mod}</lastmod>\n";
+        echo "    <changefreq>weekly</changefreq>\n";
+        echo "    <priority>1.0</priority>\n";
+        echo "  </url>\n";
+        echo "  <url>\n";
+        echo "    <loc>https://studiolechevallier.com/articulos/</loc>\n";
+        echo "    <lastmod>{$art_mod}</lastmod>\n";
+        echo "    <changefreq>monthly</changefreq>\n";
+        echo "    <priority>0.8</priority>\n";
+        echo "  </url>\n";
+        echo "</urlset>\n";
+        exit;
+    }
+}, 1);
+
+/**
+ * Clean robots.txt pointing crawlers straight to our canonical sitemap.xml.
+ */
+add_filter('robots_txt', function () {
+    return "User-agent: *\n"
+         . "Allow: /\n"
+         . "Disallow: /wp-admin/\n"
+         . "Allow: /wp-admin/admin-ajax.php\n"
+         . "Disallow: /wp-json/\n"
+         . "Disallow: /*?add-to-cart=\n\n"
+         . "Sitemap: https://studiolechevallier.com/sitemap.xml\n";
+}, PHP_INT_MAX);
+
+/**
  * Always render Studio Le Chevallier's index.php on the public frontend,
  * preventing legacy page builders (e.g. Elementor) from hijacking template_include.
  */
