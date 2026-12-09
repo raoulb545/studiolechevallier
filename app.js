@@ -18,7 +18,7 @@
       heroBtnContact: "Contactar",
       btnCv: "Ver CV",
       btnCvFull: "Ver Currículum (CV)",
-      metricProjectsLabel: "Proyectos reales (ArtStation + Louvet)",
+      metricProjectsLabel: "Proyectos reales (3D, Web & Marca)",
       metricDisciplinesLabel: "Categorías especializadas",
       metricAvailLabel: "Freelance, contrato y empleo",
       heroKicker: "PROYECTO REAL · ARTSTATION",
@@ -26,11 +26,11 @@
 
       workEyebrow: "PORTAFOLIO INTERACTIVO",
       workTitle: "Vista Previa & Categorías por Disciplina",
-      workSubtitle: "Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, galerías y animaciones sin saturar la pantalla.",
-      carouselLabel: "VISTA PREVIA DESTACADA · SELECCIÓN DE LAS 5 DISCIPLINAS",
+      workSubtitle: "Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, sitios web, galerías y animaciones sin saturar la pantalla.",
+      carouselLabel: "VISTA PREVIA DESTACADA · SELECCIÓN DE LAS 6 DISCIPLINAS",
       catEyebrow: "EXPLORAR POR TIPO DE PROYECTO",
       catTitle: "Elige una categoría para abrir sus proyectos",
-      catPromptText: "Haz clic en cualquiera de las 5 categorías arriba para desplegar únicamente los proyectos de esa disciplina.",
+      catPromptText: "Haz clic en cualquiera de las 6 categorías arriba para desplegar únicamente los proyectos de esa disciplina.",
       catPromptBtn: "Abrir Rigging 3D",
       catExploreCta: "Ver proyectos →",
       catOpenCta: "Abierta ✓",
@@ -60,12 +60,12 @@
         "Visuales para video mapping y storytelling de marca"
       ],
       s2Meta: "Proyectos a medida",
-      s3Title: "Diseño Visual & Marketing Digital",
-      s3Desc: "Experiencia práctica en agencia (Louvet & Partners) creando piezas visuales que posicionan y venden marcas.",
+      s3Title: "Diseño Web, Branding & Marketing Digital",
+      s3Desc: "Creación de sitios web y apps interactivas (Save Democracy, Mezcal Xquiá) junto con identidad visual y campañas en agencia (Louvet & Partners).",
       s3List: [
-        "Campañas de redes sociales y anuncios en Canva / Photoshop",
+        "Sitios web a medida, portales interactivos y e-commerce",
         "Identidad visual, manuales de marca y mockups de empaque",
-        "Videos cortos y creatividades enfocadas en conversión"
+        "Campañas de redes sociales, anuncios y creatividad en Canva / Photoshop"
       ],
       s3Meta: "Proyectos o colaboraciones",
       serviceCta: "Contactar",
@@ -126,6 +126,7 @@
       formServiceOpts: [
         "Rigging 3D (Personaje / Criatura / Mecánico)",
         "Animación 2D / Motion Logos / Video Mapping",
+        "Diseño Web, Apps & Identidad de Marca",
         "Diseño Visual, Branding & Marketing Digital",
         "Oferta de empleo / Colaboración con estudio",
         "Consulta general"
@@ -144,6 +145,7 @@
       cvDirectLink: "Ver en Canva ↗",
 
       modalArtstation: "Ver proyecto en ArtStation ↗",
+      modalLiveSite: "Visitar sitio en vivo ↗",
       modalContactSimilar: "Contactar sobre este proyecto",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     },
@@ -162,7 +164,7 @@
       heroBtnContact: "Contact",
       btnCv: "View Resume",
       btnCvFull: "View Resume (CV)",
-      metricProjectsLabel: "Real works (ArtStation + Louvet)",
+      metricProjectsLabel: "Real works (3D, Web & Brand)",
       metricDisciplinesLabel: "Specialized categories",
       metricAvailLabel: "Freelance, contract & full-time",
       heroKicker: "ORIGINAL WORK · ARTSTATION",
@@ -170,11 +172,11 @@
 
       workEyebrow: "SELECTED PORTFOLIO",
       workTitle: "Preview Reel & Categorized Disciplines",
-      workSubtitle: "Browse a quick visual preview in the carousel or open any discipline below to inspect its dedicated projects, galleries, and looping animations.",
-      carouselLabel: "FEATURED PREVIEW · HIGHLIGHTS ACROSS ALL 5 DISCIPLINES",
+      workSubtitle: "Browse a quick visual preview in the carousel or open any discipline below to inspect its dedicated projects, live websites, galleries, and looping animations.",
+      carouselLabel: "FEATURED PREVIEW · HIGHLIGHTS ACROSS ALL 6 DISCIPLINES",
       catEyebrow: "EXPLORE BY PROJECT TYPE",
       catTitle: "Choose a category to open its projects",
-      catPromptText: "Click any of the 5 categories above to reveal only the works from that discipline.",
+      catPromptText: "Click any of the 6 categories above to reveal only the works from that discipline.",
       catPromptBtn: "Open 3D Rigging",
       catExploreCta: "Open category →",
       catOpenCta: "Opened ✓",
@@ -204,12 +206,12 @@
         "Projection mapping visuals and branded motion pieces"
       ],
       s2Meta: "Custom production timelines",
-      s3Title: "Visual Design & Digital Marketing",
-      s3Desc: "Agency-tested experience (Louvet & Partners) delivering cohesive brand graphics and campaigns that convert.",
+      s3Title: "Web Design, Branding & Digital Marketing",
+      s3Desc: "Custom websites and interactive web apps (Save Democracy, Mezcal Xquiá) paired with agency-tested brand identity & campaigns (Louvet & Partners).",
       s3List: [
-        "Social media campaigns and ad sets in Canva & Photoshop",
-        "Visual identity manuals, packaging mockups & pitch decks",
-        "Short-form animated ads built for scroll-stopping recall"
+        "Custom websites, interactive civic/web apps & e-commerce",
+        "Visual identity manuals, brand systems & packaging mockups",
+        "Social media campaigns, ad sets & editorial graphics in Canva / Photoshop"
       ],
       s3Meta: "Projects & collaborations",
       serviceCta: "Contact",
@@ -270,6 +272,7 @@
       formServiceOpts: [
         "3D Rigging (Character / Creature / Mechanical)",
         "2D Animation / Motion Logos / Video Mapping",
+        "Web Design, Apps & Brand Identity",
         "Visual Design, Branding & Digital Marketing",
         "Job opportunity / Studio collaboration",
         "General inquiry"
@@ -288,6 +291,7 @@
       cvDirectLink: "Open on Canva ↗",
 
       modalArtstation: "Open on ArtStation ↗",
+      modalLiveSite: "Visit live website ↗",
       modalContactSimilar: "Contact about this project",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     }
@@ -337,17 +341,31 @@
       }
     },
     {
+      id: "web",
+      coverProjectId: "save-democracy-web",
+      es: {
+        title: "Diseño Web, Apps & Marca",
+        shortDesc: "Sitios web reales, apps interactivas e identidad digital en vivo.",
+        drawerSub: "Sitios web y aplicaciones interactivas diseñados y publicados en producción."
+      },
+      en: {
+        title: "Web, Apps & Brand Design",
+        shortDesc: "Live websites, interactive web apps, and digital brand experiences.",
+        drawerSub: "Production websites and interactive web apps designed and launched live."
+      }
+    },
+    {
       id: "marketing",
       coverProjectId: "bruna-brand-packaging",
       es: {
         title: "Branding & Marketing Digital",
-        shortDesc: "Campañas, empaques, redes y manuales para Louvet & Partners.",
-        drawerSub: "4 casos reales de branding, packaging y estrategia de redes desarrollados en agencia."
+        shortDesc: "Identidad, empaques, redes y campañas para marcas y ONGs.",
+        drawerSub: "5 casos reales de branding, packaging y estrategia de redes en agencia y organizaciones."
       },
       en: {
         title: "Branding & Digital Marketing",
-        shortDesc: "Campaigns, luxury packaging, social media & brand books.",
-        drawerSub: "4 real client branding, packaging, and social strategy cases at Louvet & Partners."
+        shortDesc: "Brand identity, luxury packaging, social media & campaigns.",
+        drawerSub: "5 real branding, packaging, and digital campaign cases for clients and organizations."
       }
     },
     {
@@ -369,12 +387,13 @@
   // Curated highlights order for the top Preview Carousel
   const PREVIEW_IDS = [
     "centinel-ball-robot",
+    "save-democracy-web",
+    "xquia-mezcal-web",
     "louvet-motion-logos",
     "bruna-brand-packaging",
     "pita-y-los-girasoles",
     "chere-monterrey-motion",
     "robomichael",
-    "american-inn-social-media",
     "videomapping-abstract-art"
   ];
 
@@ -383,6 +402,7 @@
       rig: "Rigging 3D",
       "2d": "Animación 2D",
       motion: "Motion Logos",
+      web: "Diseño Web & Apps",
       marketing: "Branding & Marketing",
       other: "Mapping & Juegos"
     },
@@ -390,6 +410,7 @@
       rig: "3D Rigging",
       "2d": "2D Animation",
       motion: "Motion Logos",
+      web: "Web & Apps",
       marketing: "Branding & Marketing",
       other: "Mapping & Games"
     }
@@ -943,7 +964,11 @@
       .join("");
 
     const artBtn = document.getElementById("modal-artstation-btn");
-    if (project.artstationUrl) {
+    if (project.liveUrl) {
+      artBtn.href = project.liveUrl;
+      artBtn.textContent = t.modalLiveSite;
+      artBtn.style.display = "inline-flex";
+    } else if (project.artstationUrl) {
       artBtn.href = project.artstationUrl;
       artBtn.textContent = t.modalArtstation;
       artBtn.style.display = "inline-flex";
@@ -980,7 +1005,7 @@
   }
 
   function preselectInquiry(category, refTitle) {
-    const mapIdx = { rig: 0, "2d": 1, motion: 1, other: 1, marketing: 2 };
+    const mapIdx = { rig: 0, "2d": 1, motion: 1, other: 1, web: 2, marketing: 3 };
     const sel = document.getElementById("q-service");
     if (sel && mapIdx[category] !== undefined) {
       sel.selectedIndex = mapIdx[category];

@@ -698,5 +698,117 @@ window.STUDIO_PROJECTS = [
         "Switch between the 2 looping animations and 3 static marks in the strip below."
       ]
     }
+  },
+
+  // ======================== DISEÑO WEB, APPS & MARCA (2 + Save Democracy Brand) ========================
+  {
+    id: "save-democracy-web",
+    title: "Save Democracy — Plataforma Web, Apps & Marca",
+    category: "web",
+    preview: true,
+    source: "Web & Apps · savedemocracyal.org",
+    artstationUrl: "",
+    liveUrl: "https://savedemocracyal.org",
+    image: "assets/web/sd-web-1.jpg",
+    mediaGallery: [
+      { type: "image", src: "assets/web/sd-web-1.jpg", label: "Inicio & ECG" },
+      { type: "image", src: "assets/web/sd-web-2.jpg", label: "Semáforo 20 Países" },
+      { type: "image", src: "assets/web/sd-web-3.jpg", label: "Fake Detective App" },
+      { type: "image", src: "assets/web/sd-web-4.jpg", label: "Archivo Alertas SD" },
+      { type: "image", src: "assets/web/sd-brand-2.jpg", label: "Banner Marca" },
+      { type: "image", src: "assets/web/sd-brand-1.jpg", label: "Sello Oficial" },
+      { type: "image", src: "assets/web/sd-brand-3.jpg", label: "Campaña 25N" },
+      { type: "image", src: "assets/web/sd-brand-4.jpg", label: "Alerta No. 25" }
+    ],
+    videos: [],
+    tools: ["Web Design & Dev", "Interactive Apps", "Brand Identity", "UI/UX"],
+    es: {
+      role: "Diseño Web, Apps Interactivas & Identidad de Marca (Save Democracy AL)",
+      excerpt: "Plataforma civic-tech («Hospital de la Democracia») para 20 países de América Latina con mapa interactivo, Fake Detective y archivo editorial.",
+      description: [
+        "Diseño y desarrollo integral del sitio web savedemocracyal.org y la identidad visual de Save Democracy AL, ONG apartidista enfocada en monitorear y fortalecer la democracia en 20 países de América Latina y el Caribe.",
+        "La arquitectura parte de la metáfora del «Hospital de la Democracia»: incluye el tablero de Signos Vitales, el mapa coroplético interactivo del Semáforo Democrático, el archivo digital de 25+ números de la revista Alertas SD y calendario electoral.",
+        "Además integra las aplicaciones interactivas de Fake Detective (verificador de noticias frente a 52+ medios fact-checkers y detector forense de imágenes con IA que corre directamente en el navegador analizando C2PA/EXIF), junto con el diseño de su sello oficial, banners y campañas digitales."
+      ]
+    },
+    en: {
+      role: "Web Design, Interactive Apps & Brand Identity (Save Democracy AL)",
+      excerpt: "Civic-tech platform (“Hospital of Democracy”) monitoring 20 Latin American countries with interactive maps, Fake Detective AI tools, and editorial archive.",
+      description: [
+        "End-to-end web creation and visual brand identity for Save Democracy AL (savedemocracyal.org), a non-partisan civic organization monitoring and strengthening democracy across 20 countries in Latin America and the Caribbean.",
+        "Built around a signature “Hospital of Democracy” editorial system featuring the Regional Vitals ECG dashboard, an interactive 20-country Democratic Traffic Light choropleth map, electoral calendar ticker, and filterable 25+ issue Alertas SD digital magazine archive.",
+        "Includes interactive Fake Detective web apps—a News Fact-Checker across 52+ outlets and a client-side AI Image Forensic Detector inspecting C2PA/EXIF metadata—paired with the organization's seal, banners, and social campaign graphics."
+      ]
+    }
+  },
+  {
+    id: "xquia-mezcal-web",
+    title: "Mezcal Xquiá — Sitio Web & Experiencia de Marca",
+    category: "web",
+    preview: true,
+    source: "Web & E-Commerce · xquia.mx",
+    artstationUrl: "",
+    liveUrl: "https://xquia.mx",
+    image: "assets/web/xquia-web-1.jpg",
+    mediaGallery: [
+      { type: "image", src: "assets/web/xquia-web-1.jpg", label: "Portada & Botella" },
+      { type: "image", src: "assets/web/xquia-web-2.jpg", label: "Header Ilustrado" },
+      { type: "image", src: "assets/web/xquia-web-3.jpg", label: "Proceso Artesanal" },
+      { type: "image", src: "assets/web/xquia-web-4.jpg", label: "Catálogo Agaves" },
+      { type: "image", src: "assets/web/xquia-web-5.jpg", label: "Historia & Valores" }
+    ],
+    videos: [],
+    tools: ["Web Design & Dev", "WordPress / Elementor", "Brand Storytelling", "E-Commerce"],
+    es: {
+      role: "Creación Web & Dirección Visual Digital (Mezcal Xquiá)",
+      excerpt: "Sitio web editorial y catálogo digital para la casa mezcalera artesanal Xquiá («Espíritu Ancestral», Mitla, Oaxaca).",
+      description: [
+        "Diseño y desarrollo del sitio web oficial xquia.mx para Mezcal Xquiá, casa mezcalera artesanal de lotes limitados originaria de San Pablo Villa de Mitla, Oaxaca.",
+        "Combina una estética orgánica y contemporánea de lujo artesanal —paleta cálida crema y verde olivo, paisajes ilustrados de campos de agave y el emblema del quetzal alebrije— con narrativa de marca sobre el proceso tradicional.",
+        "Presenta el catálogo de expresiones de agaves cultivados y silvestres (Espadín, Tobalá, Tepeztate, Quishe, Arroqueño, Mexicano y ensambles), historia zapoteca, visión/misión y estructura lista para e-commerce."
+      ]
+    },
+    en: {
+      role: "Web Creation & Digital Brand Direction (Mezcal Xquiá)",
+      excerpt: "Editorial website and varietal bottle catalog for artisanal Oaxacan mezcal house Xquiá (“Espíritu Ancestral”, Mitla, Oaxaca).",
+      description: [
+        "Design and development of xquia.mx for Mezcal Xquiá, a small-batch artisanal mezcal house rooted in San Pablo Villa de Mitla, Oaxaca.",
+        "Blends warm artisanal-luxury aesthetics—parchment and olive-sage palette, custom line-art Oaxacan agave field illustrations, and the vibrant alebrije quetzal emblem—with immersive craft storytelling.",
+        "Features an organized catalog of cultivated and wild agave varietals (Espadín, Tobalá, Tepeztate, Quishe, Arroqueño, Mexicano, and blends), Zapotec heritage manifesto, and WooCommerce-ready architecture."
+      ]
+    }
+  },
+  {
+    id: "save-democracy-brand-campaigns",
+    title: "Save Democracy — Identidad Visual & Campañas",
+    category: "marketing",
+    source: "Save Democracy AL · Branding & Redes",
+    artstationUrl: "",
+    liveUrl: "https://savedemocracyal.org",
+    image: "assets/web/sd-brand-1.jpg",
+    mediaGallery: [
+      { type: "image", src: "assets/web/sd-brand-1.jpg", label: "Sello Oficial" },
+      { type: "image", src: "assets/web/sd-brand-2.jpg", label: "Portada Institucional" },
+      { type: "image", src: "assets/web/sd-brand-3.jpg", label: "Campaña 25N" },
+      { type: "image", src: "assets/web/sd-brand-4.jpg", label: "Alerta No. 25" }
+    ],
+    videos: [],
+    tools: ["Canva", "Brand Identity", "Social Campaigns", "Editorial Design"],
+    es: {
+      role: "Diseño de Marca & Campañas Digitales (Save Democracy AL)",
+      excerpt: "Sistema de identidad cívica (sello luminoso, lenguaje ECG azul marino/turquesa) y campañas editoriales para redes y publicaciones.",
+      description: [
+        "Desarrollo del sistema gráfico completo para Save Democracy AL: sello circular oficial, línea visual de pulso ECG («La Democracia no se cura sola.»), portadas institucionales y aplicaciones para redes sociales.",
+        "Incluye carruseles informativos de alto impacto como la campaña del 25N («La violencia contra las mujeres, en cifras.») y portadas editoriales para los números de Alerta Democracias en Riesgo."
+      ]
+    },
+    en: {
+      role: "Brand Identity & Digital Campaigns (Save Democracy AL)",
+      excerpt: "Civic brand identity system (glowing seal, navy/teal ECG visual language) and high-impact editorial social campaigns.",
+      description: [
+        "Complete visual identity system created for Save Democracy AL: official circular seal, signature navy-and-teal ECG heartbeat motif (“La Democracia no se cura sola.”), institutional banners, and social templates.",
+        "Includes editorial carousels such as the 25N awareness campaign and illustrated covers for the Alerta Democracias en Riesgo magazine series."
+      ]
+    }
   }
 ];
