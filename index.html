@@ -181,6 +181,7 @@
         </div>
       </nav>
     </div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -220,26 +221,22 @@
                 <span class="social-pill-arrow">↗</span>
               </a>
             </div>
-
-          <div class="hero-metrics">
-            <div>
-              <span class="metric-value" id="metric-projects-count">23</span>
-              <span class="metric-label" data-i18n="metricProjectsLabel">Proyectos reales (3D, Web &amp; Marca)</span>
-            </div>
-            <div>
-              <span class="metric-value" id="metric-categories-count">6</span>
-              <span class="metric-label" data-i18n="metricDisciplinesLabel">Categorías especializadas</span>
-            </div>
-            <div>
-              <span class="metric-value">ES / EN</span>
-              <span class="metric-label" data-i18n="metricAvailLabel">Freelance, contrato y empleo</span>
-            </div>
-          </div>
         </div>
 
-        <article class="hero-showcase">
+        <article class="hero-showcase spotlight-card">
           <div class="hero-showcase-media">
-            <img src="assets/artstation/centinel-ball-robot.webp" alt="Centinel Ball Robot — Diseño y Rigging Mecánico por Raoul Le Chevallier" />
+            <video
+              id="hero-showcase-video"
+              src="https://cdn.artstation.com/p/video_sources/003/232/293/trans-rota-bola.mp4"
+              poster="assets/artstation/centinel-ball-robot.webp"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="Centinel Ball Robot — Transformación y Rigging Mecánico en vivo"
+            ></video>
+            <span class="hero-live-badge"><span class="live-dot"></span>LIVE RIG PREVIEW</span>
           </div>
           <div class="hero-showcase-caption">
             <div class="caption-meta">
@@ -252,6 +249,28 @@
         </div>
       </div>
     </section>
+
+    <!-- Kinetic Capabilities Marquee -->
+    <div class="studio-marquee" aria-hidden="true">
+      <div class="studio-marquee-track">
+        <span>AUTODESK MAYA</span><span class="marquee-dot">✦</span>
+        <span>3D MECHANICAL &amp; FACIAL RIGGING</span><span class="marquee-dot">✦</span>
+        <span>BLENDER &amp; ZBRUSH</span><span class="marquee-dot">✦</span>
+        <span>2D &amp; 3D ANIMATION</span><span class="marquee-dot">✦</span>
+        <span>MOTION LOGOS</span><span class="marquee-dot">✦</span>
+        <span>WEB &amp; INTERACTIVE APPS</span><span class="marquee-dot">✦</span>
+        <span>BRAND IDENTITY</span><span class="marquee-dot">✦</span>
+        <span>MEL &amp; PYTHON SCRIPTING</span><span class="marquee-dot">✦</span>
+        <span>AUTODESK MAYA</span><span class="marquee-dot">✦</span>
+        <span>3D MECHANICAL &amp; FACIAL RIGGING</span><span class="marquee-dot">✦</span>
+        <span>BLENDER &amp; ZBRUSH</span><span class="marquee-dot">✦</span>
+        <span>2D &amp; 3D ANIMATION</span><span class="marquee-dot">✦</span>
+        <span>MOTION LOGOS</span><span class="marquee-dot">✦</span>
+        <span>WEB &amp; INTERACTIVE APPS</span><span class="marquee-dot">✦</span>
+        <span>BRAND IDENTITY</span><span class="marquee-dot">✦</span>
+        <span>MEL &amp; PYTHON SCRIPTING</span><span class="marquee-dot">✦</span>
+      </div>
+    </div>
 
     <!-- Portfolio: Preview Carousel + Categorized Explorer -->
     <section id="portafolio" class="section">

@@ -1131,6 +1131,12 @@
 
     document.getElementById("project-modal").classList.add("open");
     document.body.style.overflow = "hidden";
+
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("proyecto", project.id);
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
   }
 
   function closeModal() {
@@ -1148,6 +1154,11 @@
     }
     document.getElementById("project-modal").classList.remove("open");
     document.body.style.overflow = "";
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("proyecto");
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
   }
 
   function preselectInquiry(category, refTitle) {
@@ -1364,6 +1375,60 @@
     }
   }
 
+  function initMotionPolish() {
+    // 1. Hairline top scroll progress bar
+    const progressBar = document.getElementById("scroll-progress-bar");
+    if (progressBar) {
+      const updateProgress = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // 2. Cursor-reactive spotlight coordinates on cards
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".service-card, .category-card, .project-card, .hero-showcase");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    }, { passive: true });
+
+    // 3. Smooth scroll-reveal entrance choreography (static containers only, zero re-render flicker)
+    const revealTargets = document.querySelectorAll(
+      ".section-header, .service-card, .exp-row, .stack-panel, .quote-form"
+    );
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealTargets.forEach((el, idx) => {
+        el.classList.add("reveal-up");
+        el.style.setProperty("--reveal-delay", `${(idx % 3) * 60}ms`);
+        observer.observe(el);
+      });
+    }
+  }
+
   bindEvents();
   applyTranslations();
+  initMotionPolish();
+
+  // Deep-link support: /?proyecto=<id> opens that project modal directly
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialProj = params.get("proyecto");
+    if (initialProj) openModal(initialProj);
+  } catch (_) {}
 })();

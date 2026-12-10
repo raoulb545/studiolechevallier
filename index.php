@@ -47,6 +47,7 @@ $replacements = [
     'href="assets/cv/Raoul-Le-Chevallier-CV.pdf"' => 'href="' . esc_url($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver) . '"',
     'href="assets/'           => 'href="' . esc_url($theme_uri . 'assets/'),
     'content="assets/'        => 'content="' . esc_url($theme_uri . 'assets/'),
+    'poster="assets/'         => 'poster="' . esc_url($theme_uri . 'assets/'),
     'src="assets/'            => 'src="' . esc_url($theme_uri . 'assets/'),
     'href="articulos.html"'   => 'href="' . esc_url($home_url . 'articulos/') . '"',
     'href="index.html#'       => 'href="' . esc_url($home_url) . '#',
