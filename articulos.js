@@ -401,8 +401,19 @@
     }
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.activeArticleId) closeArticleModal();
+    if (e.key === "Escape") {
+      if (state.activeArticleId) closeArticleModal();
+      if (mobileDrawer && mobileDrawer.classList.contains("open")) mobileDrawer.classList.remove("open");
+    }
   });
+
+  const backTopBtn = document.getElementById("back-to-top");
+  if (backTopBtn) {
+    const toggleBackTop = () => backTopBtn.classList.toggle("visible", window.scrollY > 420);
+    window.addEventListener("scroll", toggleBackTop, { passive: true });
+    toggleBackTop();
+    backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
 
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");

@@ -1309,6 +1309,8 @@
         if (state.activeProjectId) closeModal();
         if (state.activeArticleId) closeHomeArticleModal();
         if (cvModal && cvModal.classList.contains("open")) closeCvModal();
+        const drawer = document.getElementById("mobile-drawer");
+        if (drawer && drawer.classList.contains("open")) drawer.classList.remove("open");
       } else if (state.activeProjectId && typeof state.selectModalSlide === "function") {
         if (e.key === "ArrowRight") state.selectModalSlide(state.getModalSlideIdx() + 1);
         if (e.key === "ArrowLeft") state.selectModalSlide(state.getModalSlideIdx() - 1);
@@ -1376,16 +1378,27 @@
   }
 
   function initMotionPolish() {
-    // 1. Hairline top scroll progress bar
+    // 1. Hairline top scroll progress bar & Back-to-Top button
     const progressBar = document.getElementById("scroll-progress-bar");
-    if (progressBar) {
-      const updateProgress = () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        progressBar.style.width = `${pct}%`;
+    const backTopBtn = document.getElementById("back-to-top");
+    if (progressBar || backTopBtn) {
+      const updateScrollUi = () => {
+        if (progressBar) {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+        }
+        if (backTopBtn) {
+          backTopBtn.classList.toggle("visible", window.scrollY > 420);
+        }
       };
-      window.addEventListener("scroll", updateProgress, { passive: true });
-      updateProgress();
+      window.addEventListener("scroll", updateScrollUi, { passive: true });
+      updateScrollUi();
+    }
+    if (backTopBtn) {
+      backTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
 
     // 2. Cursor-reactive spotlight coordinates on cards
