@@ -699,8 +699,30 @@
         <div id="article-modal-body" class="article-reader-body"></div>
 
         <div class="article-reader-actions">
-          <a href="articulos.html" class="btn btn-secondary btn-sm" data-i18n="articlesAllPageBtn">Ver todas las columnas →</a>
-          <a id="article-external-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display: none;" data-i18n="readerExternal">Ver en La Llave de Pandora ↗</a>
+          <a href="articulos.html" class="btn btn-secondary btn-sm" data-i18n="articlesAllPageBtn">Ver las 33 columnas →</a>
+          <div class="article-reader-ext">
+            <div class="share-menu-wrap">
+              <button type="button" id="article-share-btn" class="btn btn-secondary btn-sm" aria-expanded="false" aria-haspopup="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span data-i18n="readerShare">Compartir</span>
+              </button>
+              <div id="article-share-popover" class="share-popover" role="menu" aria-label="Compartir artículo">
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener" class="share-option whatsapp" role="menuitem">WhatsApp</a>
+                <a id="share-linkedin" href="#" target="_blank" rel="noopener" class="share-option linkedin" role="menuitem">LinkedIn</a>
+                <a id="share-x" href="#" target="_blank" rel="noopener" class="share-option x-net" role="menuitem">X (Twitter)</a>
+                <a id="share-facebook" href="#" target="_blank" rel="noopener" class="share-option facebook" role="menuitem">Facebook</a>
+                <a id="share-email" href="#" class="share-option email" role="menuitem" data-i18n="shareEmail">Correo</a>
+                <button type="button" id="share-copy" class="share-option copy" role="menuitem" data-i18n="readerCopy">Copiar enlace</button>
+              </div>
+            </div>
+            <a id="article-external-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display: none;" data-i18n="readerExternal">Ver en La Llave de Pandora ↗</a>
+          </div>
         </div>
       </div>
     </article>

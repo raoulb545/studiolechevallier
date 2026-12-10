@@ -113,6 +113,10 @@
       articlesMoreBtn: "Mostrar más — Ir a todas las columnas (33) →",
       articlesColBtn: "Revista La Llave de Pandora ↗",
       articlesReadCta: "Leer aquí →",
+      readerShare: "Compartir",
+      shareEmail: "Correo electrónico",
+      readerCopy: "Copiar enlace",
+      readerCopied: "¡Enlace copiado!",
       readerExternal: "Ver en La Llave de Pandora ↗",
       readTimeUnit: "min de lectura",
 
@@ -264,6 +268,10 @@
       articlesMoreBtn: "Show more — Browse all 33 columns →",
       articlesColBtn: "La Llave de Pandora Magazine ↗",
       articlesReadCta: "Read here →",
+      readerShare: "Share",
+      shareEmail: "Email",
+      readerCopy: "Copy link",
+      readerCopied: "Link copied!",
       readerExternal: "Read on La Llave de Pandora ↗",
       readTimeUnit: "min read",
 
@@ -570,6 +578,9 @@
     setText("[data-i18n='articlesMiniLabel']", t.articlesMiniLabel);
     setText("[data-i18n='articlesMoreBtn']", t.articlesMoreBtn);
     setText("[data-i18n='articlesColBtn']", t.articlesColBtn);
+    setText("[data-i18n='readerShare']", t.readerShare);
+    setText("[data-i18n='shareEmail']", t.shareEmail);
+    setText("[data-i18n='readerCopy']", t.readerCopy);
 
     setText("[data-i18n='contactEyebrow']", t.contactEyebrow);
     setText("[data-i18n='contactTitle']", t.contactTitle);
@@ -714,6 +725,56 @@
       extBtn.style.display = "none";
     }
 
+    const shareBtn = document.getElementById("article-share-btn");
+    const sharePopover = document.getElementById("article-share-popover");
+    const baseArtUrl = `${window.location.origin}/articulos/`;
+    const shareUrl = `${baseArtUrl}?nota=${encodeURIComponent(article.slug || article.id)}`;
+    const shareText = `${article.title} — Raoul Le Chevallier`;
+
+    const waEl = document.getElementById("share-whatsapp");
+    const liEl = document.getElementById("share-linkedin");
+    const xEl = document.getElementById("share-x");
+    const fbEl = document.getElementById("share-facebook");
+    const mailEl = document.getElementById("share-email");
+    const copyEl = document.getElementById("share-copy");
+
+    if (waEl) waEl.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+    if (liEl) liEl.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+    if (xEl) xEl.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+    if (fbEl) fbEl.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+    if (mailEl) {
+      mailEl.href = `mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`;
+      mailEl.textContent = t.shareEmail;
+    }
+
+    if (sharePopover) sharePopover.classList.remove("open");
+    if (shareBtn) {
+      shareBtn.setAttribute("aria-expanded", "false");
+      shareBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (!sharePopover) return;
+        const isOpen = sharePopover.classList.toggle("open");
+        shareBtn.setAttribute("aria-expanded", String(isOpen));
+      };
+    }
+
+    if (copyEl) {
+      copyEl.textContent = t.readerCopy;
+      copyEl.onclick = (e) => {
+        e.stopPropagation();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            copyEl.textContent = t.readerCopied;
+            setTimeout(() => {
+              copyEl.textContent = t.readerCopy;
+              if (sharePopover) sharePopover.classList.remove("open");
+              if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
+            }, 1400);
+          }).catch(() => {});
+        }
+      };
+    }
+
     const dialog = modal.querySelector(".article-reader-dialog");
     if (dialog) dialog.scrollTop = 0;
 
@@ -723,6 +784,10 @@
 
   function closeHomeArticleModal() {
     state.activeArticleId = null;
+    const sharePopover = document.getElementById("article-share-popover");
+    const shareBtn = document.getElementById("article-share-btn");
+    if (sharePopover) sharePopover.classList.remove("open");
+    if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
     const modal = document.getElementById("article-modal");
     if (modal) modal.classList.remove("open");
     document.body.style.overflow = "";
@@ -1216,6 +1281,14 @@
       });
     }
 
+    document.addEventListener("click", (e) => {
+      const sharePopover = document.getElementById("article-share-popover");
+      const shareBtn = document.getElementById("article-share-btn");
+      if (sharePopover && sharePopover.classList.contains("open") && !e.target.closest(".share-menu-wrap")) {
+        sharePopover.classList.remove("open");
+        if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
+      }
+    });
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("project-modal").addEventListener("click", (e) => {
       if (e.target.id === "project-modal") closeModal();
