@@ -201,7 +201,7 @@
             <div class="hero-cta">
               <a href="#portafolio" class="btn btn-primary" data-i18n="heroBtnWork">Explorar portafolio</a>
               <a href="#contacto" class="btn btn-secondary" data-i18n="heroBtnContact">Contactar</a>
-              <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCv">Ver CV</button>
+              <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary" data-i18n="btnCv">Descargar CV (PDF) ↓</a>
             </div>
 
             <div class="hero-social-bar" aria-label="Perfiles oficiales">
@@ -377,7 +377,8 @@
           <p class="about-copy" data-i18n="aboutP2"></p>
 
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
-            <button type="button" class="btn btn-primary" data-open-cv data-i18n="btnCvFull">Ver Currículum (CV)</button>
+            <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-primary" data-i18n="btnCvFull">Descargar CV (PDF) ↓</a>
+            <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCvPreview">Vista previa CV</button>
             <a href="https://www.artstation.com/raoullechevallier/albums/9886518" target="_blank" rel="noopener" class="social-pill-btn artstation">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/>
@@ -569,7 +570,7 @@
                   <span>LinkedIn</span>
                   <span class="social-pill-arrow">↗</span>
                 </a>
-                <a href="#cv" data-open-cv class="btn btn-secondary btn-sm">Currículum (CV)</a>
+                <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary btn-sm" data-i18n="btnCvShort">Descargar CV (PDF) ↓</a>
               </div>
             </div>
           </div>
@@ -654,27 +655,27 @@
     </div>
   </div>
 
-  <!-- Built-in CV Viewer Modal -->
+  <!-- Built-in PDF CV Viewer Modal -->
   <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
     <div class="cv-modal-dialog">
       <div class="cv-modal-bar">
         <h3 id="cv-modal-title" class="cv-modal-title" data-i18n="cvModalTitle">Currículum · Raoul Bernard Le Chevallier Jiménez</h3>
         <div class="cv-modal-actions">
-          <a href="https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="cvOpenTab">Abrir en pestaña nueva ↗</a>
-          <button type="button" id="cv-close-btn" class="btn btn-primary btn-sm" aria-label="Cerrar">✕</button>
+          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-primary btn-sm" data-i18n="cvDownloadBtn">Descargar PDF ↓</a>
+          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="cvOpenTab">Abrir PDF ↗</a>
+          <button type="button" id="cv-close-btn" class="btn btn-secondary btn-sm" aria-label="Cerrar">✕</button>
         </div>
       </div>
       <div class="cv-embed-wrap">
         <iframe
           id="cv-iframe"
           class="cv-embed-frame"
-          title="Currículum Raoul Bernard Le Chevallier Jiménez"
+          title="Currículum Raoul Bernard Le Chevallier Jiménez (PDF)"
           loading="lazy"
-          allowfullscreen
         ></iframe>
         <div class="cv-embed-footer">
-          <span data-i18n="cvFooterHint">Vista integrada del CV en Canva. Si tu navegador bloquea el visor, usa «Abrir en pestaña nueva».</span>
-          <a href="https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;" data-i18n="cvDirectLink">Ver en Canva ↗</a>
+          <span data-i18n="cvFooterHint">Vista previa directa en PDF. Si tu navegador no muestra el visor integrado, descárgalo con un clic.</span>
+          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" style="color: var(--accent); font-weight: 600;" data-i18n="cvDirectLink">Descargar PDF ↓</a>
         </div>
       </div>
     </div>

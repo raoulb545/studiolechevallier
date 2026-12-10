@@ -36,6 +36,7 @@ $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/a
 $slc_config = wp_json_encode([
     'assetBase'  => $theme_uri,
     'contactUrl' => esc_url_raw(rest_url('slc/v1/contact')),
+    'cvUrl'      => esc_url_raw($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf'),
 ]);
 
 $config_script = '<script>window.SLC_CONFIG = ' . $slc_config . ';</script>' . "\n  ";

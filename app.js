@@ -16,8 +16,10 @@
       heroDesc: "Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.",
       heroBtnWork: "Explorar portafolio",
       heroBtnContact: "Contactar",
-      btnCv: "Ver CV",
-      btnCvFull: "Ver Currículum (CV)",
+      btnCv: "Descargar CV (PDF) ↓",
+      btnCvFull: "Descargar CV (PDF) ↓",
+      btnCvPreview: "Vista previa CV",
+      btnCvShort: "Descargar CV (PDF) ↓",
       metricProjectsLabel: "Proyectos reales (3D, Web & Marca)",
       metricDisciplinesLabel: "Categorías especializadas",
       metricAvailLabel: "Freelance, contrato y empleo",
@@ -140,9 +142,10 @@
       formMailtoBtn: "Abrir en mi cliente de correo →",
 
       cvModalTitle: "Currículum · Raoul Bernard Le Chevallier Jiménez",
-      cvOpenTab: "Abrir en pestaña nueva ↗",
-      cvFooterHint: "Vista integrada del CV en Canva. Si tu navegador bloquea el visor, usa «Abrir en pestaña nueva».",
-      cvDirectLink: "Ver en Canva ↗",
+      cvDownloadBtn: "Descargar PDF ↓",
+      cvOpenTab: "Abrir PDF ↗",
+      cvFooterHint: "Vista previa directa en PDF. Si tu navegador no muestra el visor integrado, descárgalo con un clic.",
+      cvDirectLink: "Descargar PDF ↓",
 
       modalArtstation: "Ver proyecto en ArtStation ↗",
       modalLiveSite: "Visitar sitio en vivo ↗",
@@ -162,8 +165,10 @@
       heroDesc: "I'm Raoul Bernard Le Chevallier Jiménez—a Digital Artist, Rigger, and Visual Designer combining technical Maya rigging and 2D/3D animation with real-world digital marketing experience for studios, games, and brands.",
       heroBtnWork: "Explore portfolio",
       heroBtnContact: "Contact",
-      btnCv: "View Resume",
-      btnCvFull: "View Resume (CV)",
+      btnCv: "Download Resume (PDF) ↓",
+      btnCvFull: "Download Resume (PDF) ↓",
+      btnCvPreview: "Preview Resume",
+      btnCvShort: "Download Resume (PDF) ↓",
       metricProjectsLabel: "Real works (3D, Web & Brand)",
       metricDisciplinesLabel: "Specialized categories",
       metricAvailLabel: "Freelance, contract & full-time",
@@ -286,9 +291,10 @@
       formMailtoBtn: "Open in email app →",
 
       cvModalTitle: "Resume · Raoul Bernard Le Chevallier Jiménez",
-      cvOpenTab: "Open in new tab ↗",
-      cvFooterHint: "Embedded Canva resume preview. If your browser blocks embeds, use “Open in new tab”.",
-      cvDirectLink: "Open on Canva ↗",
+      cvDownloadBtn: "Download PDF ↓",
+      cvOpenTab: "Open PDF ↗",
+      cvFooterHint: "Direct PDF preview hosted on studiolechevallier.com. If your browser blocks inline PDFs, download it directly.",
+      cvDirectLink: "Download PDF ↓",
 
       modalArtstation: "Open on ArtStation ↗",
       modalLiveSite: "Visit live website ↗",
@@ -462,6 +468,7 @@
     setText("[data-i18n='navCv']", t.navCv);
     setText("[data-i18n='navCta']", t.navCta);
     setText("[data-i18n='cvModalTitle']", t.cvModalTitle);
+    setText("[data-i18n='cvDownloadBtn']", t.cvDownloadBtn);
     setText("[data-i18n='cvOpenTab']", t.cvOpenTab);
     setText("[data-i18n='cvFooterHint']", t.cvFooterHint);
     setText("[data-i18n='cvDirectLink']", t.cvDirectLink);
@@ -473,6 +480,8 @@
     setText("[data-i18n='heroBtnContact']", t.heroBtnContact);
     setText("[data-i18n='btnCv']", t.btnCv);
     setText("[data-i18n='btnCvFull']", t.btnCvFull);
+    setText("[data-i18n='btnCvPreview']", t.btnCvPreview);
+    setText("[data-i18n='btnCvShort']", t.btnCvShort);
     setText("[data-i18n='metricProjectsLabel']", t.metricProjectsLabel);
     setText("[data-i18n='metricDisciplinesLabel']", t.metricDisciplinesLabel);
     setText("[data-i18n='metricAvailLabel']", t.metricAvailLabel);
@@ -1095,7 +1104,7 @@
       });
     });
 
-    const CV_EMBED_URL = "https://www.canva.com/design/DAGAdfEPvEk/EDwHi_8OigtfzCRRh_e6fQ/view?embed";
+    const CV_PDF_URL = slcConfig.cvUrl || resolveAsset("assets/cv/Raoul-Le-Chevallier-CV.pdf");
     const cvModal = document.getElementById("cv-modal");
     const cvIframe = document.getElementById("cv-iframe");
     const cvCloseBtn = document.getElementById("cv-close-btn");
@@ -1104,7 +1113,7 @@
       if (e) e.preventDefault();
       if (!cvModal) return;
       if (cvIframe && !cvIframe.getAttribute("src")) {
-        cvIframe.setAttribute("src", CV_EMBED_URL);
+        cvIframe.setAttribute("src", `${CV_PDF_URL}#view=FitH`);
       }
       cvModal.classList.add("open");
       document.body.style.overflow = "hidden";
