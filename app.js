@@ -112,7 +112,9 @@
       articlesMiniLabel: "COLUMNAS RECIENTES · VISTA PREVIA",
       articlesMoreBtn: "Mostrar más — Ir a todas las columnas (33) →",
       articlesColBtn: "Revista La Llave de Pandora ↗",
-      articlesReadCta: "Leer artículo ↗",
+      articlesReadCta: "Leer aquí →",
+      readerExternal: "Ver en La Llave de Pandora ↗",
+      readTimeUnit: "min de lectura",
 
       contactEyebrow: "CONTACTO DIRECTO",
       contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
@@ -261,7 +263,9 @@
       articlesMiniLabel: "RECENT COLUMNS · QUICK PREVIEW",
       articlesMoreBtn: "Show more — Browse all 33 columns →",
       articlesColBtn: "La Llave de Pandora Magazine ↗",
-      articlesReadCta: "Read article ↗",
+      articlesReadCta: "Read here →",
+      readerExternal: "Read on La Llave de Pandora ↗",
+      readTimeUnit: "min read",
 
       contactEyebrow: "DIRECT INQUIRY",
       contactTitle: "Have a project, studio role, or campaign in mind?",
@@ -616,8 +620,9 @@
     const latest = articles[0];
 
     if (latestEl && latest) {
+      const latestSource = latest.source || (latest.origin === "studio" ? "Studio Le Chevallier" : "Revista La Llave de Pandora");
       latestEl.innerHTML = `
-        <a href="${latest.url}" target="_blank" rel="noopener" class="article-latest-card">
+        <button type="button" class="article-latest-card article-card-btn" data-home-article-id="${latest.id}">
           <div class="article-latest-media">
             ${latest.image ? `<img src="${latest.image}" alt="${latest.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
             <span class="article-date-pill">${formatArticleDate(latest.date)}</span>
@@ -627,12 +632,13 @@
             <h3 class="article-latest-title">${latest.title}</h3>
             <p class="article-latest-excerpt">${latest.excerpt}</p>
             <div class="article-latest-meta">
-              <span>Revista La Llave de Pandora</span>
+              <span>${latestSource} · ${latest.readMinutes || 3} min</span>
               <span class="article-latest-cta">${t.articlesReadCta}</span>
             </div>
           </div>
-        </a>
+        </button>
       `;
+      latestEl.querySelector("[data-home-article-id]")?.addEventListener("click", () => openHomeArticleModal(latest.id));
     }
 
     if (miniTrack) {
@@ -640,7 +646,7 @@
       miniTrack.innerHTML = recent
         .map(
           (a) => `
-            <a href="${a.url}" target="_blank" rel="noopener" class="articles-mini-card">
+            <button type="button" class="articles-mini-card article-card-btn" data-home-article-id="${a.id}">
               <div class="articles-mini-thumb">
                 ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
                 <span class="article-date-pill">${formatArticleDate(a.date)}</span>
@@ -649,11 +655,77 @@
                 <h4 class="articles-mini-title">${a.title}</h4>
                 <span class="articles-mini-cta">${t.articlesReadCta}</span>
               </div>
-            </a>
+            </button>
           `
         )
         .join("");
+
+      miniTrack.querySelectorAll("[data-home-article-id]").forEach((card) => {
+        card.addEventListener("click", () => openHomeArticleModal(card.dataset.homeArticleId));
+      });
     }
+  }
+
+  function openHomeArticleModal(articleId) {
+    const article = articles.find((a) => String(a.id) === String(articleId));
+    const modal = document.getElementById("article-modal");
+    if (!article || !modal) return;
+
+    state.activeArticleId = String(article.id);
+    const t = I18N[state.lang];
+
+    const heroEl = document.getElementById("article-modal-hero");
+    const imgEl = document.getElementById("article-modal-img");
+    if (article.image) {
+      heroEl.classList.remove("no-image");
+      imgEl.style.display = "block";
+      imgEl.src = article.image;
+      imgEl.alt = article.title;
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        heroEl.classList.add("no-image");
+      };
+    } else {
+      imgEl.style.display = "none";
+      imgEl.removeAttribute("src");
+      heroEl.classList.add("no-image");
+    }
+
+    const sourceEl = document.getElementById("article-modal-source");
+    sourceEl.textContent = article.source || (article.origin === "studio" ? "Studio Le Chevallier" : "Revista La Llave de Pandora");
+    sourceEl.classList.toggle("origin-studio", article.origin === "studio");
+
+    document.getElementById("article-modal-date").textContent = formatArticleDate(article.date);
+    document.getElementById("article-modal-readtime").textContent = `· ${article.readMinutes || 3} ${t.readTimeUnit}`;
+    document.getElementById("article-modal-title").textContent = article.title;
+
+    const bodyEl = document.getElementById("article-modal-body");
+    const paras = Array.isArray(article.paragraphs) && article.paragraphs.length
+      ? article.paragraphs
+      : [article.excerpt || ""];
+    bodyEl.innerHTML = paras.map((p) => `<p>${p}</p>`).join("");
+
+    const extBtn = document.getElementById("article-external-btn");
+    if (article.url) {
+      extBtn.href = article.url;
+      extBtn.textContent = t.readerExternal;
+      extBtn.style.display = "inline-flex";
+    } else {
+      extBtn.style.display = "none";
+    }
+
+    const dialog = modal.querySelector(".article-reader-dialog");
+    if (dialog) dialog.scrollTop = 0;
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeHomeArticleModal() {
+    state.activeArticleId = null;
+    const modal = document.getElementById("article-modal");
+    if (modal) modal.classList.remove("open");
+    document.body.style.overflow = "";
   }
 
   function renderList(id, items) {
@@ -1135,6 +1207,15 @@
       });
     }
 
+    const artModalClose = document.getElementById("article-modal-close");
+    const artModalEl = document.getElementById("article-modal");
+    if (artModalClose) artModalClose.addEventListener("click", closeHomeArticleModal);
+    if (artModalEl) {
+      artModalEl.addEventListener("click", (e) => {
+        if (e.target.id === "article-modal") closeHomeArticleModal();
+      });
+    }
+
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("project-modal").addEventListener("click", (e) => {
       if (e.target.id === "project-modal") closeModal();
@@ -1142,6 +1223,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (state.activeProjectId) closeModal();
+        if (state.activeArticleId) closeHomeArticleModal();
         if (cvModal && cvModal.classList.contains("open")) closeCvModal();
       } else if (state.activeProjectId && typeof state.selectModalSlide === "function") {
         if (e.key === "ArrowRight") state.selectModalSlide(state.getModalSlideIdx() + 1);

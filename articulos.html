@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crónicas de un Universitario — Raoul Le Chevallier | Studio Le Chevallier</title>
-  <meta name="description" content="Archivo completo de las 33 columnas de Raoul Bernard Le Chevallier Jiménez en la revista cultural La Llave de Pandora (Crónicas de un Universitario, 2018–2025)." />
+  <title>Crónicas &amp; Artículos — Raoul Le Chevallier | Studio Le Chevallier</title>
+  <meta name="description" content="Artículos, notas propias y archivo completo de las columnas de Raoul Bernard Le Chevallier Jiménez (Crónicas de un Universitario en Revista La Llave de Pandora)." />
   <meta name="author" content="Raoul Bernard Le Chevallier Jiménez" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://studiolechevallier.com/articulos/" />
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Studio Le Chevallier" />
   <meta property="og:url" content="https://studiolechevallier.com/articulos/" />
-  <meta property="og:title" content="Crónicas de un Universitario — Artículos de Raoul Le Chevallier" />
-  <meta property="og:description" content="Las 33 columnas de Raoul Bernard Le Chevallier Jiménez publicadas en Revista La Llave de Pandora (2018–2025)." />
+  <meta property="og:title" content="Crónicas &amp; Artículos — Raoul Le Chevallier | Studio Le Chevallier" />
+  <meta property="og:description" content="Lee aquí mismo las columnas de Crónicas de un Universitario y notas propias de Raoul Bernard Le Chevallier Jiménez." />
   <meta property="og:image" content="assets/brand/banner-showcase.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="styles.css" />
@@ -87,32 +87,47 @@
       <div class="container">
         <a href="index.html" class="back-home-link" data-i18n="backHome">← Volver al inicio</a>
 
-        <div class="section-header" style="margin-top: 1.25rem; margin-bottom: 2rem;">
+        <div class="section-header" style="margin-top: 1.25rem; margin-bottom: 1.75rem;">
           <div>
-            <p class="section-eyebrow" data-i18n="pageEyebrow">ARCHIVO EDITORIAL · REVISTA LA LLAVE DE PANDORA</p>
-            <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3.2rem);" data-i18n="pageTitle">Crónicas de un Universitario</h1>
+            <p class="section-eyebrow" data-i18n="pageEyebrow">ARTÍCULOS &amp; COLUMNA EDITORIAL</p>
+            <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3.2rem);" data-i18n="pageTitle">Crónicas &amp; Notas</h1>
           </div>
           <p class="section-subtitle" data-i18n="pageSubtitle">
-            Archivo completo de mis 33 columnas publicadas en Revista La Llave de Pandora (2018–2025): anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.
+            Lee aquí mismo mis notas propias y el archivo completo de «Crónicas de un Universitario» publicado en Revista La Llave de Pandora. Haz clic en cualquier artículo para leerlo completo sin salir del sitio.
           </p>
         </div>
 
-        <div class="articles-page-actions">
-          <div class="search-box" style="flex: 1 1 280px; max-width: 380px;">
+        <!-- Inline Author Card -->
+        <aside class="author-card" aria-label="Perfil del autor">
+          <div class="author-avatar" aria-hidden="true">RLC</div>
+          <div class="author-info">
+            <div class="author-head">
+              <strong class="author-name">Raoul Bernard Le Chevallier Jiménez</strong>
+              <span class="author-role-pill" data-i18n="authorBadge">Autor &amp; Columnista · Desde 2014</span>
+            </div>
+            <p class="author-bio" data-i18n="authorBio">
+              Licenciado en Arte Digital (Tecnológico de Monterrey), Rigger 3D (Coco School) y columnista en Revista La Llave de Pandora. Aquí reúno mis crónicas sobre vida universitaria, humor y procesos creativos junto con nuevas notas publicadas directamente en Studio Le Chevallier.
+            </p>
+          </div>
+          <div class="author-actions">
+            <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="articlesColBtn">Columna en La Llave de Pandora ↗</a>
+            <a href="index.html#perfil" class="btn btn-secondary btn-sm" data-i18n="authorFullProfile">Perfil profesional →</a>
+          </div>
+        </aside>
+
+        <div class="articles-page-actions" style="margin-top: 1.5rem;">
+          <div class="search-box" style="flex: 1 1 280px; max-width: 400px;">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="articles-search" type="search" class="search-input" placeholder="Buscar columna por título o tema..." />
+            <input id="articles-search" type="search" class="search-input" placeholder="Buscar artículo por título o contenido..." />
           </div>
 
-          <div class="articles-ext-links">
-            <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="articlesColBtn">Columna oficial en Pandora ↗</a>
-            <a href="https://lallavedepandora.com/2018/06/26/raoul-le-chevallier-jimenez/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="articlesAuthorBtn">Perfil de autor ↗</a>
-          </div>
+          <div id="articles-origin-filters" class="articles-filters" role="group" aria-label="Filtrar por origen"></div>
         </div>
 
-        <div class="articles-toolbar" style="margin-top: 1.35rem;">
+        <div class="articles-toolbar" style="margin-top: 1.1rem;">
           <div id="articles-filters" class="articles-filters" role="group" aria-label="Filtrar por año"></div>
           <span id="articles-count-label" class="articles-count-label"></span>
         </div>
@@ -133,6 +148,37 @@
       </div>
     </div>
   </footer>
+
+  <!-- Built-in Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <article class="modal-dialog article-reader-dialog">
+      <div id="article-modal-hero" class="article-reader-hero">
+        <img id="article-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        <button type="button" id="article-modal-close" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="article-reader-content">
+        <div class="article-reader-meta">
+          <span id="article-modal-source" class="article-source-badge"></span>
+          <span id="article-modal-date"></span>
+          <span id="article-modal-readtime"></span>
+        </div>
+        <h2 id="article-modal-title" class="article-reader-title"></h2>
+        <div class="article-reader-byline">Por <strong>Raoul Bernard Le Chevallier Jiménez</strong></div>
+        <div id="article-modal-body" class="article-reader-body"></div>
+
+        <div class="article-reader-actions">
+          <div class="article-reader-nav">
+            <button type="button" id="article-prev-btn" class="btn btn-secondary btn-sm">← Anterior</button>
+            <button type="button" id="article-next-btn" class="btn btn-secondary btn-sm">Siguiente →</button>
+          </div>
+          <div class="article-reader-ext">
+            <button type="button" id="article-copy-btn" class="btn btn-secondary btn-sm" data-i18n="readerCopy">Copiar enlace</button>
+            <a id="article-external-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display: none;" data-i18n="readerExternal">Ver en La Llave de Pandora ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
 
   <script src="articles-data.js"></script>
   <script src="articulos.js"></script>

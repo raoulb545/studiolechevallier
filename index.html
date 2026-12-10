@@ -681,6 +681,31 @@
     </div>
   </div>
 
+  <!-- Built-in Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <article class="modal-dialog article-reader-dialog">
+      <div id="article-modal-hero" class="article-reader-hero">
+        <img id="article-modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        <button type="button" id="article-modal-close" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="article-reader-content">
+        <div class="article-reader-meta">
+          <span id="article-modal-source" class="article-source-badge"></span>
+          <span id="article-modal-date"></span>
+          <span id="article-modal-readtime"></span>
+        </div>
+        <h2 id="article-modal-title" class="article-reader-title"></h2>
+        <div class="article-reader-byline">Por <strong>Raoul Bernard Le Chevallier Jiménez</strong></div>
+        <div id="article-modal-body" class="article-reader-body"></div>
+
+        <div class="article-reader-actions">
+          <a href="articulos.html" class="btn btn-secondary btn-sm" data-i18n="articlesAllPageBtn">Ver todas las columnas →</a>
+          <a id="article-external-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display: none;" data-i18n="readerExternal">Ver en La Llave de Pandora ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
   <script src="projects-data.js"></script>
   <script src="articles-data.js"></script>
   <script src="app.js"></script>

@@ -1,4 +1,4 @@
-// Studio Le Chevallier — Dedicated Articles Archive Page (La Llave de Pandora)
+// Studio Le Chevallier — Dedicated Articles Archive & Inline Reader Modal
 
 (function () {
   const I18N = {
@@ -9,16 +9,27 @@
       navArticles: "Artículos",
       navCta: "Contactar",
       backHome: "← Volver al inicio",
-      pageEyebrow: "ARCHIVO EDITORIAL · REVISTA LA LLAVE DE PANDORA",
-      pageTitle: "Crónicas de un Universitario",
-      pageSubtitle: "Archivo completo de mis 33 columnas publicadas en Revista La Llave de Pandora (2018–2025): anécdotas, humor y reflexiones sobre la vida universitaria, la animación y el crecimiento creativo.",
-      searchPlaceholder: "Buscar columna por título o tema...",
-      articlesColBtn: "Columna oficial en Pandora ↗",
-      articlesAuthorBtn: "Perfil de autor ↗",
+      pageEyebrow: "ARTÍCULOS & COLUMNA EDITORIAL",
+      pageTitle: "Crónicas & Notas",
+      pageSubtitle: "Lee aquí mismo mis notas propias y el archivo completo de «Crónicas de un Universitario» publicado en Revista La Llave de Pandora. Haz clic en cualquier artículo para leerlo completo sin salir del sitio.",
+      authorBadge: "Autor & Columnista · Desde 2014",
+      authorBio: "Licenciado en Arte Digital (Tecnológico de Monterrey), Rigger 3D (Coco School) y columnista en Revista La Llave de Pandora. Aquí reúno mis crónicas sobre vida universitaria, humor y procesos creativos junto con nuevas notas publicadas directamente en Studio Le Chevallier.",
+      articlesColBtn: "Columna en La Llave de Pandora ↗",
+      authorFullProfile: "Perfil profesional →",
+      searchPlaceholder: "Buscar artículo por título o contenido...",
       allFilter: "Todos",
-      readCta: "Leer artículo ↗",
-      showingCount: "Mostrando {n} columnas",
-      emptyState: "No encontré columnas con esa búsqueda. Prueba con otra palabra o año.",
+      originAll: "Todos los orígenes",
+      originStudio: "Notas propias",
+      originPandora: "La Llave de Pandora",
+      readCta: "Leer aquí →",
+      readTimeUnit: "min de lectura",
+      showingCount: "Mostrando {n} artículos",
+      emptyState: "No encontré artículos con esa búsqueda. Prueba con otra palabra o año.",
+      readerPrev: "← Anterior",
+      readerNext: "Siguiente →",
+      readerCopy: "Copiar enlace",
+      readerCopied: "¡Enlace copiado!",
+      readerExternal: "Ver en La Llave de Pandora ↗",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     },
     en: {
@@ -28,16 +39,27 @@
       navArticles: "Writing",
       navCta: "Contact",
       backHome: "← Back to home",
-      pageEyebrow: "EDITORIAL ARCHIVE · LA LLAVE DE PANDORA MAGAZINE",
-      pageTitle: "Crónicas de un Universitario",
-      pageSubtitle: "Complete archive of all 33 Spanish-language columns published in La Llave de Pandora Magazine (2018–2025): stories, humor, and reflections on university life, animation, and creative growth.",
-      searchPlaceholder: "Search articles by title or topic...",
+      pageEyebrow: "ARTICLES & EDITORIAL COLUMN",
+      pageTitle: "Columns & Notes",
+      pageSubtitle: "Read my standalone notes and the complete Spanish-language archive of “Crónicas de un Universitario” published in La Llave de Pandora Magazine—all readable right inside this page.",
+      authorBadge: "Author & Columnist · Since 2014",
+      authorBio: "B.A. in Digital Arts (Tecnológico de Monterrey), 3D Rigger (Coco School), and columnist for La Llave de Pandora Magazine. Here I gather my university columns alongside original essays published directly on Studio Le Chevallier.",
       articlesColBtn: "Official column on Pandora ↗",
-      articlesAuthorBtn: "Author profile ↗",
+      authorFullProfile: "Full profile →",
+      searchPlaceholder: "Search articles by title or keyword...",
       allFilter: "All",
-      readCta: "Read article ↗",
-      showingCount: "Showing {n} columns",
-      emptyState: "No columns matched your search. Try another keyword or year.",
+      originAll: "All sources",
+      originStudio: "Original notes",
+      originPandora: "La Llave de Pandora",
+      readCta: "Read here →",
+      readTimeUnit: "min read",
+      showingCount: "Showing {n} articles",
+      emptyState: "No articles matched your search. Try another keyword or year.",
+      readerPrev: "← Previous",
+      readerNext: "Next →",
+      readerCopy: "Copy link",
+      readerCopied: "Link copied!",
+      readerExternal: "Read on La Llave de Pandora ↗",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     }
   };
@@ -48,8 +70,11 @@
 
   const state = {
     lang: savedLang === "en" ? "en" : "es",
+    origin: "all",
     year: "all",
-    query: ""
+    query: "",
+    filteredList: [],
+    activeArticleId: null
   };
 
   const articles = Array.isArray(window.STUDIO_ARTICLES) ? window.STUDIO_ARTICLES : [];
@@ -78,17 +103,153 @@
     });
 
     renderArticles();
+    if (state.activeArticleId) openArticleModal(state.activeArticleId);
+  }
+
+  function openArticleModal(articleId) {
+    const article = articles.find((a) => String(a.id) === String(articleId) || a.slug === articleId);
+    if (!article) return;
+
+    state.activeArticleId = String(article.id);
+    const t = I18N[state.lang];
+
+    const heroEl = document.getElementById("article-modal-hero");
+    const imgEl = document.getElementById("article-modal-img");
+    if (article.image) {
+      heroEl.classList.remove("no-image");
+      imgEl.style.display = "block";
+      imgEl.src = article.image;
+      imgEl.alt = article.title;
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        heroEl.classList.add("no-image");
+      };
+    } else {
+      imgEl.style.display = "none";
+      imgEl.removeAttribute("src");
+      heroEl.classList.add("no-image");
+    }
+
+    const sourceEl = document.getElementById("article-modal-source");
+    sourceEl.textContent = article.source || (article.origin === "studio" ? "Studio Le Chevallier" : "Revista La Llave de Pandora");
+    sourceEl.classList.toggle("origin-studio", article.origin === "studio");
+
+    document.getElementById("article-modal-date").textContent = formatDate(article.date);
+    document.getElementById("article-modal-readtime").textContent = `· ${article.readMinutes || 3} ${t.readTimeUnit}`;
+    document.getElementById("article-modal-title").textContent = article.title;
+
+    const bodyEl = document.getElementById("article-modal-body");
+    const paras = Array.isArray(article.paragraphs) && article.paragraphs.length
+      ? article.paragraphs
+      : [article.excerpt || ""];
+    bodyEl.innerHTML = paras.map((p) => `<p>${p}</p>`).join("");
+
+    const extBtn = document.getElementById("article-external-btn");
+    if (article.url) {
+      extBtn.href = article.url;
+      extBtn.textContent = t.readerExternal;
+      extBtn.style.display = "inline-flex";
+    } else {
+      extBtn.style.display = "none";
+    }
+
+    const copyBtn = document.getElementById("article-copy-btn");
+    copyBtn.textContent = t.readerCopy;
+    copyBtn.onclick = () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?nota=${encodeURIComponent(article.slug || article.id)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          copyBtn.textContent = t.readerCopied;
+          setTimeout(() => { copyBtn.textContent = t.readerCopy; }, 2200);
+        }).catch(() => {});
+      }
+    };
+
+    const navList = state.filteredList.length ? state.filteredList : articles;
+    const idx = navList.findIndex((a) => String(a.id) === String(article.id));
+    const prevBtn = document.getElementById("article-prev-btn");
+    const nextBtn = document.getElementById("article-next-btn");
+    prevBtn.textContent = t.readerPrev;
+    nextBtn.textContent = t.readerNext;
+
+    if (idx > 0) {
+      prevBtn.disabled = false;
+      prevBtn.onclick = () => openArticleModal(navList[idx - 1].id);
+    } else {
+      prevBtn.disabled = true;
+      prevBtn.onclick = null;
+    }
+
+    if (idx >= 0 && idx < navList.length - 1) {
+      nextBtn.disabled = false;
+      nextBtn.onclick = () => openArticleModal(navList[idx + 1].id);
+    } else {
+      nextBtn.disabled = true;
+      nextBtn.onclick = null;
+    }
+
+    const dialog = document.querySelector("#article-modal .article-reader-dialog");
+    if (dialog) dialog.scrollTop = 0;
+
+    document.getElementById("article-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("nota", article.slug || article.id);
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
+  }
+
+  function closeArticleModal() {
+    state.activeArticleId = null;
+    document.getElementById("article-modal").classList.remove("open");
+    document.body.style.overflow = "";
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("nota");
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
   }
 
   function renderArticles() {
     const grid = document.getElementById("articles-grid");
     const filtersEl = document.getElementById("articles-filters");
+    const originFiltersEl = document.getElementById("articles-origin-filters");
     const countEl = document.getElementById("articles-count-label");
     if (!grid) return;
 
     const t = I18N[state.lang];
-    const years = Array.from(new Set(articles.map((a) => a.year))).sort((a, b) => b - a);
+    const hasStudio = articles.some((a) => a.origin === "studio");
+    const hasPandora = articles.some((a) => a.origin !== "studio");
 
+    if (originFiltersEl) {
+      if (hasStudio && hasPandora) {
+        const studioCount = articles.filter((a) => a.origin === "studio").length;
+        const pandoraCount = articles.length - studioCount;
+        const originPills = [
+          { key: "all", label: `${t.originAll} (${articles.length})` },
+          { key: "studio", label: `${t.originStudio} (${studioCount})` },
+          { key: "pandora", label: `${t.originPandora} (${pandoraCount})` }
+        ];
+        originFiltersEl.innerHTML = originPills
+          .map(
+            (p) =>
+              `<button type="button" class="article-filter-pill ${state.origin === p.key ? "active" : ""}" data-origin="${p.key}">${p.label}</button>`
+          )
+          .join("");
+        originFiltersEl.querySelectorAll("[data-origin]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.origin = btn.dataset.origin;
+            renderArticles();
+          });
+        });
+      } else {
+        originFiltersEl.innerHTML = "";
+      }
+    }
+
+    const years = Array.from(new Set(articles.map((a) => a.year))).sort((a, b) => b - a);
     if (filtersEl) {
       const pills = [
         { key: "all", label: `${t.allFilter} (${articles.length})` },
@@ -114,11 +275,15 @@
 
     const q = state.query.trim().toLowerCase();
     const filtered = articles.filter((a) => {
-      const matchYear = state.year === "all" || String(a.year) === state.year;
-      if (!matchYear) return false;
+      if (state.origin === "studio" && a.origin !== "studio") return false;
+      if (state.origin === "pandora" && a.origin === "studio") return false;
+      if (state.year !== "all" && String(a.year) !== state.year) return false;
       if (!q) return true;
-      return `${a.title} ${a.excerpt} ${a.year}`.toLowerCase().includes(q);
+      const bodyText = Array.isArray(a.paragraphs) ? a.paragraphs.join(" ") : "";
+      return `${a.title} ${a.excerpt} ${a.year} ${a.source || ""} ${bodyText}`.toLowerCase().includes(q);
     });
+
+    state.filteredList = filtered;
 
     if (countEl) {
       countEl.textContent = t.showingCount.replace("{n}", String(filtered.length));
@@ -130,25 +295,32 @@
     }
 
     grid.innerHTML = filtered
-      .map(
-        (a) => `
-          <a href="${a.url}" target="_blank" rel="noopener" class="article-card">
+      .map((a) => {
+        const sourceLabel = a.origin === "studio" ? "Studio Le Chevallier" : "La Llave de Pandora";
+        const isStudio = a.origin === "studio";
+        return `
+          <button type="button" class="article-card article-card-btn" data-article-id="${a.id}">
             <div class="article-thumb">
               ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
               <span class="article-date-pill">${formatDate(a.date)}</span>
+              ${isStudio ? `<span class="article-origin-pill">Studio</span>` : ""}
             </div>
             <div class="article-body">
               <h2 class="article-title">${a.title}</h2>
               <p class="article-excerpt">${a.excerpt}</p>
               <span class="article-cta">
-                <span>La Llave de Pandora</span>
+                <span>${sourceLabel} · ${a.readMinutes || 3} min</span>
                 <span>${t.readCta}</span>
               </span>
             </div>
-          </a>
-        `
-      )
+          </button>
+        `;
+      })
       .join("");
+
+    grid.querySelectorAll("[data-article-id]").forEach((card) => {
+      card.addEventListener("click", () => openArticleModal(card.dataset.articleId));
+    });
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -167,6 +339,18 @@
     });
   }
 
+  const closeBtn = document.getElementById("article-modal-close");
+  const modalEl = document.getElementById("article-modal");
+  if (closeBtn) closeBtn.addEventListener("click", closeArticleModal);
+  if (modalEl) {
+    modalEl.addEventListener("click", (e) => {
+      if (e.target.id === "article-modal") closeArticleModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.activeArticleId) closeArticleModal();
+  });
+
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
   if (mobileBtn && mobileDrawer) {
@@ -177,4 +361,13 @@
   }
 
   applyTranslations();
+
+  // Deep-link support: /articulos/?nota=<slug-or-id> opens the article reader directly
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialNota = params.get("nota");
+    if (initialNota) {
+      openArticleModal(initialNota);
+    }
+  } catch (_) {}
 })();

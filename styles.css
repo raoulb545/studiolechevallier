@@ -1628,6 +1628,223 @@ textarea {
   color: var(--text-muted);
 }
 
+.article-card-btn {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.article-origin-pill {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Author Profile Strip inside /articulos/ */
+.author-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+.author-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #241916 0%, #141418 100%);
+  border: 1px solid rgba(224, 90, 43, 0.45);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.author-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.author-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.author-role-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(224, 90, 43, 0.35);
+  color: #ff9c78;
+}
+
+.author-bio {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.author-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Inline Article Reader Modal */
+.article-reader-dialog {
+  max-width: 780px;
+}
+
+.article-reader-hero {
+  position: relative;
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 16 / 9;
+  background: #0a0a0c;
+  overflow: hidden;
+}
+
+.article-reader-hero.no-image {
+  aspect-ratio: auto;
+  height: 64px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.article-reader-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-reader-content {
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+.article-reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.article-source-badge {
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+}
+
+.article-source-badge.origin-studio {
+  background: var(--accent-soft);
+  border-color: rgba(224, 90, 43, 0.45);
+  color: #ff9c78;
+}
+
+.article-reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.65rem;
+  color: var(--text);
+}
+
+.article-reader-byline {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-reader-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #e2dfd7;
+  max-width: 66ch;
+}
+
+.article-reader-body p {
+  margin: 0 0 1.15rem;
+}
+
+.article-reader-body p:last-child {
+  margin-bottom: 0;
+}
+
+.article-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+}
+
+.article-reader-nav,
+.article-reader-ext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.article-reader-nav button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .author-card {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .author-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
 /* ==========================================================================
    Contact & Quote Section
    ========================================================================== */
