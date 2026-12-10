@@ -32,17 +32,19 @@ $data_ver     = file_exists($theme_dir . '/projects-data.js') ? filemtime($theme
 $articles_ver = file_exists($theme_dir . '/articles-data.js') ? filemtime($theme_dir . '/articles-data.js') : '1';
 $art_js_ver   = file_exists($theme_dir . '/articulos.js') ? filemtime($theme_dir . '/articulos.js') : '1';
 $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/app.js') : '1';
+$cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
 
 $slc_config = wp_json_encode([
     'assetBase'  => $theme_uri,
     'contactUrl' => esc_url_raw(rest_url('slc/v1/contact')),
-    'cvUrl'      => esc_url_raw($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf'),
+    'cvUrl'      => esc_url_raw($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver),
 ]);
 
 $config_script = '<script>window.SLC_CONFIG = ' . $slc_config . ';</script>' . "\n  ";
 
 $replacements = [
     'href="styles.css"'       => 'href="' . esc_url($theme_uri . 'styles.css?v=' . $css_ver) . '"',
+    'href="assets/cv/Raoul-Le-Chevallier-CV.pdf"' => 'href="' . esc_url($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver) . '"',
     'href="assets/'           => 'href="' . esc_url($theme_uri . 'assets/'),
     'content="assets/'        => 'content="' . esc_url($theme_uri . 'assets/'),
     'src="assets/'            => 'src="' . esc_url($theme_uri . 'assets/'),
