@@ -388,16 +388,16 @@
     },
     {
       id: "other",
-      coverProjectId: "videomapping-abstract-art",
+      coverProjectId: "torre-bbva-vfx-michitlan",
       es: {
-        title: "Video Mapping & Videojuegos",
-        shortDesc: "Proyección arquitectónica en vivo y juego cooperativo jugable.",
-        drawerSub: "2 proyectos interactivos y audiovisuales: proyección en fachada y juego en Itch.io."
+        title: "VFX, Mapping & Videojuegos",
+        shortDesc: "Modelado 3D Torre BBVA, VFX, proyección en fachada y videojuego.",
+        drawerSub: "3 proyectos de VFX, modelado 3D, video mapping arquitectónico y desarrollo de videojuegos."
       },
       en: {
-        title: "Video Mapping & Games",
-        shortDesc: "Live architectural projection mapping and a playable co-op game.",
-        drawerSub: "2 interactive & audiovisual projects: live façade mapping and a playable Itch.io game."
+        title: "VFX, Mapping & Games",
+        shortDesc: "Torre BBVA 3D & VFX, live projection mapping, and a playable co-op game.",
+        drawerSub: "3 projects spanning 3D VFX/modeling, architectural façade mapping, and indie game dev."
       }
     }
   ];
@@ -407,6 +407,7 @@
     "centinel-ball-robot",
     "save-democracy-web",
     "xquia-mezcal-web",
+    "torre-bbva-vfx-michitlan",
     "louvet-motion-logos",
     "bruna-brand-packaging",
     "pita-y-los-girasoles",
@@ -422,7 +423,7 @@
       motion: "Motion Logos",
       web: "Diseño Web & Apps",
       marketing: "Branding & Marketing",
-      other: "Mapping & Juegos"
+      other: "VFX, Mapping & Juegos"
     },
     en: {
       rig: "3D Rigging",
@@ -430,7 +431,7 @@
       motion: "Motion Logos",
       web: "Web & Apps",
       marketing: "Branding & Marketing",
-      other: "Mapping & Games"
+      other: "VFX, Mapping & Games"
     }
   };
 
