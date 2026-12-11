@@ -57,6 +57,25 @@ add_filter('redirect_canonical', function ($redirect_url) {
 }, PHP_INT_MAX);
 
 /**
+ * Serve virtual /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes early on init
+ * so legacy 404/SEO redirect plugins cannot 301-redirect them back to the homepage.
+ */
+add_action('init', function () {
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return;
+    }
+    if (slc_is_articles_route() || slc_is_project_route()) {
+        $slc_index = get_template_directory() . '/index.php';
+        if (file_exists($slc_index)) {
+            status_header(200);
+            header('Content-Type: text/html; charset=UTF-8');
+            require $slc_index;
+            exit;
+        }
+    }
+}, 20);
+
+/**
  * Serve a clean, canonical sitemap.xml listing only real Studio Le Chevallier URLs
  * (overrides legacy AI Globe / WooCommerce demo sitemaps from AIOSEO).
  */
