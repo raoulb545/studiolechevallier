@@ -1306,6 +1306,90 @@
       preselectInquiry(project.category, project.title);
     };
 
+    const projShareBtn = document.getElementById("project-share-btn");
+    const projSharePopover = document.getElementById("project-share-popover");
+    const projShareUrl = `${window.location.origin}/?proyecto=${encodeURIComponent(project.id)}`;
+    const projShareText = `${project.title} — Studio Le Chevallier`;
+
+    const pWa = document.getElementById("proj-share-whatsapp");
+    const pIg = document.getElementById("proj-share-instagram");
+    const pLi = document.getElementById("proj-share-linkedin");
+    const pX = document.getElementById("proj-share-x");
+    const pFb = document.getElementById("proj-share-facebook");
+    const pMail = document.getElementById("proj-share-email");
+    const pCopy = document.getElementById("proj-share-copy");
+
+    if (pWa) pWa.href = `https://wa.me/?text=${encodeURIComponent(`${projShareText}\n${projShareUrl}`)}`;
+    if (pIg) {
+      pIg.textContent = "Instagram";
+      pIg.onclick = async (e) => {
+        e.stopPropagation();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(projShareUrl);
+          }
+        } catch (_) {}
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        if (isMobile && typeof navigator.share === "function") {
+          try {
+            await navigator.share({ title: project.title, text: projShareText, url: projShareUrl });
+            if (projSharePopover) projSharePopover.classList.remove("open");
+            if (projShareBtn) projShareBtn.setAttribute("aria-expanded", "false");
+            return;
+          } catch (_) {}
+        }
+
+        pIg.textContent = t.shareInstagramCopied;
+        window.open("https://www.instagram.com/", "_blank", "noopener");
+        setTimeout(() => {
+          pIg.textContent = "Instagram";
+          if (projSharePopover) projSharePopover.classList.remove("open");
+          if (projShareBtn) projShareBtn.setAttribute("aria-expanded", "false");
+        }, 1800);
+      };
+    }
+    if (pLi) pLi.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(projShareUrl)}`;
+    if (pX) pX.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(projShareText)}&url=${encodeURIComponent(projShareUrl)}`;
+    if (pFb) pFb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(projShareUrl)}`;
+    if (pMail) {
+      pMail.href = `mailto:?subject=${encodeURIComponent(projShareText)}&body=${encodeURIComponent(`${projShareText}\n\n${projShareUrl}`)}`;
+      pMail.textContent = t.shareEmail;
+    }
+
+    if (projSharePopover) projSharePopover.classList.remove("open");
+    if (projShareBtn) {
+      projShareBtn.setAttribute("aria-expanded", "false");
+      projShareBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (!projSharePopover) return;
+        const isOpen = projSharePopover.classList.toggle("open");
+        projShareBtn.setAttribute("aria-expanded", String(isOpen));
+      };
+    }
+
+    if (pCopy) {
+      pCopy.textContent = t.readerCopy;
+      pCopy.onclick = (e) => {
+        e.stopPropagation();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(projShareUrl).then(() => {
+            pCopy.textContent = t.readerCopied;
+            setTimeout(() => {
+              pCopy.textContent = t.readerCopy;
+              if (projSharePopover) projSharePopover.classList.remove("open");
+              if (projShareBtn) projShareBtn.setAttribute("aria-expanded", "false");
+            }, 1400);
+          }).catch(() => {});
+        }
+      };
+    }
+
+    if (!state.defaultDocTitle) {
+      state.defaultDocTitle = document.title;
+    }
+    document.title = `${project.title} — Studio Le Chevallier`;
+
     document.getElementById("project-modal").classList.add("open");
     document.body.style.overflow = "hidden";
 
@@ -1319,6 +1403,13 @@
   function closeModal() {
     state.activeProjectId = null;
     state.selectModalSlide = null;
+    const projSharePopover = document.getElementById("project-share-popover");
+    const projShareBtn = document.getElementById("project-share-btn");
+    if (projSharePopover) projSharePopover.classList.remove("open");
+    if (projShareBtn) projShareBtn.setAttribute("aria-expanded", "false");
+    if (state.defaultDocTitle) {
+      document.title = state.defaultDocTitle;
+    }
     const modalVideo = document.getElementById("modal-video");
     if (modalVideo) {
       modalVideo.pause();
@@ -1470,12 +1561,18 @@
     }
 
     document.addEventListener("click", (e) => {
-      const sharePopover = document.getElementById("article-share-popover");
-      const shareBtn = document.getElementById("article-share-btn");
-      if (sharePopover && sharePopover.classList.contains("open") && !e.target.closest(".share-menu-wrap")) {
-        sharePopover.classList.remove("open");
-        if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
-      }
+      if (e.target.closest(".share-menu-wrap")) return;
+      [
+        ["article-share-popover", "article-share-btn"],
+        ["project-share-popover", "project-share-btn"]
+      ].forEach(([popId, btnId]) => {
+        const pop = document.getElementById(popId);
+        const btn = document.getElementById(btnId);
+        if (pop && pop.classList.contains("open")) {
+          pop.classList.remove("open");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      });
     });
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("project-modal").addEventListener("click", (e) => {

@@ -60,4 +60,116 @@ $replacements = [
     '<script src="app.js"></script>'           => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
 ];
 
-echo str_replace(array_keys($replacements), array_values($replacements), $html);
+$html = str_replace(array_keys($replacements), array_values($replacements), $html);
+
+/**
+ * Dynamic Open Graph, Twitter Card & <title> previews when sharing a specific project
+ * (/?proyecto=<id>) or a specific article (/articulos/?nota=<slug-or-id>).
+ */
+$dynamic_meta = null;
+
+if (!$is_articles && !empty($_GET['proyecto'])) {
+    $req_proj = sanitize_key(wp_unslash($_GET['proyecto']));
+    $proj_file = $theme_dir . '/projects-data.js';
+    if ($req_proj !== '' && file_exists($proj_file)) {
+        $raw_proj = (string) file_get_contents($proj_file);
+        $pattern  = '/^\s*\{\s*\r?\n\s*id:\s*"' . preg_quote($req_proj, '/') . '"(.*?)(?=^\s*\{\s*\r?\n\s*id:\s*"|\z)/ms';
+        if (preg_match($pattern, $raw_proj, $m)) {
+            $blk = $m[1];
+            $decode_js_str = static function ($s) {
+                $decoded = json_decode('"' . $s . '"');
+                return is_string($decoded) ? $decoded : $s;
+            };
+            $p_title = preg_match('/\btitle:\s*"((?:[^"\\\\]|\\\\.)*)"/', $blk, $tm) ? $decode_js_str($tm[1]) : '';
+            $p_img   = preg_match('/\bimage:\s*"((?:[^"\\\\]|\\\\.)*)"/', $blk, $im) ? $decode_js_str($im[1]) : '';
+            $p_exc   = preg_match('/\bexcerpt:\s*"((?:[^"\\\\]|\\\\.)*)"/', $blk, $em) ? $decode_js_str($em[1]) : '';
+            $p_role  = preg_match('/\brole:\s*"((?:[^"\\\\]|\\\\.)*)"/', $blk, $rm) ? $decode_js_str($rm[1]) : '';
+
+            if ($p_title !== '') {
+                $abs_img = $p_img !== ''
+                    ? (preg_match('#^https?://#i', $p_img) ? $p_img : $theme_uri . ltrim($p_img, '/'))
+                    : $theme_uri . 'assets/brand/banner-showcase.webp';
+                $desc_text = $p_exc !== ''
+                    ? $p_exc
+                    : ($p_role !== '' ? $p_role . ' — Studio Le Chevallier' : 'Proyecto del portafolio de Raoul Bernard Le Chevallier Jiménez.');
+                $dynamic_meta = [
+                    'type'  => 'website',
+                    'title' => $p_title . ' — Studio Le Chevallier | Raoul Le Chevallier',
+                    'desc'  => $desc_text,
+                    'url'   => $home_url . '?proyecto=' . rawurlencode($req_proj),
+                    'image' => $abs_img,
+                    'alt'   => $p_title . ' — Studio Le Chevallier',
+                ];
+            }
+        }
+    }
+} elseif ($is_articles && !empty($_GET['nota'])) {
+    $req_nota = strtolower(sanitize_text_field(wp_unslash($_GET['nota'])));
+    $art_file = $theme_dir . '/articles-data.js';
+    if ($req_nota !== '' && file_exists($art_file)) {
+        $raw_art = (string) file_get_contents($art_file);
+        $pos = strpos($raw_art, '[');
+        if ($pos !== false) {
+            $decoded_art = json_decode(rtrim(substr($raw_art, $pos), "; \r\n\t"), true);
+            if (is_array($decoded_art)) {
+                foreach ($decoded_art as $art) {
+                    $aid   = strtolower((string) ($art['id'] ?? ''));
+                    $aslug = strtolower((string) ($art['slug'] ?? ''));
+                    if ($req_nota === $aid || $req_nota === $aslug) {
+                        $a_title = (string) ($art['title'] ?? '');
+                        $a_exc   = (string) ($art['excerpt'] ?? '');
+                        $a_img   = (string) ($art['image'] ?? '');
+                        $a_key   = !empty($art['slug']) ? (string) $art['slug'] : (string) $art['id'];
+                        if ($a_title !== '') {
+                            $abs_img = $a_img !== ''
+                                ? (preg_match('#^https?://#i', $a_img) ? $a_img : $theme_uri . ltrim($a_img, '/'))
+                                : $theme_uri . 'assets/brand/banner-showcase.webp';
+                            $dynamic_meta = [
+                                'type'  => 'article',
+                                'title' => $a_title . ' — Raoul Le Chevallier | Studio Le Chevallier',
+                                'desc'  => $a_exc !== '' ? $a_exc : 'Columna de Raoul Bernard Le Chevallier Jiménez en Studio Le Chevallier.',
+                                'url'   => $home_url . 'articulos/?nota=' . rawurlencode($a_key),
+                                'image' => $abs_img,
+                                'alt'   => $a_title,
+                            ];
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
+if (is_array($dynamic_meta)) {
+    $e_title = esc_html($dynamic_meta['title']);
+    $a_title = esc_attr($dynamic_meta['title']);
+    $a_desc  = esc_attr($dynamic_meta['desc']);
+    $a_url   = esc_url($dynamic_meta['url']);
+    $a_img   = esc_url($dynamic_meta['image']);
+    $a_alt   = esc_attr($dynamic_meta['alt']);
+    $a_type  = esc_attr($dynamic_meta['type']);
+
+    $meta_patterns = [
+        '/<title>.*?<\/title>/is'                                => '<title>' . $e_title . '</title>',
+        '/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i' => '<meta name="description" content="' . $a_desc . '" />',
+        '/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i'       => '<link rel="canonical" href="' . $a_url . '" />',
+        '/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:type" content="' . $a_type . '" />',
+        '/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i'  => '<meta property="og:url" content="' . $a_url . '" />',
+        '/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:title" content="' . $a_title . '" />',
+        '/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:description" content="' . $a_desc . '" />',
+        '/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image" content="' . $a_img . '" />',
+        '/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:alt" content="' . $a_alt . '" />',
+        '/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i' => '<meta name="twitter:title" content="' . $a_title . '" />',
+        '/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i' => '<meta name="twitter:description" content="' . $a_desc . '" />',
+        '/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i' => '<meta name="twitter:image" content="' . $a_img . '" />',
+    ];
+
+    foreach ($meta_patterns as $regex => $replacement_tag) {
+        $html = preg_replace_callback($regex, static function () use ($replacement_tag) {
+            return $replacement_tag;
+        }, $html, 1);
+    }
+}
+
+echo $html;

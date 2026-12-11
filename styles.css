@@ -2009,6 +2009,11 @@ textarea {
   display: flex;
 }
 
+#project-share-popover {
+  left: 0;
+  right: auto;
+}
+
 .share-option {
   display: flex;
   align-items: center;
