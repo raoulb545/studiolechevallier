@@ -729,6 +729,9 @@
   <!-- Built-in Article Reader Modal -->
   <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
     <article class="modal-dialog article-reader-dialog">
+      <div class="reader-progress-track" aria-hidden="true">
+        <div id="article-read-progress" class="reader-progress-fill"></div>
+      </div>
       <div id="article-modal-hero" class="article-reader-hero">
         <img id="article-modal-img" src="" alt="" referrerpolicy="no-referrer" />
         <button type="button" id="article-modal-close" class="modal-close" aria-label="Cerrar">&times;</button>
@@ -743,6 +746,24 @@
         <h2 id="article-modal-title" class="article-reader-title"></h2>
         <div class="article-reader-byline">Por <strong>Raoul Bernard Le Chevallier Jiménez</strong></div>
         <div id="article-modal-body" class="article-reader-body"></div>
+
+        <div class="article-reaction-bar">
+          <span class="article-reaction-prompt" data-i18n="reactionPrompt">¿Te gustó esta lectura?</span>
+          <button type="button" id="article-like-btn" class="article-like-btn" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="article-like-label" data-i18n="likeBtn">Me gustó</span>
+            <span id="article-like-count" class="article-like-count">0</span>
+          </button>
+        </div>
+
+        <section id="article-recommended" class="article-recommended" aria-label="Artículos recomendados">
+          <div class="article-recommended-head">
+            <span class="article-recommended-kicker" data-i18n="recommendedTitle">También te puede interesar</span>
+          </div>
+          <div id="article-recommended-grid" class="article-recommended-grid"></div>
+        </section>
 
         <div class="article-reader-actions">
           <a href="articulos.html" class="btn btn-secondary btn-sm" data-i18n="articlesAllPageBtn">Ver las 33 columnas →</a>

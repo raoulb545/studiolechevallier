@@ -38,6 +38,10 @@
       readSingular: "lectura",
       readPlural: "lecturas",
       totalReadsSuffix: "lecturas totales",
+      reactionPrompt: "¿Te gustó esta lectura?",
+      likeBtn: "Me gustó",
+      likedBtn: "¡Te gustó!",
+      recommendedTitle: "También te puede interesar",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     },
     en: {
@@ -76,6 +80,10 @@
       readSingular: "read",
       readPlural: "reads",
       totalReadsSuffix: "total reads",
+      reactionPrompt: "Enjoyed this article?",
+      likeBtn: "Like",
+      likedBtn: "Liked!",
+      recommendedTitle: "Recommended reading",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     }
   };
@@ -129,6 +137,134 @@
     countEl.textContent = text;
   }
 
+  function getArticleLikes(articleId) {
+    if (!state.stats || !state.stats.likes) return 0;
+    const key = String(articleId).toLowerCase();
+    return Math.max(0, Number(state.stats.likes[key] || 0));
+  }
+
+  function isArticleLiked(articleId) {
+    try {
+      return localStorage.getItem(`slc_liked_art_${String(articleId).toLowerCase()}`) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function updateArticleLikeUi(articleId) {
+    const btn = document.getElementById("article-like-btn");
+    const labelEl = document.getElementById("article-like-label");
+    const countEl = document.getElementById("article-like-count");
+    if (!btn || !articleId) return;
+    const t = I18N[state.lang];
+    const liked = isArticleLiked(articleId);
+    const count = getArticleLikes(articleId);
+    btn.classList.toggle("liked", liked);
+    btn.setAttribute("aria-pressed", String(liked));
+    if (labelEl) labelEl.textContent = liked ? t.likedBtn : t.likeBtn;
+    if (countEl) countEl.textContent = formatCount(count);
+  }
+
+  async function toggleArticleLike(articleId) {
+    const idStr = String(articleId || "").toLowerCase();
+    if (!idStr) return;
+    const currentlyLiked = isArticleLiked(idStr);
+    const nextLiked = !currentlyLiked;
+    try {
+      if (nextLiked) localStorage.setItem(`slc_liked_art_${idStr}`, "1");
+      else localStorage.removeItem(`slc_liked_art_${idStr}`);
+    } catch (_) {}
+
+    if (!state.stats) state.stats = { site_views: 0, articles_page_views: 0, total_article_reads: 0, articles: {}, likes: {} };
+    if (!state.stats.likes) state.stats.likes = {};
+    const prev = Math.max(0, Number(state.stats.likes[idStr] || 0));
+    state.stats.likes[idStr] = nextLiked ? prev + 1 : Math.max(0, prev - 1);
+    updateArticleLikeUi(idStr);
+
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    try {
+      const resp = await fetch(`${statsBase}/hit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: nextLiked ? "like" : "unlike", id: idStr }),
+        cache: "no-store"
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
+  }
+
+  function getRecommendedArticles(currentArticle, limit) {
+    const curId = String(currentArticle.id);
+    const others = articles.filter((a) => String(a.id) !== curId);
+    if (!others.length) return [];
+
+    const curIdx = articles.findIndex((a) => String(a.id) === curId);
+    const picks = [];
+    const seen = new Set();
+    const pushPick = (item) => {
+      if (!item || seen.has(String(item.id)) || picks.length >= limit) return;
+      seen.add(String(item.id));
+      picks.push(item);
+    };
+
+    if (state.stats && state.stats.articles) {
+      const byReads = [...others].sort((a, b) => (getArticleReads(b.id) || 0) - (getArticleReads(a.id) || 0));
+      if ((getArticleReads(byReads[0].id) || 0) > 0) pushPick(byReads[0]);
+    }
+    if (curIdx >= 0 && curIdx + 1 < articles.length) pushPick(articles[curIdx + 1]);
+    if (curIdx > 0) pushPick(articles[curIdx - 1]);
+    const seed = curId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const withImg = others.filter((a) => a.image);
+    const pool = withImg.length >= limit ? withImg : others;
+    for (let i = 0; i < pool.length && picks.length < limit; i++) {
+      pushPick(pool[(seed + i * 5) % pool.length]);
+    }
+    return picks;
+  }
+
+  function renderRecommendedArticles(currentArticle) {
+    const section = document.getElementById("article-recommended");
+    const grid = document.getElementById("article-recommended-grid");
+    if (!section || !grid) return;
+
+    const recs = getRecommendedArticles(currentArticle, 3);
+    if (!recs.length) {
+      section.style.display = "none";
+      return;
+    }
+    section.style.display = "block";
+    grid.innerHTML = recs
+      .map(
+        (a) => `
+          <button type="button" class="article-rec-card" data-rec-article-id="${a.id}">
+            <div class="article-rec-thumb">
+              ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+              <span class="article-date-pill">${formatDate(a.date)}</span>
+            </div>
+            <div class="article-rec-body">
+              <h4 class="article-rec-title">${a.title}</h4>
+              <div class="article-rec-meta">
+                <span>${a.readMinutes || 3} min</span>
+                <span class="article-views-inline" data-article-views="${a.id}" style="display: none;"></span>
+              </div>
+            </div>
+          </button>
+        `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-rec-article-id]").forEach((btn) => {
+      btn.addEventListener("click", () => openArticleModal(btn.dataset.recArticleId));
+    });
+    updateStatsUi();
+  }
+
   function updateStatsUi() {
     if (!state.stats) return;
     const t = I18N[state.lang];
@@ -158,6 +294,7 @@
         modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(count)}</span>`;
         modalViewsEl.style.display = "inline-flex";
       }
+      updateArticleLikeUi(state.activeArticleId);
     }
   }
 
@@ -411,8 +548,29 @@
       nextBtn.onclick = null;
     }
 
+    const likeBtn = document.getElementById("article-like-btn");
+    if (likeBtn) {
+      updateArticleLikeUi(article.id);
+      likeBtn.onclick = () => toggleArticleLike(article.id);
+    }
+    renderRecommendedArticles(article);
+
     const dialog = document.querySelector("#article-modal .article-reader-dialog");
-    if (dialog) dialog.scrollTop = 0;
+    const progressEl = document.getElementById("article-read-progress");
+    if (progressEl) progressEl.style.width = "0%";
+    if (dialog) {
+      dialog.scrollTop = 0;
+      if (!dialog.dataset.progressBound) {
+        dialog.dataset.progressBound = "1";
+        dialog.addEventListener("scroll", () => {
+          const fill = document.getElementById("article-read-progress");
+          if (!fill) return;
+          const max = dialog.scrollHeight - dialog.clientHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (dialog.scrollTop / max) * 100)) : 100;
+          fill.style.width = `${pct}%`;
+        }, { passive: true });
+      }
+    }
 
     document.getElementById("article-modal").classList.add("open");
     document.body.style.overflow = "hidden";

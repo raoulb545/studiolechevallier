@@ -1076,6 +1076,7 @@ textarea {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
+  z-index: 3;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.05em;
@@ -1090,6 +1091,72 @@ textarea {
 .project-source-tag.canva {
   color: #f6c98b;
   border-color: rgba(246, 201, 139, 0.35);
+}
+
+/* Hover Video Preview Layer & LIVE Badge */
+.project-hover-video {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.project-thumb.is-playing .project-hover-video {
+  opacity: 1;
+}
+
+.project-live-pill {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(12, 12, 14, 0.78);
+  border: 1px solid rgba(244, 241, 234, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  pointer-events: none;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.project-live-pill .live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(224, 90, 43, 0.75);
+}
+
+.project-thumb.is-playing .project-live-pill {
+  background: rgba(224, 90, 43, 0.9);
+  border-color: rgba(255, 210, 190, 0.55);
+  color: #fff;
+}
+
+.project-thumb.is-playing .project-live-pill .live-dot {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: slcLivePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes slcLivePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
 }
 
 .project-body {
@@ -1870,6 +1937,193 @@ textarea {
 /* Inline Article Reader Modal */
 .article-reader-dialog {
   max-width: 780px;
+}
+
+.reader-progress-track {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  width: 100%;
+  height: 3px;
+  background: rgba(244, 241, 234, 0.07);
+}
+
+.reader-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, #ff9c78 100%);
+  transition: width 80ms linear;
+}
+
+/* Article Reaction Bar & Recommended Reading */
+.article-reaction-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: rgba(244, 241, 234, 0.03);
+  border: 1px solid var(--border);
+}
+
+.article-reaction-prompt {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.article-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition), color var(--transition);
+}
+
+.article-like-btn:hover {
+  border-color: rgba(224, 90, 43, 0.55);
+  background: rgba(224, 90, 43, 0.12);
+  transform: translateY(-1px);
+}
+
+.article-like-btn.liked {
+  border-color: rgba(224, 90, 43, 0.7);
+  background: rgba(224, 90, 43, 0.18);
+  color: #ffb195;
+}
+
+.article-like-btn.liked svg {
+  fill: var(--accent);
+  stroke: var(--accent);
+  animation: slcHeartPop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.article-like-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.article-like-btn.liked .article-like-count {
+  color: #ffd3c2;
+  border-left-color: rgba(224, 90, 43, 0.45);
+}
+
+@keyframes slcHeartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.article-recommended {
+  margin-top: 1.85rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.article-recommended-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.article-recommended-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.article-recommended-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.article-rec-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+  cursor: pointer;
+  color: inherit;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.article-rec-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(224, 90, 43, 0.48);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.article-rec-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #111115;
+  overflow: hidden;
+}
+
+.article-rec-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.article-rec-card:hover .article-rec-thumb img {
+  transform: scale(1.05);
+}
+
+.article-rec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.8rem 0.85rem 0.9rem;
+  flex: 1;
+}
+
+.article-rec-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-rec-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
 }
 
 .article-reader-hero {
@@ -2809,6 +3063,7 @@ textarea {
   .services-grid,
   .articles-grid,
   .article-latest-card,
+  .article-recommended-grid,
   .form-row {
     grid-template-columns: 1fr;
   }

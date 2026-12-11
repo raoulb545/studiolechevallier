@@ -124,6 +124,10 @@
       visitPlural: "visitas",
       readSingular: "lectura",
       readPlural: "lecturas",
+      reactionPrompt: "¿Te gustó esta lectura?",
+      likeBtn: "Me gustó",
+      likedBtn: "¡Te gustó!",
+      recommendedTitle: "También te puede interesar",
 
       contactEyebrow: "CONTACTO DIRECTO",
       contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
@@ -284,6 +288,10 @@
       visitPlural: "visits",
       readSingular: "read",
       readPlural: "reads",
+      reactionPrompt: "Enjoyed this article?",
+      likeBtn: "Like",
+      likedBtn: "Liked!",
+      recommendedTitle: "Recommended reading",
 
       contactEyebrow: "DIRECT INQUIRY",
       contactTitle: "Have a project, studio role, or campaign in mind?",
@@ -592,6 +600,8 @@
     setText("[data-i18n='readerShare']", t.readerShare);
     setText("[data-i18n='shareEmail']", t.shareEmail);
     setText("[data-i18n='readerCopy']", t.readerCopy);
+    setText("[data-i18n='reactionPrompt']", t.reactionPrompt);
+    setText("[data-i18n='recommendedTitle']", t.recommendedTitle);
 
     setText("[data-i18n='contactEyebrow']", t.contactEyebrow);
     setText("[data-i18n='contactTitle']", t.contactTitle);
@@ -648,6 +658,137 @@
     return `${formatCount(count)} ${count === 1 ? t.readSingular : t.readPlural}`;
   }
 
+  function getArticleLikes(articleId) {
+    if (!state.stats || !state.stats.likes) return 0;
+    const key = String(articleId).toLowerCase();
+    return Math.max(0, Number(state.stats.likes[key] || 0));
+  }
+
+  function isArticleLiked(articleId) {
+    try {
+      return localStorage.getItem(`slc_liked_art_${String(articleId).toLowerCase()}`) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function updateArticleLikeUi(articleId) {
+    const btn = document.getElementById("article-like-btn");
+    const labelEl = document.getElementById("article-like-label");
+    const countEl = document.getElementById("article-like-count");
+    if (!btn || !articleId) return;
+    const t = I18N[state.lang];
+    const liked = isArticleLiked(articleId);
+    const count = getArticleLikes(articleId);
+    btn.classList.toggle("liked", liked);
+    btn.setAttribute("aria-pressed", String(liked));
+    if (labelEl) labelEl.textContent = liked ? t.likedBtn : t.likeBtn;
+    if (countEl) countEl.textContent = formatCount(count);
+  }
+
+  async function toggleArticleLike(articleId) {
+    const idStr = String(articleId || "").toLowerCase();
+    if (!idStr) return;
+    const currentlyLiked = isArticleLiked(idStr);
+    const nextLiked = !currentlyLiked;
+    try {
+      if (nextLiked) localStorage.setItem(`slc_liked_art_${idStr}`, "1");
+      else localStorage.removeItem(`slc_liked_art_${idStr}`);
+    } catch (_) {}
+
+    if (!state.stats) state.stats = { site_views: 0, articles_page_views: 0, total_article_reads: 0, articles: {}, likes: {} };
+    if (!state.stats.likes) state.stats.likes = {};
+    const prev = Math.max(0, Number(state.stats.likes[idStr] || 0));
+    state.stats.likes[idStr] = nextLiked ? prev + 1 : Math.max(0, prev - 1);
+    updateArticleLikeUi(idStr);
+
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    try {
+      const resp = await fetch(`${statsBase}/hit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: nextLiked ? "like" : "unlike", id: idStr }),
+        cache: "no-store"
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
+  }
+
+  function getRecommendedArticles(currentArticle, limit) {
+    const curId = String(currentArticle.id);
+    const others = articles.filter((a) => String(a.id) !== curId);
+    if (!others.length) return [];
+
+    const curIdx = articles.findIndex((a) => String(a.id) === curId);
+    const picks = [];
+    const seen = new Set();
+    const pushPick = (item) => {
+      if (!item || seen.has(String(item.id)) || picks.length >= limit) return;
+      seen.add(String(item.id));
+      picks.push(item);
+    };
+
+    // 1. Most-read article (if any reads exist)
+    if (state.stats && state.stats.articles) {
+      const byReads = [...others].sort((a, b) => (getArticleReads(b.id) || 0) - (getArticleReads(a.id) || 0));
+      if ((getArticleReads(byReads[0].id) || 0) > 0) pushPick(byReads[0]);
+    }
+    // 2. Immediate next & previous columns in timeline
+    if (curIdx >= 0 && curIdx + 1 < articles.length) pushPick(articles[curIdx + 1]);
+    if (curIdx > 0) pushPick(articles[curIdx - 1]);
+    // 3. Fill remaining with varied picks that have cover images
+    const seed = curId.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const withImg = others.filter((a) => a.image);
+    const pool = withImg.length >= limit ? withImg : others;
+    for (let i = 0; i < pool.length && picks.length < limit; i++) {
+      pushPick(pool[(seed + i * 5) % pool.length]);
+    }
+    return picks;
+  }
+
+  function renderRecommendedArticles(currentArticle) {
+    const section = document.getElementById("article-recommended");
+    const grid = document.getElementById("article-recommended-grid");
+    if (!section || !grid) return;
+
+    const recs = getRecommendedArticles(currentArticle, 3);
+    if (!recs.length) {
+      section.style.display = "none";
+      return;
+    }
+    section.style.display = "block";
+    grid.innerHTML = recs
+      .map(
+        (a) => `
+          <button type="button" class="article-rec-card" data-rec-article-id="${a.id}">
+            <div class="article-rec-thumb">
+              ${a.image ? `<img src="${a.image}" alt="${a.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
+              <span class="article-date-pill">${formatArticleDate(a.date)}</span>
+            </div>
+            <div class="article-rec-body">
+              <h4 class="article-rec-title">${a.title}</h4>
+              <div class="article-rec-meta">
+                <span>${a.readMinutes || 3} min</span>
+                <span class="article-views-inline" data-article-views="${a.id}" style="display: none;"></span>
+              </div>
+            </div>
+          </button>
+        `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-rec-article-id]").forEach((btn) => {
+      btn.addEventListener("click", () => openHomeArticleModal(btn.dataset.recArticleId));
+    });
+    updateStatsUi();
+  }
+
   function updateStatsUi() {
     if (!state.stats) return;
     const t = I18N[state.lang];
@@ -675,6 +816,7 @@
         modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(count)}</span>`;
         modalViewsEl.style.display = "inline-flex";
       }
+      updateArticleLikeUi(state.activeArticleId);
     }
   }
 
@@ -951,8 +1093,29 @@
       };
     }
 
+    const likeBtn = document.getElementById("article-like-btn");
+    if (likeBtn) {
+      updateArticleLikeUi(article.id);
+      likeBtn.onclick = () => toggleArticleLike(article.id);
+    }
+    renderRecommendedArticles(article);
+
     const dialog = modal.querySelector(".article-reader-dialog");
-    if (dialog) dialog.scrollTop = 0;
+    const progressEl = document.getElementById("article-read-progress");
+    if (progressEl) progressEl.style.width = "0%";
+    if (dialog) {
+      dialog.scrollTop = 0;
+      if (!dialog.dataset.progressBound) {
+        dialog.dataset.progressBound = "1";
+        dialog.addEventListener("scroll", () => {
+          const fill = document.getElementById("article-read-progress");
+          if (!fill) return;
+          const max = dialog.scrollHeight - dialog.clientHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (dialog.scrollTop / max) * 100)) : 100;
+          fill.style.width = `${pct}%`;
+        }, { passive: true });
+      }
+    }
 
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -984,18 +1147,91 @@
     sel.selectedIndex = Math.min(prevIdx, options.length - 1);
   }
 
+  function getProjectPreviewVideo(p) {
+    if (!p || !Array.isArray(p.mediaGallery)) return null;
+    return p.mediaGallery.find((m) => m && m.type === "video" && typeof m.src === "string" && /\.mp4(\?|$)/i.test(m.src)) || null;
+  }
+
+  function bindHoverVideoPreviews(root) {
+    if (!root) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    root.querySelectorAll("[data-project-id]").forEach((card) => {
+      const thumb = card.querySelector(".project-thumb[data-preview-video]");
+      if (!thumb || card.dataset.hoverVideoBound) return;
+      card.dataset.hoverVideoBound = "1";
+
+      const stopPreview = () => {
+        thumb.classList.remove("is-playing");
+        const vid = thumb.querySelector("video.project-hover-video");
+        if (vid) {
+          try { vid.pause(); } catch (_) {}
+        }
+      };
+
+      const startPreview = () => {
+        const src = thumb.dataset.previewVideo;
+        if (!src) return;
+        let vid = thumb.querySelector("video.project-hover-video");
+        if (!vid) {
+          vid = document.createElement("video");
+          vid.className = "project-hover-video";
+          vid.muted = true;
+          vid.defaultMuted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          vid.setAttribute("muted", "");
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("aria-hidden", "true");
+          if (thumb.dataset.previewPoster) vid.poster = thumb.dataset.previewPoster;
+          vid.src = src;
+          vid.addEventListener("playing", () => {
+            if (card.matches(":hover") || card.matches(":focus-within")) {
+              thumb.classList.add("is-playing");
+            }
+          });
+          thumb.appendChild(vid);
+        }
+        const playPromise = vid.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (card.matches(":hover") || card.matches(":focus-within")) {
+                thumb.classList.add("is-playing");
+              }
+            })
+            .catch(() => {});
+        }
+      };
+
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        startPreview();
+      });
+      card.addEventListener("pointerleave", stopPreview);
+      card.addEventListener("focusin", startPreview);
+      card.addEventListener("focusout", stopPreview);
+    });
+  }
+
   function projectCardHTML(p, extraClass) {
     const t = I18N[state.lang];
     const copy = p[state.lang];
     const catLabels = CATEGORY_LABELS[state.lang];
     const catClass = (p.category === "marketing" || p.category === "motion") ? "marketing" : p.category === "2d" ? "two-d" : "";
     const sourceClass = (p.category === "marketing" || p.category === "motion") ? "canva" : "";
+    const previewVid = getProjectPreviewVideo(p);
+    const videoAttrs = previewVid
+      ? ` data-preview-video="${previewVid.src}" data-preview-poster="${previewVid.poster || p.image}"`
+      : "";
 
     return `
       <button type="button" class="${extraClass}" data-project-id="${p.id}">
-        <div class="project-thumb">
+        <div class="project-thumb"${videoAttrs}>
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
           <span class="project-source-tag ${sourceClass}">${p.source}</span>
+          ${previewVid ? `<span class="project-live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
         </div>
         <div class="project-body">
           <span class="project-category ${catClass}">${catLabels[p.category]}</span>
@@ -1025,6 +1261,7 @@
     track.querySelectorAll("[data-project-id]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
+    bindHoverVideoPreviews(track);
   }
 
   function renderCategoryCards() {
@@ -1122,6 +1359,7 @@
     grid.querySelectorAll("[data-project-id]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
+    bindHoverVideoPreviews(grid);
   }
 
   function openModal(id) {

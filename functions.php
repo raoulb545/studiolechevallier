@@ -156,10 +156,12 @@ function slc_get_stats_data() {
         $stats = [];
     }
     $articles = isset($stats['articles']) && is_array($stats['articles']) ? $stats['articles'] : [];
+    $likes    = isset($stats['likes']) && is_array($stats['likes']) ? $stats['likes'] : [];
     return [
         'site_views'          => max(0, intval($stats['site_views'] ?? 0)),
         'articles_page_views' => max(0, intval($stats['articles_page_views'] ?? 0)),
         'articles'            => $articles,
+        'likes'               => $likes,
     ];
 }
 
@@ -172,13 +174,19 @@ function slc_handle_get_stats(WP_REST_Request $request) {
     foreach ($stats['articles'] as $cnt) {
         $total_reads += max(0, intval($cnt));
     }
+    $total_likes = 0;
+    foreach ($stats['likes'] as $cnt) {
+        $total_likes += max(0, intval($cnt));
+    }
 
     $resp = new WP_REST_Response([
         'ok'                  => true,
         'site_views'          => $stats['site_views'],
         'articles_page_views' => $stats['articles_page_views'],
         'total_article_reads' => $total_reads,
+        'total_article_likes' => $total_likes,
         'articles'            => (object) $stats['articles'],
+        'likes'               => (object) $stats['likes'],
     ], 200);
     $resp->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     $resp->header('X-LiteSpeed-Cache-Control', 'no-cache');
@@ -215,6 +223,13 @@ function slc_handle_stats_hit(WP_REST_Request $request) {
         if ($article_id !== '' && count($stats['articles']) < 500) {
             $current = intval($stats['articles'][$article_id] ?? 0);
             $stats['articles'][$article_id] = $current + 1;
+            $changed = true;
+        }
+    } elseif ($type === 'like' || $type === 'unlike') {
+        $article_id = substr(sanitize_key($data['id'] ?? ''), 0, 64);
+        if ($article_id !== '' && count($stats['likes']) < 500) {
+            $current = max(0, intval($stats['likes'][$article_id] ?? 0));
+            $stats['likes'][$article_id] = ($type === 'like') ? ($current + 1) : max(0, $current - 1);
             $changed = true;
         }
     }
@@ -494,8 +509,8 @@ function slc_render_deploy_admin_page() {
         update_option(SLC_TOKEN_OPTION, $new_token, false);
         $notice = '<div class="notice notice-warning"><p>Token regenerado. Recuerda actualizar el secret WP_DEPLOY_TOKEN en GitHub.</p></div>';
     } elseif (isset($_POST['slc_reset_stats']) && check_admin_referer('slc_deploy_action')) {
-        update_option(SLC_STATS_OPTION, ['site_views' => 0, 'articles_page_views' => 0, 'articles' => []], false);
-        $notice = '<div class="notice notice-info"><p>Contadores de visitas y lecturas reiniciados a 0.</p></div>';
+        update_option(SLC_STATS_OPTION, ['site_views' => 0, 'articles_page_views' => 0, 'articles' => [], 'likes' => []], false);
+        $notice = '<div class="notice notice-info"><p>Contadores de visitas, lecturas y me gusta reiniciados a 0.</p></div>';
     }
 
     $token    = slc_get_or_create_deploy_token();
@@ -503,8 +518,10 @@ function slc_render_deploy_admin_page() {
     $last     = get_option(SLC_DEPLOY_LOG_OPTION, null);
     $stats    = slc_get_stats_data();
     $art_reads = $stats['articles'];
+    $art_likes = $stats['likes'];
     arsort($art_reads);
     $total_reads = array_sum(array_map('intval', $art_reads));
+    $total_likes = array_sum(array_map('intval', $art_likes));
 
     $article_titles = [];
     $art_file = get_template_directory() . '/articles-data.js';
@@ -543,20 +560,26 @@ function slc_render_deploy_admin_page() {
                 <div style="font-size:12px;color:#646970;text-transform:uppercase;">Lecturas de Artículos</div>
                 <div style="font-size:28px;font-weight:700;margin-top:4px;"><?php echo intval($total_reads); ?></div>
             </div>
+            <div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 20px;min-width:180px;">
+                <div style="font-size:12px;color:#646970;text-transform:uppercase;">Me gusta (Artículos)</div>
+                <div style="font-size:28px;font-weight:700;margin-top:4px;"><?php echo intval($total_likes); ?></div>
+            </div>
         </div>
 
         <?php if (!empty($art_reads)) : ?>
             <h3>Artículos más leídos</h3>
-            <table class="widefat striped" style="max-width:760px;margin-bottom:24px;">
-                <thead><tr><th>Artículo</th><th>ID</th><th style="width:100px;">Lecturas</th></tr></thead>
+            <table class="widefat striped" style="max-width:820px;margin-bottom:24px;">
+                <thead><tr><th>Artículo</th><th>ID</th><th style="width:100px;">Lecturas</th><th style="width:100px;">Me gusta</th></tr></thead>
                 <tbody>
                 <?php foreach (array_slice($art_reads, 0, 20, true) as $aid => $cnt) :
                     $title = $article_titles[strtolower((string) $aid)] ?? 'Artículo';
+                    $lcnt  = intval($art_likes[$aid] ?? 0);
                 ?>
                     <tr>
                         <td><?php echo esc_html($title); ?></td>
                         <td><code><?php echo esc_html($aid); ?></code></td>
                         <td><strong><?php echo intval($cnt); ?></strong></td>
+                        <td><strong><?php echo $lcnt; ?></strong></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
