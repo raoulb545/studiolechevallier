@@ -448,7 +448,7 @@
 
     const shareBtn = document.getElementById("article-share-btn");
     const sharePopover = document.getElementById("article-share-popover");
-    const shareUrl = `${window.location.origin}${window.location.pathname}?nota=${encodeURIComponent(article.slug || article.id)}`;
+    const shareUrl = `${window.location.origin}/articulos/${encodeURIComponent(article.slug || article.id)}/`;
     const shareText = `${article.title} — Raoul Le Chevallier`;
 
     const waEl = document.getElementById("share-whatsapp");
@@ -576,15 +576,23 @@
     document.body.style.overflow = "hidden";
     recordArticleRead(article.id);
 
+    if (!state.defaultDocTitle) {
+      state.defaultDocTitle = document.title;
+    }
+    document.title = `${article.title} — Raoul Le Chevallier | Studio Le Chevallier`;
+
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("nota", article.slug || article.id);
-      window.history.replaceState({}, "", url.toString());
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.history.replaceState({}, "", `/articulos/${encodeURIComponent(article.slug || article.id)}/`);
+      }
     } catch (_) {}
   }
 
   function closeArticleModal() {
     state.activeArticleId = null;
+    if (state.defaultDocTitle) {
+      document.title = state.defaultDocTitle;
+    }
     const sharePopover = document.getElementById("article-share-popover");
     const shareBtn = document.getElementById("article-share-btn");
     if (sharePopover) sharePopover.classList.remove("open");
@@ -592,9 +600,9 @@
     document.getElementById("article-modal").classList.remove("open");
     document.body.style.overflow = "";
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("nota");
-      window.history.replaceState({}, "", url.toString());
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.history.replaceState({}, "", "/articulos/");
+      }
     } catch (_) {}
   }
 
@@ -771,10 +779,11 @@
   applyTranslations();
   initStats();
 
-  // Deep-link support: /articulos/?nota=<slug-or-id> opens the article reader directly
+  // Deep-link support: /articulos/<slug>/ or /articulos/?nota=<slug-or-id> opens the article reader directly
   try {
+    const pathMatch = window.location.pathname.match(/^\/articulos\/([^/]+)\/?$/i);
     const params = new URLSearchParams(window.location.search);
-    const initialNota = params.get("nota");
+    const initialNota = (pathMatch && decodeURIComponent(pathMatch[1])) || params.get("nota");
     if (initialNota) {
       openArticleModal(initialNota);
     }

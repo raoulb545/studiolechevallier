@@ -8,10 +8,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$theme_dir = get_template_directory();
-$theme_uri = trailingslashit(get_template_directory_uri());
-$home_url  = trailingslashit(home_url('/'));
+$theme_dir   = get_template_directory();
+$theme_uri   = trailingslashit(get_template_directory_uri());
+$home_url    = trailingslashit(home_url('/'));
+$req_path    = isset($_SERVER['REQUEST_URI']) ? trim((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') : '';
 $is_articles = function_exists('slc_is_articles_route') && slc_is_articles_route();
+$is_project  = function_exists('slc_is_project_route') && slc_is_project_route();
 
 $html_file = $theme_dir . ($is_articles ? '/articulos.html' : '/index.html');
 
@@ -21,7 +23,7 @@ if (!file_exists($html_file)) {
     exit;
 }
 
-if ($is_articles) {
+if ($is_articles || $is_project) {
     status_header(200);
 }
 
@@ -64,14 +66,63 @@ $html = str_replace(array_keys($replacements), array_values($replacements), $htm
 
 /**
  * Dynamic Open Graph, Twitter Card & <title> previews when sharing a specific project
- * (/?proyecto=<id>) or a specific article (/articulos/?nota=<slug-or-id>).
+ * (/proyecto/<id>/ or /?proyecto=<id>) or a specific article (/articulos/<slug>/ or /articulos/?nota=<slug>).
+ * Uses locally hosted 1200x630 JPEG thumbnails (< 240 KB) in assets/og/ for 100% WhatsApp/Meta compatibility.
  */
 $dynamic_meta = null;
 
-if (!$is_articles && !empty($_GET['proyecto'])) {
-    $req_proj = sanitize_key(wp_unslash($_GET['proyecto']));
+$req_proj = '';
+if (!$is_articles) {
+    if (preg_match('#^proyecto/([^/]+)$#', $req_path, $pm)) {
+        $req_proj = sanitize_key(rawurldecode($pm[1]));
+    } elseif (!empty($_GET['proyecto'])) {
+        $req_proj = sanitize_key(wp_unslash($_GET['proyecto']));
+    }
+}
+
+$req_nota = '';
+if ($is_articles) {
+    if (preg_match('#^articulos/([^/]+)$#', $req_path, $am)) {
+        $req_nota = strtolower(sanitize_text_field(rawurldecode($am[1])));
+    } elseif (!empty($_GET['nota'])) {
+        $req_nota = strtolower(sanitize_text_field(wp_unslash($_GET['nota'])));
+    }
+}
+
+$resolve_og_image = static function ($local_rel_og, $fallback_img) use ($theme_dir, $theme_uri) {
+    $default_rel = 'assets/og/banner-showcase.jpg';
+    if ($local_rel_og !== '' && file_exists($theme_dir . '/' . $local_rel_og)) {
+        $path = $theme_dir . '/' . $local_rel_og;
+        $dims = @getimagesize($path);
+        return [
+            'url'    => $theme_uri . $local_rel_og,
+            'type'   => 'image/jpeg',
+            'width'  => is_array($dims) ? intval($dims[0]) : 1200,
+            'height' => is_array($dims) ? intval($dims[1]) : 630,
+        ];
+    }
+    if ($fallback_img !== '' && preg_match('#^https?://#i', $fallback_img)) {
+        $mime = preg_match('/\.png(\?|$)/i', $fallback_img) ? 'image/png' : 'image/jpeg';
+        return [
+            'url'    => $fallback_img,
+            'type'   => $mime,
+            'width'  => 1200,
+            'height' => 630,
+        ];
+    }
+    $def_path = $theme_dir . '/' . $default_rel;
+    $dims = file_exists($def_path) ? @getimagesize($def_path) : false;
+    return [
+        'url'    => $theme_uri . $default_rel,
+        'type'   => 'image/jpeg',
+        'width'  => is_array($dims) ? intval($dims[0]) : 1200,
+        'height' => is_array($dims) ? intval($dims[1]) : 630,
+    ];
+};
+
+if (!$is_articles && $req_proj !== '') {
     $proj_file = $theme_dir . '/projects-data.js';
-    if ($req_proj !== '' && file_exists($proj_file)) {
+    if (file_exists($proj_file)) {
         $raw_proj = (string) file_get_contents($proj_file);
         $pattern  = '/^\s*\{\s*\r?\n\s*id:\s*"' . preg_quote($req_proj, '/') . '"(.*?)(?=^\s*\{\s*\r?\n\s*id:\s*"|\z)/ms';
         if (preg_match($pattern, $raw_proj, $m)) {
@@ -86,27 +137,27 @@ if (!$is_articles && !empty($_GET['proyecto'])) {
             $p_role  = preg_match('/\brole:\s*"((?:[^"\\\\]|\\\\.)*)"/', $blk, $rm) ? $decode_js_str($rm[1]) : '';
 
             if ($p_title !== '') {
-                $abs_img = $p_img !== ''
-                    ? (preg_match('#^https?://#i', $p_img) ? $p_img : $theme_uri . ltrim($p_img, '/'))
-                    : $theme_uri . 'assets/brand/banner-showcase.webp';
+                $og_img_info = $resolve_og_image('assets/og/projects/' . $req_proj . '.jpg', $p_img);
                 $desc_text = $p_exc !== ''
                     ? $p_exc
                     : ($p_role !== '' ? $p_role . ' — Studio Le Chevallier' : 'Proyecto del portafolio de Raoul Bernard Le Chevallier Jiménez.');
                 $dynamic_meta = [
-                    'type'  => 'website',
-                    'title' => $p_title . ' — Studio Le Chevallier | Raoul Le Chevallier',
-                    'desc'  => $desc_text,
-                    'url'   => $home_url . '?proyecto=' . rawurlencode($req_proj),
-                    'image' => $abs_img,
-                    'alt'   => $p_title . ' — Studio Le Chevallier',
+                    'type'   => 'website',
+                    'title'  => $p_title . ' — Studio Le Chevallier | Raoul Le Chevallier',
+                    'desc'   => $desc_text,
+                    'url'    => $home_url . 'proyecto/' . rawurlencode($req_proj) . '/',
+                    'image'  => $og_img_info['url'],
+                    'imgType'=> $og_img_info['type'],
+                    'width'  => $og_img_info['width'],
+                    'height' => $og_img_info['height'],
+                    'alt'    => $p_title . ' — Studio Le Chevallier',
                 ];
             }
         }
     }
-} elseif ($is_articles && !empty($_GET['nota'])) {
-    $req_nota = strtolower(sanitize_text_field(wp_unslash($_GET['nota'])));
+} elseif ($is_articles && $req_nota !== '') {
     $art_file = $theme_dir . '/articles-data.js';
-    if ($req_nota !== '' && file_exists($art_file)) {
+    if (file_exists($art_file)) {
         $raw_art = (string) file_get_contents($art_file);
         $marker = strpos($raw_art, 'window.STUDIO_ARTICLES');
         $pos = $marker !== false ? strpos($raw_art, '[', $marker) : false;
@@ -122,16 +173,17 @@ if (!$is_articles && !empty($_GET['proyecto'])) {
                         $a_img   = (string) ($art['image'] ?? '');
                         $a_key   = !empty($art['slug']) ? (string) $art['slug'] : (string) $art['id'];
                         if ($a_title !== '') {
-                            $abs_img = $a_img !== ''
-                                ? (preg_match('#^https?://#i', $a_img) ? $a_img : $theme_uri . ltrim($a_img, '/'))
-                                : $theme_uri . 'assets/brand/banner-showcase.webp';
+                            $og_img_info = $resolve_og_image('assets/og/articles/' . $aid . '.jpg', $a_img);
                             $dynamic_meta = [
-                                'type'  => 'article',
-                                'title' => $a_title . ' — Raoul Le Chevallier | Studio Le Chevallier',
-                                'desc'  => $a_exc !== '' ? $a_exc : 'Columna de Raoul Bernard Le Chevallier Jiménez en Studio Le Chevallier.',
-                                'url'   => $home_url . 'articulos/?nota=' . rawurlencode($a_key),
-                                'image' => $abs_img,
-                                'alt'   => $a_title,
+                                'type'   => 'article',
+                                'title'  => $a_title . ' — Raoul Le Chevallier | Studio Le Chevallier',
+                                'desc'   => $a_exc !== '' ? $a_exc : 'Columna de Raoul Bernard Le Chevallier Jiménez en Studio Le Chevallier.',
+                                'url'    => $home_url . 'articulos/' . rawurlencode($a_key) . '/',
+                                'image'  => $og_img_info['url'],
+                                'imgType'=> $og_img_info['type'],
+                                'width'  => $og_img_info['width'],
+                                'height' => $og_img_info['height'],
+                                'alt'    => $a_title,
                             ];
                         }
                         break;
@@ -148,6 +200,9 @@ if (is_array($dynamic_meta)) {
     $a_desc  = esc_attr($dynamic_meta['desc']);
     $a_url   = esc_url($dynamic_meta['url']);
     $a_img   = esc_url($dynamic_meta['image']);
+    $a_type_img = esc_attr($dynamic_meta['imgType']);
+    $a_w     = intval($dynamic_meta['width']);
+    $a_h     = intval($dynamic_meta['height']);
     $a_alt   = esc_attr($dynamic_meta['alt']);
     $a_type  = esc_attr($dynamic_meta['type']);
 
@@ -160,6 +215,10 @@ if (is_array($dynamic_meta)) {
         '/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:title" content="' . $a_title . '" />',
         '/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:description" content="' . $a_desc . '" />',
         '/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image" content="' . $a_img . '" />',
+        '/<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:secure_url" content="' . $a_img . '" />',
+        '/<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:type" content="' . $a_type_img . '" />',
+        '/<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:width" content="' . $a_w . '" />',
+        '/<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:height" content="' . $a_h . '" />',
         '/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i' => '<meta property="og:image:alt" content="' . $a_alt . '" />',
         '/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i' => '<meta name="twitter:title" content="' . $a_title . '" />',
         '/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i' => '<meta name="twitter:description" content="' . $a_desc . '" />',

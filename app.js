@@ -1015,8 +1015,7 @@
 
     const shareBtn = document.getElementById("article-share-btn");
     const sharePopover = document.getElementById("article-share-popover");
-    const baseArtUrl = `${window.location.origin}/articulos/`;
-    const shareUrl = `${baseArtUrl}?nota=${encodeURIComponent(article.slug || article.id)}`;
+    const shareUrl = `${window.location.origin}/articulos/${encodeURIComponent(article.slug || article.id)}/`;
     const shareText = `${article.title} — Raoul Le Chevallier`;
 
     const waEl = document.getElementById("share-whatsapp");
@@ -1546,7 +1545,7 @@
 
     const projShareBtn = document.getElementById("project-share-btn");
     const projSharePopover = document.getElementById("project-share-popover");
-    const projShareUrl = `${window.location.origin}/?proyecto=${encodeURIComponent(project.id)}`;
+    const projShareUrl = `${window.location.origin}/proyecto/${encodeURIComponent(project.id)}/`;
     const projShareText = `${project.title} — Studio Le Chevallier`;
 
     const pWa = document.getElementById("proj-share-whatsapp");
@@ -1632,9 +1631,9 @@
     document.body.style.overflow = "hidden";
 
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("proyecto", project.id);
-      window.history.replaceState({}, "", url.toString());
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.history.replaceState({}, "", `/proyecto/${encodeURIComponent(project.id)}/`);
+      }
     } catch (_) {}
   }
 
@@ -1661,9 +1660,9 @@
     document.getElementById("project-modal").classList.remove("open");
     document.body.style.overflow = "";
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("proyecto");
-      window.history.replaceState({}, "", url.toString());
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        window.history.replaceState({}, "", "/");
+      }
     } catch (_) {}
   }
 
@@ -1951,10 +1950,11 @@
   initMotionPolish();
   initStats();
 
-  // Deep-link support: /?proyecto=<id> opens that project modal directly
+  // Deep-link support: /proyecto/<id>/ or /?proyecto=<id> opens that project modal directly
   try {
+    const pathMatch = window.location.pathname.match(/^\/proyecto\/([^/]+)\/?$/i);
     const params = new URLSearchParams(window.location.search);
-    const initialProj = params.get("proyecto");
+    const initialProj = (pathMatch && decodeURIComponent(pathMatch[1])) || params.get("proyecto");
     if (initialProj) openModal(initialProj);
   } catch (_) {}
 })();

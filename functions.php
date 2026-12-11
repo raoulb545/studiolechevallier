@@ -16,24 +16,45 @@ define('SLC_DEPLOY_LOG_OPTION', 'slc_github_last_deploy');
 define('SLC_STATS_OPTION', 'slc_site_visit_stats');
 
 /**
- * Check if current request targets the dedicated Articles / Columns route.
+ * Check if current request targets the dedicated Articles / Columns route
+ * (supports /articulos/ as well as clean article paths /articulos/<slug>/).
  */
 function slc_is_articles_route() {
     $req = isset($_SERVER['REQUEST_URI']) ? wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
     $path = trim((string) $req, '/');
-    return in_array($path, ['articulos', 'columnas', 'writing', 'articulos.html'], true);
+    if (in_array($path, ['articulos', 'columnas', 'writing', 'articulos.html'], true)) {
+        return true;
+    }
+    return (bool) preg_match('#^articulos/[^/]+$#', $path);
 }
 
 /**
- * Prevent WordPress from returning HTTP 404 on our virtual /articulos/ route.
+ * Check if current request targets a clean individual project route (/proyecto/<id>/).
+ */
+function slc_is_project_route() {
+    $req = isset($_SERVER['REQUEST_URI']) ? wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+    $path = trim((string) $req, '/');
+    return (bool) preg_match('#^proyecto/[^/]+$#', $path);
+}
+
+/**
+ * Prevent WordPress from returning HTTP 404 or canonical-redirecting our virtual
+ * /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes.
  */
 add_filter('pre_handle_404', function ($preempt, $wp_query) {
-    if (!is_admin() && slc_is_articles_route()) {
+    if (!is_admin() && (slc_is_articles_route() || slc_is_project_route())) {
         $wp_query->is_404 = false;
         return true;
     }
     return $preempt;
 }, 10, 2);
+
+add_filter('redirect_canonical', function ($redirect_url) {
+    if (!is_admin() && (slc_is_articles_route() || slc_is_project_route())) {
+        return false;
+    }
+    return $redirect_url;
+}, PHP_INT_MAX);
 
 /**
  * Serve a clean, canonical sitemap.xml listing only real Studio Le Chevallier URLs
