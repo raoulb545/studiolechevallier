@@ -119,6 +119,10 @@
       readerCopied: "¡Enlace copiado!",
       readerExternal: "Ver en La Llave de Pandora ↗",
       readTimeUnit: "min de lectura",
+      visitSingular: "visita",
+      visitPlural: "visitas",
+      readSingular: "lectura",
+      readPlural: "lecturas",
 
       contactEyebrow: "CONTACTO DIRECTO",
       contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
@@ -274,6 +278,10 @@
       readerCopied: "Link copied!",
       readerExternal: "Read on La Llave de Pandora ↗",
       readTimeUnit: "min read",
+      visitSingular: "visit",
+      visitPlural: "visits",
+      readSingular: "read",
+      readPlural: "reads",
 
       contactEyebrow: "DIRECT INQUIRY",
       contactTitle: "Have a project, studio role, or campaign in mind?",
@@ -388,16 +396,16 @@
     },
     {
       id: "other",
-      coverProjectId: "torre-bbva-vfx-michitlan",
+      coverProjectId: "videomapping-abstract-art",
       es: {
-        title: "VFX, Mapping & Videojuegos",
-        shortDesc: "Modelado 3D Torre BBVA, VFX, proyección en fachada y videojuego.",
-        drawerSub: "3 proyectos de VFX, modelado 3D, video mapping arquitectónico y desarrollo de videojuegos."
+        title: "Video Mapping & Videojuegos",
+        shortDesc: "Proyección arquitectónica en fachada y desarrollo de videojuego.",
+        drawerSub: "2 proyectos de video mapping arquitectónico y desarrollo de videojuegos."
       },
       en: {
-        title: "VFX, Mapping & Games",
-        shortDesc: "Torre BBVA 3D & VFX, live projection mapping, and a playable co-op game.",
-        drawerSub: "3 projects spanning 3D VFX/modeling, architectural façade mapping, and indie game dev."
+        title: "Video Mapping & Games",
+        shortDesc: "Live architectural projection mapping and a playable co-op game.",
+        drawerSub: "2 projects spanning architectural façade mapping and indie game development."
       }
     }
   ];
@@ -407,7 +415,6 @@
     "centinel-ball-robot",
     "save-democracy-web",
     "xquia-mezcal-web",
-    "torre-bbva-vfx-michitlan",
     "louvet-motion-logos",
     "bruna-brand-packaging",
     "pita-y-los-girasoles",
@@ -423,7 +430,7 @@
       motion: "Motion Logos",
       web: "Diseño Web & Apps",
       marketing: "Branding & Marketing",
-      other: "VFX, Mapping & Juegos"
+      other: "Mapping & Juegos"
     },
     en: {
       rig: "3D Rigging",
@@ -431,7 +438,7 @@
       motion: "Motion Logos",
       web: "Web & Apps",
       marketing: "Branding & Marketing",
-      other: "VFX, Mapping & Games"
+      other: "Mapping & Games"
     }
   };
 
@@ -441,9 +448,10 @@
 
   let state = {
     lang: savedLang === "en" ? "en" : "es",
-    activeCategory: null, // Starts clean: carousel + 5 category cards; drawer opens on click or search
+    activeCategory: null, // Starts clean: carousel + 6 category cards; drawer opens on click or search
     query: "",
-    activeProjectId: null
+    activeProjectId: null,
+    stats: null
   };
 
   const articles = Array.isArray(window.STUDIO_ARTICLES) ? window.STUDIO_ARTICLES : [];
@@ -611,7 +619,124 @@
     renderCategoryCards();
     renderCategoryDrawer();
     renderArticles();
+    updateStatsUi();
     if (state.activeProjectId) openModal(state.activeProjectId);
+    if (state.activeArticleId) openHomeArticleModal(state.activeArticleId);
+  }
+
+  const EYE_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+
+  function formatCount(n) {
+    const num = Math.max(0, Number(n) || 0);
+    try {
+      return new Intl.NumberFormat(state.lang === "es" ? "es-MX" : "en-US").format(num);
+    } catch (_) {
+      return String(num);
+    }
+  }
+
+  function getArticleReads(articleId) {
+    if (!state.stats || !state.stats.articles) return null;
+    const key = String(articleId).toLowerCase();
+    return Math.max(0, Number(state.stats.articles[key] || 0));
+  }
+
+  function formatReadsText(count) {
+    const t = I18N[state.lang];
+    return `${formatCount(count)} ${count === 1 ? t.readSingular : t.readPlural}`;
+  }
+
+  function updateStatsUi() {
+    if (!state.stats) return;
+    const t = I18N[state.lang];
+
+    const counterEl = document.getElementById("site-visit-counter");
+    if (counterEl) {
+      const totalVisits = Math.max(0, (Number(state.stats.site_views) || 0) + (Number(state.stats.articles_page_views) || 0));
+      counterEl.innerHTML = `${EYE_ICON_SVG}<span>${formatCount(totalVisits)} ${totalVisits === 1 ? t.visitSingular : t.visitPlural}</span>`;
+      counterEl.style.display = "inline-flex";
+    }
+
+    document.querySelectorAll("[data-article-views]").forEach((el) => {
+      const id = el.getAttribute("data-article-views");
+      const count = getArticleReads(id);
+      if (count !== null) {
+        el.innerHTML = `${EYE_ICON_SVG}<span>${formatCount(count)}</span>`;
+        el.style.display = "inline-flex";
+      }
+    });
+
+    if (state.activeArticleId) {
+      const modalViewsEl = document.getElementById("article-modal-views");
+      const count = getArticleReads(state.activeArticleId);
+      if (modalViewsEl && count !== null) {
+        modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(count)}</span>`;
+        modalViewsEl.style.display = "inline-flex";
+      }
+    }
+  }
+
+  async function initStats() {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    const sessionKey = "slc_hit_site_v1";
+    let alreadyCounted = false;
+    try { alreadyCounted = Boolean(sessionStorage.getItem(sessionKey)); } catch (_) {}
+
+    try {
+      const resp = alreadyCounted
+        ? await fetch(statsBase, { cache: "no-store" })
+        : await fetch(`${statsBase}/hit`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "site" }),
+            cache: "no-store"
+          });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        if (!alreadyCounted) {
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+        }
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
+  }
+
+  async function recordArticleRead(articleId) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const idStr = String(articleId || "").toLowerCase();
+    if (!idStr) return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    const sessionKey = `slc_hit_art_${idStr}`;
+    let alreadyCounted = false;
+    try { alreadyCounted = Boolean(sessionStorage.getItem(sessionKey)); } catch (_) {}
+
+    if (alreadyCounted && state.stats) {
+      updateStatsUi();
+      return;
+    }
+
+    try {
+      const resp = alreadyCounted
+        ? await fetch(statsBase, { cache: "no-store" })
+        : await fetch(`${statsBase}/hit`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "article", id: idStr }),
+            cache: "no-store"
+          });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        if (!alreadyCounted) {
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+        }
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
   }
 
   function formatArticleDate(isoDate) {
@@ -644,7 +769,10 @@
             <h3 class="article-latest-title">${latest.title}</h3>
             <p class="article-latest-excerpt">${latest.excerpt}</p>
             <div class="article-latest-meta">
-              <span>${latestSource} · ${latest.readMinutes || 3} min</span>
+              <span class="article-meta-left">
+                <span>${latestSource} · ${latest.readMinutes || 3} min</span>
+                <span class="article-views-inline" data-article-views="${latest.id}" style="display: none;"></span>
+              </span>
               <span class="article-latest-cta">${t.articlesReadCta}</span>
             </div>
           </div>
@@ -665,7 +793,10 @@
               </div>
               <div class="articles-mini-body">
                 <h4 class="articles-mini-title">${a.title}</h4>
-                <span class="articles-mini-cta">${t.articlesReadCta}</span>
+                <div class="articles-mini-foot">
+                  <span class="articles-mini-cta">${t.articlesReadCta}</span>
+                  <span class="article-views-inline" data-article-views="${a.id}" style="display: none;"></span>
+                </div>
               </div>
             </button>
           `
@@ -676,6 +807,8 @@
         card.addEventListener("click", () => openHomeArticleModal(card.dataset.homeArticleId));
       });
     }
+
+    updateStatsUi();
   }
 
   function openHomeArticleModal(articleId) {
@@ -709,6 +842,16 @@
 
     document.getElementById("article-modal-date").textContent = formatArticleDate(article.date);
     document.getElementById("article-modal-readtime").textContent = `· ${article.readMinutes || 3} ${t.readTimeUnit}`;
+    const modalViewsEl = document.getElementById("article-modal-views");
+    if (modalViewsEl) {
+      const currentReads = getArticleReads(article.id);
+      if (currentReads !== null) {
+        modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(currentReads)}</span>`;
+        modalViewsEl.style.display = "inline-flex";
+      } else {
+        modalViewsEl.style.display = "none";
+      }
+    }
     document.getElementById("article-modal-title").textContent = article.title;
 
     const bodyEl = document.getElementById("article-modal-body");
@@ -781,6 +924,7 @@
 
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    recordArticleRead(article.id);
   }
 
   function closeHomeArticleModal() {
@@ -1438,6 +1582,7 @@
   bindEvents();
   applyTranslations();
   initMotionPolish();
+  initStats();
 
   // Deep-link support: /?proyecto=<id> opens that project modal directly
   try {

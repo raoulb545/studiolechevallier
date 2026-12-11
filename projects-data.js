@@ -388,47 +388,7 @@ window.STUDIO_PROJECTS = [
     }
   },
 
-  // ======================== VFX, MAPPING & VIDEOJUEGOS (3) ========================
-  {
-    id: "torre-bbva-vfx-michitlan",
-    title: "Torre BBVA & Genius Loci — Modelado 3D & Lead VFX",
-    category: "other",
-    preview: true,
-    source: "Michitlán Studio · 3D + VFX + Reel",
-    artstationUrl: "",
-    image: "assets/vfx/torre-bbva-render.jpg",
-    mediaGallery: [
-      { type: "image", src: "assets/vfx/torre-bbva-render.jpg", label: "Modelo 3D Torre BBVA" },
-      { type: "youtube", videoId: "vGO9c9G0_HA", poster: "assets/vfx/torre-bbva-render.jpg", label: "VFX & Compositing Reel" },
-      { type: "image", src: "assets/vfx/torre-bbva-role.jpg", label: "Rol 3D & VFX" },
-      { type: "image", src: "assets/vfx/torre-bbva-studio.jpg", label: "Michitlán Studio" },
-      { type: "image", src: "assets/vfx/torre-bbva-pipeline.jpg", label: "Pipeline Producción" },
-      { type: "image", src: "assets/vfx/torre-bbva-schedule.jpg", label: "Desglose Escenas" },
-      { type: "image", src: "assets/vfx/torre-bbva-team.jpg", label: "Equipo Michitlán" }
-    ],
-    videos: [
-      { label: "Ver Reel VFX & Compositing en YouTube", url: "https://youtu.be/vGO9c9G0_HA" }
-    ],
-    tools: ["3D Modeling", "3D VFX", "After Effects", "Compositing", "Pipeline"],
-    es: {
-      role: "Lead de VFX, Modelado 3D & Compositing (Michitlán Studio)",
-      excerpt: "Modelado 3D arquitectónico de la Torre BBVA (CDMX) a partir de fotografía y Google Maps, VFX 3D y compositing final para Proyecto Genius Loci.",
-      description: [
-        "Como Lead de VFX y parte del equipo de modelado 3D en Michitlán Studio (Proyecto Genius Loci), fui responsable de modelar desde cero la emblemática Torre BBVA de la Ciudad de México —reconstruyendo su estructura diagrid, helipuerto y fachada únicamente a partir de referencias fotográficas y Google Maps, sin planos arquitectónicos.",
-        "Además desarrollé la investigación y creación de efectos visuales 3D para escenas especiales (incluyendo el remolino fantástico y el volcán de apertura del Museo Anahuacalli) y lideré el compositing final en After Effects en más de una decena de escenas, capacitando también a integrantes del equipo.",
-        "Explora el modelo 3D de la Torre BBVA, el pipeline completo de producción y el reel de mi participación en YouTube arriba."
-      ]
-    },
-    en: {
-      role: "VFX Lead, 3D Modeling & Compositing (Michitlán Studio)",
-      excerpt: "Architectural 3D modeling of Mexico City's iconic Torre BBVA from photography & Google Maps, 3D VFX R&D, and After Effects compositing for Project Genius Loci.",
-      description: [
-        "As VFX Lead and 3D Modeler with Michitlán Studio (Project Genius Loci), I modeled Mexico City's iconic Torre BBVA skyscraper from scratch—recreating its diagrid façade, helipad, and structure purely from photographs and Google Maps references with no architectural blueprints.",
-        "I also led 3D VFX development for signature sequences (including a fantasy vortex and volcano opening for the Anahuacalli Museum) and handled final After Effects compositing across 12+ scenes while mentoring teammates on compositing workflows.",
-        "Browse the Torre BBVA 3D model, full production pipeline slides, and my YouTube VFX & compositing reel above."
-      ]
-    }
-  },
+  // ======================== OTROS PROYECTOS (2 — ArtStation) ========================
   {
     id: "videomapping-abstract-art",
     title: "Videomaping Abstract Art",

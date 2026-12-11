@@ -13,6 +13,7 @@ define('SLC_GITHUB_REPO', 'raoulb545/studiolechevallier');
 define('SLC_GITHUB_BRANCH', 'main');
 define('SLC_TOKEN_OPTION', 'slc_github_deploy_token');
 define('SLC_DEPLOY_LOG_OPTION', 'slc_github_last_deploy');
+define('SLC_STATS_OPTION', 'slc_site_visit_stats');
 
 /**
  * Check if current request targets the dedicated Articles / Columns route.
@@ -131,7 +132,99 @@ add_action('rest_api_init', function () {
         'callback'            => 'slc_handle_github_deploy',
         'permission_callback' => 'slc_verify_deploy_permission',
     ]);
+
+    // Public Visit & Article Read Counter endpoints (privacy-friendly, no cookies)
+    register_rest_route('slc/v1', '/stats', [
+        'methods'             => 'GET',
+        'callback'            => 'slc_handle_get_stats',
+        'permission_callback' => '__return_true',
+    ]);
+
+    register_rest_route('slc/v1', '/stats/hit', [
+        'methods'             => 'POST',
+        'callback'            => 'slc_handle_stats_hit',
+        'permission_callback' => '__return_true',
+    ]);
 });
+
+/**
+ * Retrieve normalized site & article visit stats from wp_options.
+ */
+function slc_get_stats_data() {
+    $stats = get_option(SLC_STATS_OPTION, []);
+    if (!is_array($stats)) {
+        $stats = [];
+    }
+    $articles = isset($stats['articles']) && is_array($stats['articles']) ? $stats['articles'] : [];
+    return [
+        'site_views'          => max(0, intval($stats['site_views'] ?? 0)),
+        'articles_page_views' => max(0, intval($stats['articles_page_views'] ?? 0)),
+        'articles'            => $articles,
+    ];
+}
+
+/**
+ * Return current live stats (with no-cache headers so LiteSpeed never serves stale counts).
+ */
+function slc_handle_get_stats(WP_REST_Request $request) {
+    $stats = slc_get_stats_data();
+    $total_reads = 0;
+    foreach ($stats['articles'] as $cnt) {
+        $total_reads += max(0, intval($cnt));
+    }
+
+    $resp = new WP_REST_Response([
+        'ok'                  => true,
+        'site_views'          => $stats['site_views'],
+        'articles_page_views' => $stats['articles_page_views'],
+        'total_article_reads' => $total_reads,
+        'articles'            => (object) $stats['articles'],
+    ], 200);
+    $resp->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    $resp->header('X-LiteSpeed-Cache-Control', 'no-cache');
+    return $resp;
+}
+
+/**
+ * Increment site visit, articles page visit, or individual article read count.
+ */
+function slc_handle_stats_hit(WP_REST_Request $request) {
+    $data = $request->get_json_params();
+    if (!is_array($data)) {
+        $data = $request->get_body_params();
+    }
+
+    // Basic bot User-Agent filter so crawlers don't inflate human visits
+    $ua = strtolower((string) ($request->get_header('user-agent') ?? ''));
+    if ($ua === '' || preg_match('/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|preview/i', $ua)) {
+        return slc_handle_get_stats($request);
+    }
+
+    $type = sanitize_key($data['type'] ?? '');
+    $stats = slc_get_stats_data();
+    $changed = false;
+
+    if ($type === 'site') {
+        $stats['site_views']++;
+        $changed = true;
+    } elseif ($type === 'articles_page') {
+        $stats['articles_page_views']++;
+        $changed = true;
+    } elseif ($type === 'article') {
+        $article_id = substr(sanitize_key($data['id'] ?? ''), 0, 64);
+        if ($article_id !== '' && count($stats['articles']) < 500) {
+            $current = intval($stats['articles'][$article_id] ?? 0);
+            $stats['articles'][$article_id] = $current + 1;
+            $changed = true;
+        }
+    }
+
+    if ($changed) {
+        update_option(SLC_STATS_OPTION, $stats, false);
+    }
+
+    return slc_handle_get_stats($request);
+}
 
 /**
  * Contact Form handler — sends to raoul@studiolechevallier.com via wp_mail().
@@ -400,17 +493,76 @@ function slc_render_deploy_admin_page() {
         $new_token = bin2hex(random_bytes(32));
         update_option(SLC_TOKEN_OPTION, $new_token, false);
         $notice = '<div class="notice notice-warning"><p>Token regenerado. Recuerda actualizar el secret WP_DEPLOY_TOKEN en GitHub.</p></div>';
+    } elseif (isset($_POST['slc_reset_stats']) && check_admin_referer('slc_deploy_action')) {
+        update_option(SLC_STATS_OPTION, ['site_views' => 0, 'articles_page_views' => 0, 'articles' => []], false);
+        $notice = '<div class="notice notice-info"><p>Contadores de visitas y lecturas reiniciados a 0.</p></div>';
     }
 
     $token    = slc_get_or_create_deploy_token();
     $endpoint = rest_url('slc/v1/deploy');
     $last     = get_option(SLC_DEPLOY_LOG_OPTION, null);
+    $stats    = slc_get_stats_data();
+    $art_reads = $stats['articles'];
+    arsort($art_reads);
+    $total_reads = array_sum(array_map('intval', $art_reads));
+
+    $article_titles = [];
+    $art_file = get_template_directory() . '/articles-data.js';
+    if (file_exists($art_file)) {
+        $raw_js = (string) file_get_contents($art_file);
+        $pos = strpos($raw_js, '[');
+        if ($pos !== false) {
+            $decoded = json_decode(rtrim(substr($raw_js, $pos), "; \r\n\t"), true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $item) {
+                    if (!empty($item['id']) && !empty($item['title'])) {
+                        $article_titles[strtolower((string) $item['id'])] = (string) $item['title'];
+                    }
+                }
+            }
+        }
+    }
     ?>
     <div class="wrap">
-        <h1>Studio Le Chevallier — GitHub Auto-Deploy</h1>
+        <h1>Studio Le Chevallier — GitHub Auto-Deploy &amp; Estadísticas</h1>
         <?php echo $notice; ?>
         <p>Repositorio conectado: <strong><code><?php echo esc_html(SLC_GITHUB_REPO); ?></code></strong> (rama <code><?php echo esc_html(SLC_GITHUB_BRANCH); ?></code>)</p>
 
+        <h2>Estadísticas de Visitas y Lecturas</h2>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 20px;">
+            <div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 20px;min-width:180px;">
+                <div style="font-size:12px;color:#646970;text-transform:uppercase;">Visitas Página Inicio</div>
+                <div style="font-size:28px;font-weight:700;margin-top:4px;"><?php echo intval($stats['site_views']); ?></div>
+            </div>
+            <div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 20px;min-width:180px;">
+                <div style="font-size:12px;color:#646970;text-transform:uppercase;">Visitas Sección Artículos</div>
+                <div style="font-size:28px;font-weight:700;margin-top:4px;"><?php echo intval($stats['articles_page_views']); ?></div>
+            </div>
+            <div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:14px 20px;min-width:180px;">
+                <div style="font-size:12px;color:#646970;text-transform:uppercase;">Lecturas de Artículos</div>
+                <div style="font-size:28px;font-weight:700;margin-top:4px;"><?php echo intval($total_reads); ?></div>
+            </div>
+        </div>
+
+        <?php if (!empty($art_reads)) : ?>
+            <h3>Artículos más leídos</h3>
+            <table class="widefat striped" style="max-width:760px;margin-bottom:24px;">
+                <thead><tr><th>Artículo</th><th>ID</th><th style="width:100px;">Lecturas</th></tr></thead>
+                <tbody>
+                <?php foreach (array_slice($art_reads, 0, 20, true) as $aid => $cnt) :
+                    $title = $article_titles[strtolower((string) $aid)] ?? 'Artículo';
+                ?>
+                    <tr>
+                        <td><?php echo esc_html($title); ?></td>
+                        <td><code><?php echo esc_html($aid); ?></code></td>
+                        <td><strong><?php echo intval($cnt); ?></strong></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+
+        <h2>Conexión GitHub Auto-Deploy</h2>
         <table class="form-table" role="presentation">
             <tr>
                 <th scope="row">Endpoint de despliegue</th>
@@ -434,10 +586,11 @@ function slc_render_deploy_admin_page() {
             </tr>
         </table>
 
-        <form method="post" style="display:flex;gap:12px;margin-top:16px;">
+        <form method="post" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
             <?php wp_nonce_field('slc_deploy_action'); ?>
             <button type="submit" name="slc_sync_now" class="button button-primary">Sincronizar ahora desde GitHub</button>
             <button type="submit" name="slc_regen_token" class="button">Regenerar token</button>
+            <button type="submit" name="slc_reset_stats" class="button" onclick="return confirm('¿Reiniciar los contadores de visitas y lecturas a 0?');">Reiniciar contadores</button>
         </form>
     </div>
     <?php

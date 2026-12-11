@@ -32,6 +32,11 @@
       readerCopy: "Copiar enlace",
       readerCopied: "¡Enlace copiado!",
       readerExternal: "Ver en La Llave de Pandora ↗",
+      visitSingular: "visita",
+      visitPlural: "visitas",
+      readSingular: "lectura",
+      readPlural: "lecturas",
+      totalReadsSuffix: "lecturas totales",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     },
     en: {
@@ -64,6 +69,11 @@
       readerCopy: "Copy link",
       readerCopied: "Link copied!",
       readerExternal: "Read on La Llave de Pandora ↗",
+      visitSingular: "visit",
+      visitPlural: "visits",
+      readSingular: "read",
+      readPlural: "reads",
+      totalReadsSuffix: "total reads",
       footerCopy: "© 2026 Studio Le Chevallier · Raoul Bernard Le Chevallier Jiménez"
     }
   };
@@ -78,10 +88,139 @@
     year: "all",
     query: "",
     filteredList: [],
-    activeArticleId: null
+    activeArticleId: null,
+    stats: null
   };
 
+  const slcConfig = window.SLC_CONFIG || {};
   const articles = Array.isArray(window.STUDIO_ARTICLES) ? window.STUDIO_ARTICLES : [];
+  const EYE_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+
+  function formatCount(n) {
+    const num = Math.max(0, Number(n) || 0);
+    try {
+      return new Intl.NumberFormat(state.lang === "es" ? "es-MX" : "en-US").format(num);
+    } catch (_) {
+      return String(num);
+    }
+  }
+
+  function getArticleReads(articleId) {
+    if (!state.stats || !state.stats.articles) return null;
+    const key = String(articleId).toLowerCase();
+    return Math.max(0, Number(state.stats.articles[key] || 0));
+  }
+
+  function formatReadsText(count) {
+    const t = I18N[state.lang];
+    return `${formatCount(count)} ${count === 1 ? t.readSingular : t.readPlural}`;
+  }
+
+  function updateCountLabel() {
+    const countEl = document.getElementById("articles-count-label");
+    if (!countEl) return;
+    const t = I18N[state.lang];
+    let text = t.showingCount.replace("{n}", String(state.filteredList.length));
+    if (state.stats && Number(state.stats.total_article_reads) > 0) {
+      text += ` · ${formatCount(state.stats.total_article_reads)} ${t.totalReadsSuffix}`;
+    }
+    countEl.textContent = text;
+  }
+
+  function updateStatsUi() {
+    if (!state.stats) return;
+    const t = I18N[state.lang];
+
+    const counterEl = document.getElementById("site-visit-counter");
+    if (counterEl) {
+      const totalVisits = Math.max(0, (Number(state.stats.site_views) || 0) + (Number(state.stats.articles_page_views) || 0));
+      counterEl.innerHTML = `${EYE_ICON_SVG}<span>${formatCount(totalVisits)} ${totalVisits === 1 ? t.visitSingular : t.visitPlural}</span>`;
+      counterEl.style.display = "inline-flex";
+    }
+
+    updateCountLabel();
+
+    document.querySelectorAll("[data-article-views]").forEach((el) => {
+      const id = el.getAttribute("data-article-views");
+      const count = getArticleReads(id);
+      if (count !== null) {
+        el.innerHTML = `${EYE_ICON_SVG}<span>${formatCount(count)}</span>`;
+        el.style.display = "inline-flex";
+      }
+    });
+
+    if (state.activeArticleId) {
+      const modalViewsEl = document.getElementById("article-modal-views");
+      const count = getArticleReads(state.activeArticleId);
+      if (modalViewsEl && count !== null) {
+        modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(count)}</span>`;
+        modalViewsEl.style.display = "inline-flex";
+      }
+    }
+  }
+
+  async function initStats() {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    const sessionKey = "slc_hit_artpage_v1";
+    let alreadyCounted = false;
+    try { alreadyCounted = Boolean(sessionStorage.getItem(sessionKey)); } catch (_) {}
+
+    try {
+      const resp = alreadyCounted
+        ? await fetch(statsBase, { cache: "no-store" })
+        : await fetch(`${statsBase}/hit`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "articles_page" }),
+            cache: "no-store"
+          });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        if (!alreadyCounted) {
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+        }
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
+  }
+
+  async function recordArticleRead(articleId) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const idStr = String(articleId || "").toLowerCase();
+    if (!idStr) return;
+    const statsBase = slcConfig.statsUrl || "/wp-json/slc/v1/stats";
+    const sessionKey = `slc_hit_art_${idStr}`;
+    let alreadyCounted = false;
+    try { alreadyCounted = Boolean(sessionStorage.getItem(sessionKey)); } catch (_) {}
+
+    if (alreadyCounted && state.stats) {
+      updateStatsUi();
+      return;
+    }
+
+    try {
+      const resp = alreadyCounted
+        ? await fetch(statsBase, { cache: "no-store" })
+        : await fetch(`${statsBase}/hit`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "article", id: idStr }),
+            cache: "no-store"
+          });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.ok) {
+        if (!alreadyCounted) {
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+        }
+        state.stats = data;
+        updateStatsUi();
+      }
+    } catch (_) {}
+  }
 
   function formatDate(isoDate) {
     if (!isoDate) return "";
@@ -107,6 +246,7 @@
     });
 
     renderArticles();
+    updateStatsUi();
     if (state.activeArticleId) openArticleModal(state.activeArticleId);
   }
 
@@ -140,6 +280,16 @@
 
     document.getElementById("article-modal-date").textContent = formatDate(article.date);
     document.getElementById("article-modal-readtime").textContent = `· ${article.readMinutes || 3} ${t.readTimeUnit}`;
+    const modalViewsEl = document.getElementById("article-modal-views");
+    if (modalViewsEl) {
+      const currentReads = getArticleReads(article.id);
+      if (currentReads !== null) {
+        modalViewsEl.innerHTML = `· ${EYE_ICON_SVG}<span>${formatReadsText(currentReads)}</span>`;
+        modalViewsEl.style.display = "inline-flex";
+      } else {
+        modalViewsEl.style.display = "none";
+      }
+    }
     document.getElementById("article-modal-title").textContent = article.title;
 
     const bodyEl = document.getElementById("article-modal-body");
@@ -234,6 +384,7 @@
 
     document.getElementById("article-modal").classList.add("open");
     document.body.style.overflow = "hidden";
+    recordArticleRead(article.id);
 
     try {
       const url = new URL(window.location.href);
@@ -329,10 +480,7 @@
     });
 
     state.filteredList = filtered;
-
-    if (countEl) {
-      countEl.textContent = t.showingCount.replace("{n}", String(filtered.length));
-    }
+    updateCountLabel();
 
     if (!filtered.length) {
       grid.innerHTML = `<div class="empty-state">${t.emptyState}</div>`;
@@ -354,7 +502,10 @@
               <h2 class="article-title">${a.title}</h2>
               <p class="article-excerpt">${a.excerpt}</p>
               <span class="article-cta">
-                <span>${sourceLabel} · ${a.readMinutes || 3} min</span>
+                <span class="article-meta-left">
+                  <span>${sourceLabel} · ${a.readMinutes || 3} min</span>
+                  <span class="article-views-inline" data-article-views="${a.id}" style="display: none;"></span>
+                </span>
                 <span>${t.readCta}</span>
               </span>
             </div>
@@ -366,6 +517,8 @@
     grid.querySelectorAll("[data-article-id]").forEach((card) => {
       card.addEventListener("click", () => openArticleModal(card.dataset.articleId));
     });
+
+    updateStatsUi();
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -373,6 +526,7 @@
       state.lang = btn.dataset.lang;
       try { localStorage.setItem("slc_lang", state.lang); } catch (_) {}
       applyTranslations();
+  initStats();
     });
   });
 
@@ -425,6 +579,7 @@
   }
 
   applyTranslations();
+  initStats();
 
   // Deep-link support: /articulos/?nota=<slug-or-id> opens the article reader directly
   try {
