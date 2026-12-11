@@ -21,6 +21,9 @@
       originAll: "Todos los orígenes",
       originStudio: "Notas propias",
       originPandora: "La Llave de Pandora",
+      sortRecent: "Más recientes",
+      sortReads: "Más leídos",
+      sortLikes: "Más gustados",
       readCta: "Leer aquí →",
       readTimeUnit: "min de lectura",
       showingCount: "Mostrando {n} artículos",
@@ -63,6 +66,9 @@
       originAll: "All sources",
       originStudio: "Original notes",
       originPandora: "La Llave de Pandora",
+      sortRecent: "Most recent",
+      sortReads: "Most read",
+      sortLikes: "Most liked",
       readCta: "Read here →",
       readTimeUnit: "min read",
       showingCount: "Showing {n} articles",
@@ -96,6 +102,7 @@
     lang: savedLang === "en" ? "en" : "es",
     origin: "all",
     year: "all",
+    sort: "recent",
     query: "",
     filteredList: [],
     activeArticleId: null,
@@ -677,6 +684,16 @@
       return `${a.title} ${a.excerpt} ${a.year} ${a.source || ""} ${bodyText}`.toLowerCase().includes(q);
     });
 
+    if (state.sort === "reads") {
+      filtered.sort((a, b) => (getArticleReads(b.id) || 0) - (getArticleReads(a.id) || 0));
+    } else if (state.sort === "likes") {
+      filtered.sort((a, b) => getArticleLikes(b.id) - getArticleLikes(a.id));
+    }
+
+    document.querySelectorAll("#articles-sort-group [data-sort]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sort === state.sort);
+    });
+
     state.filteredList = filtered;
     updateCountLabel();
 
@@ -735,6 +752,13 @@
       renderArticles();
     });
   }
+
+  document.querySelectorAll("#articles-sort-group [data-sort]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sort = btn.dataset.sort;
+      renderArticles();
+    });
+  });
 
   const closeBtn = document.getElementById("article-modal-close");
   const modalEl = document.getElementById("article-modal");

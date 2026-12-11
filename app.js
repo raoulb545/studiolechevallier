@@ -15,7 +15,11 @@
       heroTitle: "Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.",
       heroDesc: "Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.",
       heroBtnWork: "Explorar portafolio",
+      heroBtnReel: "Ver Showreel",
       heroBtnContact: "Contactar",
+      trustLabel: "COLABORACIONES & FORMACIÓN",
+      modalZoom: "Ampliar",
+      showreelInspect: "Ver ficha →",
       btnCv: "Descargar CV (PDF) ↓",
       btnCvFull: "Descargar CV (PDF) ↓",
       btnCvPreview: "Vista previa CV",
@@ -179,7 +183,11 @@
       heroTitle: "3D Rigging, Animation & Visual Direction built to move audiences.",
       heroDesc: "I'm Raoul Bernard Le Chevallier Jiménez—a Digital Artist, Rigger, and Visual Designer combining technical Maya rigging and 2D/3D animation with real-world digital marketing experience for studios, games, and brands.",
       heroBtnWork: "Explore portfolio",
+      heroBtnReel: "Watch Showreel",
       heroBtnContact: "Contact",
+      trustLabel: "COLLABORATIONS & CREDENTIALS",
+      modalZoom: "Expand",
+      showreelInspect: "Inspect project →",
       btnCv: "Download Resume (PDF) ↓",
       btnCvFull: "Download Resume (PDF) ↓",
       btnCvPreview: "Preview Resume",
@@ -508,7 +516,11 @@
     setText("[data-i18n='heroTitle']", t.heroTitle);
     setText("[data-i18n='heroDesc']", t.heroDesc);
     setText("[data-i18n='heroBtnWork']", t.heroBtnWork);
+    setText("[data-i18n='heroBtnReel']", t.heroBtnReel);
     setText("[data-i18n='heroBtnContact']", t.heroBtnContact);
+    setText("[data-i18n='trustLabel']", t.trustLabel);
+    setText("[data-i18n='modalZoom']", t.modalZoom);
+    setText("[data-i18n='showreelInspect']", t.showreelInspect);
     setText("[data-i18n='btnCv']", t.btnCv);
     setText("[data-i18n='btnCvFull']", t.btnCvFull);
     setText("[data-i18n='btnCvPreview']", t.btnCvPreview);
@@ -1375,6 +1387,7 @@
     const modalYoutube = document.getElementById("modal-youtube");
     const modalPrevBtn = document.getElementById("modal-prev-btn");
     const modalNextBtn = document.getElementById("modal-next-btn");
+    const modalZoomBtn = document.getElementById("modal-zoom-btn");
     const canvaSlot = document.getElementById("modal-canva-slot");
     const galleryEl = document.getElementById("modal-gallery");
 
@@ -1388,6 +1401,8 @@
           modalYoutube.style.display = "none";
         }
         modalImg.style.display = "none";
+        modalImg.classList.remove("zoomable");
+        if (modalZoomBtn) modalZoomBtn.style.display = "none";
         canvaSlot.style.display = "flex";
         document.getElementById("modal-canva-heading").textContent = project.title;
         return;
@@ -1398,6 +1413,8 @@
         modalVideo.removeAttribute("src");
         modalVideo.style.display = "none";
         modalImg.style.display = "none";
+        modalImg.classList.remove("zoomable");
+        if (modalZoomBtn) modalZoomBtn.style.display = "none";
         modalYoutube.style.display = "block";
         modalYoutube.src = `https://www.youtube-nocookie.com/embed/${item.videoId}?rel=0`;
       } else if (item.type === "video") {
@@ -1406,6 +1423,8 @@
           modalYoutube.style.display = "none";
         }
         modalImg.style.display = "none";
+        modalImg.classList.remove("zoomable");
+        if (modalZoomBtn) modalZoomBtn.style.display = "none";
         modalVideo.style.display = "block";
         modalVideo.poster = item.poster || project.image || "";
         modalVideo.src = item.src;
@@ -1420,8 +1439,10 @@
           modalYoutube.style.display = "none";
         }
         modalImg.style.display = "block";
+        modalImg.classList.add("zoomable");
         modalImg.src = item.src;
         modalImg.alt = item.label || project.title;
+        if (modalZoomBtn) modalZoomBtn.style.display = "inline-flex";
       }
     }
 
@@ -1434,7 +1455,22 @@
       mediaItems = [{ type: "image", src: project.image, label: project.title }];
     }
 
+    const imageSlides = mediaItems
+      .filter((m) => m && m.type !== "video" && m.type !== "youtube" && m.src)
+      .map((m) => ({
+        src: m.src,
+        label: m.label && isNaN(Number(m.label)) ? `${project.title} — ${m.label}` : project.title
+      }));
+
     let currentIdx = 0;
+    const triggerCurrentLightbox = () => {
+      const cur = mediaItems[currentIdx];
+      if (!cur || cur.type === "video" || cur.type === "youtube" || !imageSlides.length) return;
+      const imgIdx = Math.max(0, imageSlides.findIndex((s) => s.src === cur.src));
+      openLightbox(imageSlides, imgIdx);
+    };
+    modalImg.onclick = triggerCurrentLightbox;
+    if (modalZoomBtn) modalZoomBtn.onclick = triggerCurrentLightbox;
     function selectSlide(idx) {
       if (!mediaItems.length) return;
       currentIdx = (idx + mediaItems.length) % mediaItems.length;
@@ -1683,6 +1719,174 @@
     setTimeout(() => msg && msg.focus(), 450);
   }
 
+  // ======================== Interactive Showreel & Full-Screen Lightbox ========================
+  const SHOWREEL_CHAPTERS = [
+    {
+      projectId: "centinel-ball-robot",
+      title: "Centinel Ball Robot",
+      roleEs: "Rigging Mecánico & Transformación",
+      roleEn: "Mechanical Transformation Rig",
+      src: "https://cdn.artstation.com/p/video_sources/003/232/293/trans-rota-bola.mp4",
+      poster: resolveAsset("assets/artstation/centinel-ball-robot.webp")
+    },
+    {
+      projectId: "robomichael",
+      title: "RoboMichael",
+      roleEs: "Rigging de Personaje & Válvulas",
+      roleEn: "Custom Robot & Secondary Motion",
+      src: "https://cdn.artstation.com/p/video_sources/003/332/320/robotdani-final-0001.mp4",
+      poster: resolveAsset("assets/artstation/robomichael.webp")
+    },
+    {
+      projectId: "metal-sonic",
+      title: "Metal Sonic",
+      roleEs: "Rigging Bípedo & Controles",
+      roleEn: "Biped & Stylized Rigging",
+      src: "https://cdn.artstation.com/p/video_sources/003/324/579/metalsonic-rig-0001.mp4",
+      poster: resolveAsset("assets/artstation/metal-sonic.webp")
+    },
+    {
+      projectId: "louvet-motion-logos",
+      title: "Louvet & Partners",
+      roleEs: "Motion Logo 3D",
+      roleEn: "3D Motion Logo Reveal",
+      src: resolveAsset("assets/videos/louvet-3d-spin.mp4"),
+      poster: resolveAsset("assets/louvet/louvet-motion-poster.webp")
+    },
+    {
+      projectId: "chere-monterrey-motion",
+      title: "Chère Monterrey",
+      roleEs: "Motion Branding & Identidad",
+      roleEn: "Motion Branding & Identity",
+      src: resolveAsset("assets/videos/chere-logo2.mp4"),
+      poster: resolveAsset("assets/louvet/chere-poster.webp")
+    },
+    {
+      projectId: "pita-y-los-girasoles",
+      title: "Pita y los Girasoles",
+      roleEs: "Animación 2D & Narrativa",
+      roleEn: "2D Animation & Storytelling",
+      src: "https://cdn.artstation.com/p/video_sources/003/221/518/portafolio-oficial-4.mp4",
+      poster: resolveAsset("assets/artstation/pita-1.webp")
+    }
+  ];
+
+  let showreelState = { open: false, idx: 0 };
+  let lightboxState = { open: false, slides: [], idx: 0 };
+
+  function renderShowreelChapters() {
+    const wrap = document.getElementById("showreel-chapters");
+    if (!wrap) return;
+    wrap.innerHTML = SHOWREEL_CHAPTERS.map((ch, i) => {
+      const role = state.lang === "en" ? ch.roleEn : ch.roleEs;
+      return `
+        <button type="button" class="showreel-chapter-btn ${i === showreelState.idx ? "active" : ""}" data-reel-idx="${i}" role="tab" aria-selected="${i === showreelState.idx}">
+          <span class="showreel-chap-num">0${i + 1}</span>
+          <span class="showreel-chap-name">${ch.title}</span>
+          <span class="showreel-chap-role">${role}</span>
+        </button>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll("[data-reel-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => loadShowreelChapter(Number(btn.dataset.reelIdx)));
+    });
+  }
+
+  function loadShowreelChapter(idx) {
+    const total = SHOWREEL_CHAPTERS.length;
+    showreelState.idx = (idx + total) % total;
+    const ch = SHOWREEL_CHAPTERS[showreelState.idx];
+    const vid = document.getElementById("showreel-video");
+    const titleEl = document.getElementById("showreel-title");
+    const subEl = document.getElementById("showreel-subtitle");
+    const counterEl = document.getElementById("showreel-counter");
+    const fillEl = document.getElementById("showreel-progress-fill");
+    const playBtn = document.getElementById("showreel-play-btn");
+    const inspectBtn = document.getElementById("showreel-inspect-btn");
+
+    if (titleEl) titleEl.textContent = ch.title;
+    if (subEl) subEl.textContent = state.lang === "en" ? ch.roleEn : ch.roleEs;
+    if (counterEl) counterEl.textContent = `0${showreelState.idx + 1} / 0${total}`;
+    if (fillEl) fillEl.style.width = "0%";
+    if (playBtn) playBtn.textContent = "❚❚";
+    if (inspectBtn) {
+      inspectBtn.onclick = () => {
+        closeShowreel();
+        openModal(ch.projectId);
+      };
+    }
+
+    renderShowreelChapters();
+
+    if (vid) {
+      vid.poster = ch.poster || "";
+      vid.src = ch.src;
+      vid.load();
+      vid.play().catch(() => {
+        if (playBtn) playBtn.textContent = "▶";
+      });
+    }
+  }
+
+  function openShowreel(startIdx = 0) {
+    const modal = document.getElementById("showreel-modal");
+    if (!modal) return;
+    showreelState.open = true;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    loadShowreelChapter(startIdx);
+  }
+
+  function closeShowreel() {
+    const modal = document.getElementById("showreel-modal");
+    const vid = document.getElementById("showreel-video");
+    showreelState.open = false;
+    if (vid) {
+      vid.pause();
+      vid.removeAttribute("src");
+    }
+    if (modal) modal.classList.remove("open");
+    if (!state.activeProjectId && !state.activeArticleId) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function showLightboxSlide(idx) {
+    const slides = lightboxState.slides;
+    if (!slides.length) return;
+    lightboxState.idx = (idx + slides.length) % slides.length;
+    const item = slides[lightboxState.idx];
+    const imgEl = document.getElementById("lightbox-img");
+    const titleEl = document.getElementById("lightbox-title");
+    const counterEl = document.getElementById("lightbox-counter");
+    const prevBtn = document.getElementById("lightbox-prev-btn");
+    const nextBtn = document.getElementById("lightbox-next-btn");
+
+    if (imgEl) {
+      imgEl.src = item.src;
+      imgEl.alt = item.label || "";
+    }
+    if (titleEl) titleEl.textContent = item.label || "";
+    if (counterEl) counterEl.textContent = slides.length > 1 ? `${lightboxState.idx + 1} / ${slides.length}` : "";
+    if (prevBtn) prevBtn.style.display = slides.length > 1 ? "grid" : "none";
+    if (nextBtn) nextBtn.style.display = slides.length > 1 ? "grid" : "none";
+  }
+
+  function openLightbox(slides, startIdx = 0) {
+    const modal = document.getElementById("lightbox-modal");
+    if (!modal || !Array.isArray(slides) || !slides.length) return;
+    lightboxState = { open: true, slides, idx: startIdx };
+    showLightboxSlide(startIdx);
+    modal.classList.add("open");
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById("lightbox-modal");
+    lightboxState.open = false;
+    if (modal) modal.classList.remove("open");
+  }
+
   function bindEvents() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1811,17 +2015,84 @@
         }
       });
     });
+    const openShowreelBtn = document.getElementById("open-showreel-btn");
+    const showreelModal = document.getElementById("showreel-modal");
+    const showreelCloseBtn = document.getElementById("showreel-close-btn");
+    const showreelVid = document.getElementById("showreel-video");
+    const showreelPlayBtn = document.getElementById("showreel-play-btn");
+    const showreelMuteBtn = document.getElementById("showreel-mute-btn");
+    const showreelPrevBtn = document.getElementById("showreel-prev-btn");
+    const showreelNextBtn = document.getElementById("showreel-next-btn");
+
+    if (openShowreelBtn) openShowreelBtn.addEventListener("click", () => openShowreel(0));
+    if (showreelCloseBtn) showreelCloseBtn.addEventListener("click", closeShowreel);
+    if (showreelModal) {
+      showreelModal.addEventListener("click", (e) => {
+        if (e.target.id === "showreel-modal") closeShowreel();
+      });
+    }
+    if (showreelPrevBtn) showreelPrevBtn.addEventListener("click", () => loadShowreelChapter(showreelState.idx - 1));
+    if (showreelNextBtn) showreelNextBtn.addEventListener("click", () => loadShowreelChapter(showreelState.idx + 1));
+    if (showreelPlayBtn && showreelVid) {
+      showreelPlayBtn.addEventListener("click", () => {
+        if (showreelVid.paused) {
+          showreelVid.play().catch(() => {});
+          showreelPlayBtn.textContent = "❚❚";
+        } else {
+          showreelVid.pause();
+          showreelPlayBtn.textContent = "▶";
+        }
+      });
+    }
+    if (showreelMuteBtn && showreelVid) {
+      showreelMuteBtn.addEventListener("click", () => {
+        showreelVid.muted = !showreelVid.muted;
+        showreelMuteBtn.textContent = showreelVid.muted ? "🔇" : "🔊";
+      });
+    }
+    if (showreelVid) {
+      showreelVid.addEventListener("timeupdate", () => {
+        const fill = document.getElementById("showreel-progress-fill");
+        if (!fill || !showreelVid.duration) return;
+        fill.style.width = `${Math.min(100, (showreelVid.currentTime / showreelVid.duration) * 100)}%`;
+      });
+      showreelVid.addEventListener("ended", () => {
+        if (showreelState.open) loadShowreelChapter(showreelState.idx + 1);
+      });
+    }
+
+    const lightboxModal = document.getElementById("lightbox-modal");
+    const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+    const lightboxPrevBtn = document.getElementById("lightbox-prev-btn");
+    const lightboxNextBtn = document.getElementById("lightbox-next-btn");
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+    if (lightboxPrevBtn) lightboxPrevBtn.addEventListener("click", () => showLightboxSlide(lightboxState.idx - 1));
+    if (lightboxNextBtn) lightboxNextBtn.addEventListener("click", () => showLightboxSlide(lightboxState.idx + 1));
+    if (lightboxModal) {
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
+      });
+    }
+
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("project-modal").addEventListener("click", (e) => {
       if (e.target.id === "project-modal") closeModal();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (lightboxState.open) { closeLightbox(); return; }
+        if (showreelState.open) { closeShowreel(); return; }
         if (state.activeProjectId) closeModal();
         if (state.activeArticleId) closeHomeArticleModal();
         if (cvModal && cvModal.classList.contains("open")) closeCvModal();
         const drawer = document.getElementById("mobile-drawer");
         if (drawer && drawer.classList.contains("open")) drawer.classList.remove("open");
+      } else if (lightboxState.open) {
+        if (e.key === "ArrowRight") showLightboxSlide(lightboxState.idx + 1);
+        if (e.key === "ArrowLeft") showLightboxSlide(lightboxState.idx - 1);
+      } else if (showreelState.open) {
+        if (e.key === "ArrowRight") loadShowreelChapter(showreelState.idx + 1);
+        if (e.key === "ArrowLeft") loadShowreelChapter(showreelState.idx - 1);
       } else if (state.activeProjectId && typeof state.selectModalSlide === "function") {
         if (e.key === "ArrowRight") state.selectModalSlide(state.getModalSlideIdx() + 1);
         if (e.key === "ArrowLeft") state.selectModalSlide(state.getModalSlideIdx() - 1);

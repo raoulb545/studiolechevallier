@@ -200,14 +200,17 @@
 
         <div class="hero-grid">
           <div>
-            <p class="hero-eyebrow" data-i18n="heroEyebrow">RAOUL LE CHEVALLIER · PUEBLA, MÉXICO · DISPONIBLE REMOTO</p>
+            <p class="hero-eyebrow"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">RAOUL LE CHEVALLIER · PUEBLA, MÉXICO · DISPONIBLE REMOTO</span></p>
             <h1 class="hero-title" data-i18n="heroTitle">Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.</h1>
             <p class="hero-desc" data-i18n="heroDesc">
               Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.
             </p>
             <div class="hero-cta">
-              <a href="#portafolio" class="btn btn-primary" data-i18n="heroBtnWork">Explorar portafolio</a>
-              <a href="#contacto" class="btn btn-secondary" data-i18n="heroBtnContact">Contactar</a>
+              <button type="button" id="open-showreel-btn" class="btn btn-primary btn-showreel">
+                <span class="reel-play-icon" aria-hidden="true">▶</span>
+                <span data-i18n="heroBtnReel">Ver Showreel</span>
+              </button>
+              <a href="#portafolio" class="btn btn-secondary" data-i18n="heroBtnWork">Explorar portafolio</a>
               <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary" data-i18n="btnCv">Descargar CV (PDF) ↓</a>
             </div>
 
@@ -277,6 +280,22 @@
         <span>MEL &amp; PYTHON SCRIPTING</span><span class="marquee-dot">✦</span>
       </div>
     </div>
+
+    <!-- Trust & Collaborations Strip -->
+    <section class="trust-strip" aria-label="Colaboraciones y formación">
+      <div class="container trust-strip-inner">
+        <span class="trust-label" data-i18n="trustLabel">COLABORACIONES &amp; FORMACIÓN</span>
+        <div class="trust-items">
+          <span class="trust-item">Louvet &amp; Partners</span>
+          <span class="trust-item">Save Democracy AL</span>
+          <span class="trust-item">Mezcal Xquiá</span>
+          <span class="trust-item">La Llave de Pandora</span>
+          <span class="trust-item">Tec de Monterrey</span>
+          <span class="trust-item">Coco School</span>
+          <span class="trust-item">INSIDE LVMH</span>
+        </div>
+      </div>
+    </section>
 
     <!-- Portfolio: Preview Carousel + Categorized Explorer -->
     <section id="portafolio" class="section">
@@ -656,6 +675,15 @@
         <iframe id="modal-youtube" class="modal-youtube-frame" title="Video del proyecto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display: none;"></iframe>
         <button type="button" id="modal-prev-btn" class="modal-nav modal-nav-prev" aria-label="Anterior" style="display: none;">‹</button>
         <button type="button" id="modal-next-btn" class="modal-nav modal-nav-next" aria-label="Siguiente" style="display: none;">›</button>
+        <button type="button" id="modal-zoom-btn" class="modal-zoom-btn" aria-label="Ampliar imagen" style="display: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span data-i18n="modalZoom">Ampliar</span>
+        </button>
         <div id="modal-canva-slot" class="canva-slot-thumb" style="display: none;">
           <span class="canva-slot-kicker">CANVA · LOUVET &amp; PARTNERS</span>
           <p id="modal-canva-heading" class="canva-slot-heading" style="font-size: 1.45rem;"></p>
@@ -798,6 +826,55 @@
         </div>
       </div>
     </article>
+  </div>
+
+  <!-- Interactive Showreel Modal -->
+  <div id="showreel-modal" class="modal-backdrop showreel-backdrop" role="dialog" aria-modal="true" aria-labelledby="showreel-title">
+    <div class="showreel-dialog">
+      <div class="showreel-topbar">
+        <div class="showreel-head-meta">
+          <span class="showreel-badge"><span class="live-dot"></span>SHOWREEL 2026</span>
+          <h3 id="showreel-title" class="showreel-title">Centinel Ball Robot</h3>
+          <span id="showreel-subtitle" class="showreel-subtitle">Rigging Mecánico &amp; Transformación</span>
+        </div>
+        <div class="showreel-top-actions">
+          <button type="button" id="showreel-inspect-btn" class="btn btn-secondary btn-sm" data-i18n="showreelInspect">Ver ficha →</button>
+          <button type="button" id="showreel-close-btn" class="modal-close showreel-close" aria-label="Cerrar">&times;</button>
+        </div>
+      </div>
+
+      <div class="showreel-stage">
+        <video id="showreel-video" playsinline muted preload="metadata"></video>
+        <div class="showreel-progress-bar" aria-hidden="true">
+          <div id="showreel-progress-fill" class="showreel-progress-fill"></div>
+        </div>
+        <div class="showreel-controls">
+          <div class="showreel-ctrl-left">
+            <button type="button" id="showreel-prev-btn" class="showreel-ctrl-btn" aria-label="Anterior">‹</button>
+            <button type="button" id="showreel-play-btn" class="showreel-ctrl-btn" aria-label="Pausar o reproducir">❚❚</button>
+            <button type="button" id="showreel-next-btn" class="showreel-ctrl-btn" aria-label="Siguiente">›</button>
+            <button type="button" id="showreel-mute-btn" class="showreel-ctrl-btn showreel-mute-btn" aria-label="Sonido">🔇</button>
+          </div>
+          <span id="showreel-counter" class="showreel-counter">01 / 06</span>
+        </div>
+      </div>
+
+      <div id="showreel-chapters" class="showreel-chapters" role="tablist" aria-label="Capítulos del showreel"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div id="lightbox-modal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" id="lightbox-close-btn" class="modal-close lightbox-close" aria-label="Cerrar">&times;</button>
+    <button type="button" id="lightbox-prev-btn" class="modal-nav modal-nav-prev lightbox-nav" aria-label="Anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+      <figcaption class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" id="lightbox-next-btn" class="modal-nav modal-nav-next lightbox-nav" aria-label="Siguiente">›</button>
   </div>
 
   <!-- Floating Back-to-Top Button -->
