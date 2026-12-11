@@ -108,7 +108,8 @@ if (!$is_articles && !empty($_GET['proyecto'])) {
     $art_file = $theme_dir . '/articles-data.js';
     if ($req_nota !== '' && file_exists($art_file)) {
         $raw_art = (string) file_get_contents($art_file);
-        $pos = strpos($raw_art, '[');
+        $marker = strpos($raw_art, 'window.STUDIO_ARTICLES');
+        $pos = $marker !== false ? strpos($raw_art, '[', $marker) : false;
         if ($pos !== false) {
             $decoded_art = json_decode(rtrim(substr($raw_art, $pos), "; \r\n\t"), true);
             if (is_array($decoded_art)) {

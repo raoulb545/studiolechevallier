@@ -510,7 +510,8 @@ function slc_render_deploy_admin_page() {
     $art_file = get_template_directory() . '/articles-data.js';
     if (file_exists($art_file)) {
         $raw_js = (string) file_get_contents($art_file);
-        $pos = strpos($raw_js, '[');
+        $marker = strpos($raw_js, 'window.STUDIO_ARTICLES');
+        $pos = $marker !== false ? strpos($raw_js, '[', $marker) : false;
         if ($pos !== false) {
             $decoded = json_decode(rtrim(substr($raw_js, $pos), "; \r\n\t"), true);
             if (is_array($decoded)) {
