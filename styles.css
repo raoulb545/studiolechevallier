@@ -2036,6 +2036,7 @@ textarea {
 }
 
 .share-option.whatsapp::before { background: #25d366; }
+.share-option.instagram::before { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
 .share-option.linkedin::before { background: #0a66c2; }
 .share-option.x-net::before { background: #f4f1ea; }
 .share-option.facebook::before { background: #1877f2; }

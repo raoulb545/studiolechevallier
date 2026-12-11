@@ -115,6 +115,7 @@
       articlesReadCta: "Leer aquí →",
       readerShare: "Compartir",
       shareEmail: "Correo electrónico",
+      shareInstagramCopied: "¡Enlace copiado! Abriendo Instagram...",
       readerCopy: "Copiar enlace",
       readerCopied: "¡Enlace copiado!",
       readerExternal: "Ver en La Llave de Pandora ↗",
@@ -274,6 +275,7 @@
       articlesReadCta: "Read here →",
       readerShare: "Share",
       shareEmail: "Email",
+      shareInstagramCopied: "Link copied! Opening Instagram...",
       readerCopy: "Copy link",
       readerCopied: "Link copied!",
       readerExternal: "Read on La Llave de Pandora ↗",
@@ -876,6 +878,7 @@
     const shareText = `${article.title} — Raoul Le Chevallier`;
 
     const waEl = document.getElementById("share-whatsapp");
+    const igEl = document.getElementById("share-instagram");
     const liEl = document.getElementById("share-linkedin");
     const xEl = document.getElementById("share-x");
     const fbEl = document.getElementById("share-facebook");
@@ -883,6 +886,35 @@
     const copyEl = document.getElementById("share-copy");
 
     if (waEl) waEl.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+    if (igEl) {
+      igEl.textContent = "Instagram";
+      igEl.onclick = async (e) => {
+        e.stopPropagation();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          }
+        } catch (_) {}
+
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        if (isMobile && typeof navigator.share === "function") {
+          try {
+            await navigator.share({ title: article.title, text: shareText, url: shareUrl });
+            if (sharePopover) sharePopover.classList.remove("open");
+            if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
+            return;
+          } catch (_) {}
+        }
+
+        igEl.textContent = t.shareInstagramCopied;
+        window.open("https://www.instagram.com/", "_blank", "noopener");
+        setTimeout(() => {
+          igEl.textContent = "Instagram";
+          if (sharePopover) sharePopover.classList.remove("open");
+          if (shareBtn) shareBtn.setAttribute("aria-expanded", "false");
+        }, 1800);
+      };
+    }
     if (liEl) liEl.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
     if (xEl) xEl.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
     if (fbEl) fbEl.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
