@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portafolio — Raoul Le Chevallier | Studio Le Chevallier</title>
-  <meta name="description" content="Portafolio completo de Raoul Bernard Le Chevallier Jiménez (Studio Le Chevallier): Rigging 3D en Maya y Blender, Animación 2D, Motion Logos, Diseño Web y Apps, Branding y Video Mapping." />
+  <meta name="description" content="Portafolio interactivo de Raoul Bernard Le Chevallier Jiménez (Studio Le Chevallier): Rigging 3D en Maya y Blender, Diseño Web y Apps, Motion Logos, Branding, Animación 2D y Video Mapping." />
   <meta name="author" content="Raoul Bernard Le Chevallier Jiménez" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="google-site-verification" content="lyHcrKh1Tg-v5uK5ih0VpUBgQj0CwbGN2ggzU9r_7eY" />
@@ -15,21 +15,24 @@
   <meta property="og:site_name" content="Studio Le Chevallier" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://studiolechevallier.com/portafolio/" />
-  <meta property="og:title" content="Portafolio Completo — Raoul Le Chevallier | Studio Le Chevallier" />
-  <meta property="og:description" content="Explora los 23 proyectos de Rigging 3D, Animación 2D, Motion Logos, Diseño Web & Apps, Branding y Videojuegos de Studio Le Chevallier." />
+  <meta property="og:title" content="Portafolio Interactivo — Raoul Le Chevallier | Studio Le Chevallier" />
+  <meta property="og:description" content="Explora por disciplina las obras de Rigging 3D, Diseño Web & Apps, Motion Logos, Branding, Animación 2D y Videojuegos de Studio Le Chevallier." />
   <meta property="og:image" content="assets/og/banner-showcase.jpg" />
   <meta property="og:image:secure_url" content="assets/og/banner-showcase.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Studio Le Chevallier — Portafolio Completo" />
+  <meta property="og:image:alt" content="Studio Le Chevallier — Portafolio Interactivo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Portafolio Completo — Raoul Le Chevallier | Studio Le Chevallier" />
-  <meta name="twitter:description" content="23 proyectos de Rigging 3D, Animación 2D, Motion Logos, Diseño Web & Apps y Branding." />
+  <meta name="twitter:title" content="Portafolio Interactivo — Raoul Le Chevallier | Studio Le Chevallier" />
+  <meta name="twitter:description" content="Rigging 3D, Diseño Web & Apps, Motion Logos, Branding y Animación 2D organizados por disciplina." />
   <meta name="twitter:image" content="assets/og/banner-showcase.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="portfolio-studio-page" data-accent="rig">
+  <!-- Dynamic Ambient Discipline Aura -->
+  <div class="port-ambient-aura" aria-hidden="true"></div>
+
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
@@ -85,33 +88,71 @@
   </header>
 
   <main>
-    <section class="section articles-page-hero">
+    <!-- 1. Interactive Cinema Spotlight Stage + 6-Discipline Visual Dock -->
+    <section class="port-hero-section">
       <div class="container">
-        <a href="index.html" class="back-home-link">← Volver al inicio</a>
-
-        <div class="portfolio-head-bar" style="margin-top: 1.25rem;">
-          <div>
-            <p class="section-eyebrow">PORTAFOLIO COMPLETO</p>
-            <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3.2rem);">Obras &amp; Producciones</h1>
-          </div>
-          <div class="portfolio-page-top-actions">
-            <button type="button" id="open-showreel-btn" class="btn btn-primary btn-sm btn-showreel">
-              <span class="reel-play-icon" aria-hidden="true">▶</span>
-              <span>Ver Showreel</span>
-            </button>
-            <div class="search-box portfolio-search-compact">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="port-top-bar">
+          <a href="index.html" class="back-home-link">← Volver al inicio</a>
+          <div class="port-top-utils">
+            <div class="search-box port-search-inline">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar proyecto o software (Maya, Web, Bruna...)" />
+              <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar en 23 obras..." />
+            </div>
+            <button type="button" id="open-showreel-btn" class="btn btn-primary btn-sm btn-showreel">
+              <span class="reel-play-icon" aria-hidden="true">▶</span>
+              <span>Showreel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Hero Cinema Stage (Changes live with selected discipline!) -->
+        <div id="port-stage" class="port-stage luminous-border">
+          <div class="port-stage-media">
+            <img id="stage-img" src="assets/artstation/centinel-ball-robot.webp" alt="Obra destacada" />
+            <video id="stage-video" autoplay loop muted playsinline preload="metadata" style="display: none;"></video>
+            <div class="port-stage-scrim" aria-hidden="true"></div>
+          </div>
+
+          <div class="port-stage-content">
+            <div class="port-stage-kicker-row">
+              <span id="stage-num" class="port-stage-num">01 / 06</span>
+              <span id="stage-discipline" class="port-stage-disc-pill">RIGGING 3D</span>
+              <span id="stage-live-badge" class="port-stage-live" style="display: none;"><span class="live-dot"></span>EN VIVO</span>
+            </div>
+            <h1 id="stage-title" class="port-stage-title">Centinel Ball Robot</h1>
+            <p id="stage-tagline" class="port-stage-tagline">Rigs mecánicos, personajes y sistemas faciales construidos para producción en Maya.</p>
+            <div id="stage-tools" class="port-stage-tools"></div>
+            <div class="port-stage-actions">
+              <button type="button" id="stage-inspect-btn" class="btn btn-primary">Ver ficha completa →</button>
+              <button type="button" id="stage-next-disc-btn" class="btn btn-secondary">Siguiente disciplina →</button>
             </div>
           </div>
         </div>
 
-        <div id="portfolio-filters" class="portfolio-filter-bar" role="tablist" aria-label="Filtrar portafolio"></div>
+        <!-- Interactive 6-Discipline Visual Selector Dock -->
+        <div class="port-dock-header">
+          <span class="port-dock-label">ELIGE UNA DISCIPLINA PARA EXPLORAR SUS OBRAS</span>
+          <button type="button" id="port-all-toggle" class="port-all-toggle" aria-pressed="false">Ver archivo completo (23)</button>
+        </div>
+        <div id="port-discipline-dock" class="port-discipline-dock" role="tablist" aria-label="Disciplinas del portafolio"></div>
+      </div>
+    </section>
 
-        <div id="portfolio-gallery" class="portfolio-bento-grid" aria-live="polite"></div>
+    <!-- 2. Active Curated Discipline Showcase (Clean, spacious — never 23 dumped together unless requested!) -->
+    <section class="port-showcase-section">
+      <div class="container">
+        <div class="port-active-head">
+          <div>
+            <span id="active-disc-eyebrow" class="section-eyebrow">01 · DISCIPLINA ACTIVA</span>
+            <h2 id="active-disc-title" class="port-active-title">Rigging 3D</h2>
+          </div>
+          <p id="active-disc-desc" class="port-active-desc"></p>
+        </div>
+
+        <div id="portfolio-gallery" class="port-curated-grid" aria-live="polite"></div>
       </div>
     </section>
   </main>
