@@ -246,7 +246,7 @@
               <p class="cinema-u-sub">${u.subtitle}</p>
             </div>
             <div class="cinema-rail-controls">
-              ${shouldLoop ? `<button type="button" class="carousel-arrow cinema-rail-toggle" data-rail-toggle="rail-${u.id}" aria-label="Pausar o reanudar carrusel" title="Pausar / Reanudar">❚❚</button>` : ""}
+              ${shouldLoop ? `<button type="button" class="carousel-arrow cinema-rail-toggle" data-rail-toggle="rail-${u.id}" aria-pressed="false" aria-label="Pausar o reanudar carrusel" title="Pausar / Reanudar">❚❚</button>` : ""}
               <button type="button" class="carousel-arrow cinema-rail-prev" data-rail-target="rail-${u.id}" aria-label="Deslizar a la izquierda">←</button>
               <button type="button" class="carousel-arrow cinema-rail-next" data-rail-target="rail-${u.id}" aria-label="Deslizar a la derecha">→</button>
             </div>
@@ -299,6 +299,7 @@
           ctrl.paused = !ctrl.paused;
           ctrl.pos = rail.scrollLeft;
           toggleBtn.textContent = ctrl.paused ? "▶" : "❚❚";
+          toggleBtn.setAttribute("aria-pressed", String(ctrl.paused));
         });
       }
     });

@@ -5872,10 +5872,11 @@ footer.site-footer {
   z-index: 1;
 }
 
-/* Smooth auto-gliding rails (disable snap fight while gliding) */
+/* Smooth auto-gliding rails (disable snap & CSS smooth-scroll fight while gliding) */
 .cinema-rail.is-auto-gliding,
 .articles-mini-track.is-auto-gliding {
   scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .cinema-rail-toggle {

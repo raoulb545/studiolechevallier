@@ -979,22 +979,22 @@
 
       if (!miniTrack.dataset.autoGlideBound && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
         miniTrack.dataset.autoGlideBound = "1";
-        let paused = false;
-        let pos = 0;
-        miniTrack.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
-        miniTrack.addEventListener("pointerleave", () => { pos = miniTrack.scrollLeft; paused = false; });
-        miniTrack.addEventListener("focusin", () => { paused = true; });
-        miniTrack.addEventListener("focusout", () => { pos = miniTrack.scrollLeft; paused = false; });
-        miniTrack.addEventListener("touchstart", () => { paused = true; }, { passive: true });
-        miniTrack.addEventListener("touchend", () => { setTimeout(() => { pos = miniTrack.scrollLeft; paused = false; }, 1600); }, { passive: true });
+        const glideCtrl = { paused: false, pos: 0 };
+        miniTrack._glideCtrl = glideCtrl;
+        miniTrack.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") glideCtrl.paused = true; });
+        miniTrack.addEventListener("pointerleave", () => { glideCtrl.pos = miniTrack.scrollLeft; glideCtrl.paused = false; });
+        miniTrack.addEventListener("focusin", () => { glideCtrl.paused = true; });
+        miniTrack.addEventListener("focusout", () => { glideCtrl.pos = miniTrack.scrollLeft; glideCtrl.paused = false; });
+        miniTrack.addEventListener("touchstart", () => { glideCtrl.paused = true; }, { passive: true });
+        miniTrack.addEventListener("touchend", () => { setTimeout(() => { glideCtrl.pos = miniTrack.scrollLeft; glideCtrl.paused = false; }, 1600); }, { passive: true });
 
         const glideArticles = () => {
-          if (!paused && !state.activeArticleId && !state.activeProjectId && !showreelState.open && !document.hidden) {
+          if (!glideCtrl.paused && !state.activeArticleId && !state.activeProjectId && !showreelState.open && !document.hidden) {
             const half = miniTrack.scrollWidth / 2;
             if (half > miniTrack.clientWidth * 0.5) {
-              pos += 0.46;
-              if (pos >= half) pos -= half;
-              miniTrack.scrollLeft = pos;
+              glideCtrl.pos += 0.52;
+              if (glideCtrl.pos >= half) glideCtrl.pos -= half;
+              miniTrack.scrollLeft = glideCtrl.pos;
             }
           }
           requestAnimationFrame(glideArticles);
@@ -1873,12 +1873,19 @@
     const miniPrev = document.getElementById("articles-mini-prev");
     const miniNext = document.getElementById("articles-mini-next");
     if (miniTrack && miniPrev && miniNext) {
-      miniPrev.addEventListener("click", () => {
-        miniTrack.scrollBy({ left: -Math.max(280, miniTrack.clientWidth * 0.7), behavior: "smooth" });
-      });
-      miniNext.addEventListener("click", () => {
-        miniTrack.scrollBy({ left: Math.max(280, miniTrack.clientWidth * 0.7), behavior: "smooth" });
-      });
+      const nudgeMini = (dir) => {
+        const ctrl = miniTrack._glideCtrl;
+        if (ctrl) ctrl.paused = true;
+        miniTrack.scrollBy({ left: dir * Math.max(280, miniTrack.clientWidth * 0.7), behavior: "smooth" });
+        if (ctrl) {
+          setTimeout(() => {
+            ctrl.pos = miniTrack.scrollLeft;
+            ctrl.paused = false;
+          }, 520);
+        }
+      };
+      miniPrev.addEventListener("click", () => nudgeMini(-1));
+      miniNext.addEventListener("click", () => nudgeMini(1));
     }
 
     const expandBtn = document.getElementById("portfolio-expand-btn");
