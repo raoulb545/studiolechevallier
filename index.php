@@ -37,6 +37,7 @@ $art_js_ver   = file_exists($theme_dir . '/articulos.js') ? filemtime($theme_dir
 $port_js_ver  = file_exists($theme_dir . '/portafolio.js') ? filemtime($theme_dir . '/portafolio.js') : '1';
 $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/app.js') : '1';
 $tr_ver       = file_exists($theme_dir . '/translate-widget.js') ? filemtime($theme_dir . '/translate-widget.js') : '1';
+$cur_ver      = file_exists($theme_dir . '/centinel-cursor.js') ? filemtime($theme_dir . '/centinel-cursor.js') : '1';
 $cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
 
 $slc_config = wp_json_encode([
@@ -66,6 +67,7 @@ $replacements = [
     '<script src="portafolio.js"></script>'       => '<script src="' . esc_url($theme_uri . 'portafolio.js?v=' . $port_js_ver) . '"></script>',
     '<script src="app.js"></script>'              => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
     '<script src="translate-widget.js"></script>' => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
+    '<script src="centinel-cursor.js"></script>'  => '<script src="' . esc_url($theme_uri . 'centinel-cursor.js?v=' . $cur_ver) . '"></script>',
 ];
 
 $html = str_replace(array_keys($replacements), array_values($replacements), $html);

@@ -3360,6 +3360,162 @@ textarea {
 }
 
 /* ==========================================================================
+   Custom Centinel Ball Robot Cursor (Desktop Fine Pointer Only)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  html.slc-custom-cursor-active:not(.slc-cursor-native),
+  html.slc-custom-cursor-active:not(.slc-cursor-native) body,
+  html.slc-custom-cursor-active:not(.slc-cursor-native) a,
+  html.slc-custom-cursor-active:not(.slc-cursor-native) button,
+  html.slc-custom-cursor-active:not(.slc-cursor-native) summary,
+  html.slc-custom-cursor-active:not(.slc-cursor-native) [role="button"],
+  html.slc-custom-cursor-active:not(.slc-cursor-native) [role="tab"] {
+    cursor: none !important;
+  }
+
+  html.slc-custom-cursor-active input,
+  html.slc-custom-cursor-active textarea,
+  html.slc-custom-cursor-active select {
+    cursor: text !important;
+  }
+}
+
+.slc-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.slc-cursor-layer.is-visible {
+  opacity: 1;
+}
+
+.slc-cursor-layer.is-native {
+  opacity: 0 !important;
+}
+
+.slc-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: #ffd8bf;
+  box-shadow: 0 0 8px rgba(224, 90, 43, 0.95);
+  will-change: transform;
+}
+
+.slc-cursor-bot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  will-change: transform;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 8px rgba(224, 90, 43, 0.28));
+  transition: filter 220ms ease;
+}
+
+.slc-cursor-bot svg {
+  display: block;
+  overflow: visible;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Idle: Centinel folded into a sleek rolling ball silhouette */
+.slc-cursor-bot .cb-head {
+  opacity: 0;
+  transform: translateY(11px) scale(0.75);
+  transform-origin: 32px 16px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.slc-cursor-bot .cb-wing-l {
+  opacity: 0;
+  transform: translateX(6px);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.slc-cursor-bot .cb-wing-r {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.slc-cursor-bot .cb-core {
+  transition: transform 220ms ease, fill 220ms ease;
+  transform-origin: 32px 32px;
+}
+
+/* Hover over interactive elements: Centinel unfolds head visor & side flanges! */
+.slc-cursor-layer.is-hover .slc-cursor-bot {
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(224, 90, 43, 0.6));
+}
+
+.slc-cursor-layer.is-hover .slc-cursor-bot svg {
+  transform: scale(1.18);
+}
+
+.slc-cursor-layer.is-hover .slc-cursor-bot .cb-head {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.slc-cursor-layer.is-hover .slc-cursor-bot .cb-wing-l,
+.slc-cursor-layer.is-hover .slc-cursor-bot .cb-wing-r {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slc-cursor-layer.is-hover .slc-cursor-bot .cb-core {
+  transform: scale(1.18);
+  fill: #ff703d;
+}
+
+/* Click recoil */
+.slc-cursor-layer.is-down .slc-cursor-bot svg {
+  transform: scale(0.92);
+}
+
+/* Click energy pulse ring */
+.slc-cursor-pulse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 999px;
+  border: 2px solid rgba(224, 90, 43, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slc-cursor-pulse.fire {
+  animation: slcCursorPulse 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slcCursorPulse {
+  0% { opacity: 0.9; scale: 0.7; }
+  100% { opacity: 0; scale: 2.15; }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .slc-cursor-layer {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
    Dedicated Interactive Portfolio Studio Experience (/portafolio/)
    ========================================================================== */
 .portfolio-studio-page {
