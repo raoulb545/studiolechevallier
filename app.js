@@ -6,22 +6,25 @@
     es: {
       navWork: "Portafolio",
       navServices: "Servicios",
-      navAbout: "Perfil",
+      navAbout: "CV & Perfil",
       navArticles: "Artículos",
-      navCv: "CV",
+      navCv: "CV & Perfil",
       navCta: "Contactar",
 
       heroEyebrow: "RAOUL LE CHEVALLIER · MÉXICO · DISPONIBLE REMOTO",
-      heroTitle: "Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.",
-      heroDesc: "Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.",
-      heroBtnWork: "Explorar portafolio",
+      heroTitle: "Rigging 3D, Animación & Dirección Visual.",
+      heroDesc: "Artista digital y rigger técnico creando personajes vivos, motion logos, sitios web y marcas.",
+      heroBtnWork: "Ver proyectos",
       heroBtnReel: "Ver Showreel",
       heroBtnContact: "Contactar",
       trustLabel: "COLABORACIONES & FORMACIÓN",
       modalZoom: "Ampliar",
+      modalOpenTab: "Abrir en pestaña ↗",
       showreelInspect: "Ver ficha →",
-      btnCv: "Descargar CV (PDF) ↓",
-      btnCvFull: "Descargar CV (PDF) ↓",
+      btnCv: "CV interactivo ↓",
+      btnCvFull: "PDF ↓",
+      cvUnfoldBtn: "Desplegar CV interactivo",
+      cvFoldBtn: "Plegar CV",
       btnCvPreview: "Vista previa CV",
       btnCvShort: "Descargar CV (PDF) ↓",
       metricProjectsLabel: "Proyectos reales (3D, Web & Marca)",
@@ -30,9 +33,12 @@
       heroKicker: "RIGGING 3D · EN VIVO",
       heroCaptionBtn: "Ver ficha",
 
-      workEyebrow: "PORTAFOLIO INTERACTIVO",
-      workTitle: "Vista Previa & Categorías por Disciplina",
-      workSubtitle: "Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, sitios web, galerías y animaciones sin saturar la pantalla.",
+      workEyebrow: "PORTAFOLIO",
+      workTitle: "Obras seleccionadas",
+      workSubtitle: "",
+      allProjectsLabel: "Todos",
+      expandAllProjects: "Explorar los {n} proyectos ↓",
+      collapseProjects: "Mostrar destacados ↑",
       carouselLabel: "VISTA PREVIA DESTACADA · SELECCIÓN DE LAS 6 DISCIPLINAS",
       catEyebrow: "EXPLORAR POR TIPO DE PROYECTO",
       catTitle: "Elige una categoría para abrir sus proyectos",
@@ -47,11 +53,11 @@
       emptyState: "No encontré proyectos con esa búsqueda. Prueba con otra palabra clave.",
       canvaSlotHint: "Espacio listo para tus archivos reales exportados de Canva.",
 
-      servicesEyebrow: "SERVICIOS & COLABORACIÓN",
-      servicesTitle: "Cómo puedo ayudarte a producir y comunicar mejor",
-      servicesSubtitle: "Trabajo tanto por proyecto freelance con marcas y creadores, como integrado en equipos de estudios de animación, videojuegos o agencias.",
+      servicesEyebrow: "SERVICIOS",
+      servicesTitle: "Qué produzco",
+      servicesSubtitle: "Haz clic en cada disciplina para desplegar alcances y entregables.",
       s1Title: "Rigging 3D para Producción",
-      s1Desc: "Personajes, criaturas y rigs mecánicos listos para animar sin fricción en cine, cortometrajes o videojuegos.",
+      s1Desc: "Personajes, criaturas y rigs mecánicos listos para animar en Maya.",
       s1List: [
         "Rigs bípedos, cuadrúpedos y mecánicos en Maya",
         "Controles limpios IK/FK y rigging facial expresivo",
@@ -59,26 +65,26 @@
       ],
       s1Meta: "Entrega según complejidad",
       s2Title: "Animación 2D, Motion & Mapping",
-      s2Desc: "Narrativa visual dinámica para piezas culturales, videojuegos, logos animados y proyecciones arquitectónicas.",
+      s2Desc: "Logos animados, narrativa 2D, edición y proyección arquitectónica.",
       s2List: [
         "Animación 2D tradicional/digital en Toon Boom",
         "Logos animados, motion graphics y edición en After Effects",
         "Visuales para video mapping y storytelling de marca"
       ],
       s2Meta: "Proyectos a medida",
-      s3Title: "Diseño Web, Branding & Marketing Digital",
-      s3Desc: "Creación de sitios web y apps interactivas (Save Democracy, Mezcal Xquiá) junto con identidad visual y campañas en agencia (Louvet & Partners).",
+      s3Title: "Diseño Web, Apps & Branding",
+      s3Desc: "Sitios web interactivos, identidad visual y campañas de marca.",
       s3List: [
         "Sitios web a medida, portales interactivos y e-commerce",
         "Identidad visual, manuales de marca y mockups de empaque",
         "Campañas de redes sociales, anuncios y creatividad en Canva / Photoshop"
       ],
       s3Meta: "Proyectos o colaboraciones",
-      serviceCta: "Contactar",
+      serviceCta: "Cotizar / Contactar →",
 
-      aboutEyebrow: "PERFIL PROFESIONAL",
+      aboutEyebrow: "PERFIL & CURRÍCULUM INTERACTIVO",
       aboutTitle: "Arte técnico con visión comercial",
-      aboutLead: "Licenciado en Arte Digital por el Tecnológico de Monterrey con Especialidad en Rigging (Coco School) y certificación INSIDE LVMH.",
+      aboutLead: "Lic. en Arte Digital (Tec de Monterrey) · Especialidad en Rigging (Coco School) · INSIDE LVMH · México",
       aboutP1: "Desde sistemas de rigging mecánico, facial y orgánico en Maya y Blender hasta animación 2D, videojuegos, diseño web (Save Democracy AL) y campañas de marca en agencia (Louvet & Partners), combino rigor técnico con sensibilidad creativa.",
       aboutP2: "Además colaboro desde hace más de 10 años como columnista en la revista La Llave de Pandora («Crónicas de un Universitario»). Disponible para proyectos freelance internacionales, estudios de animación/videojuegos y agencias.",
       exp1Role: "Auxiliar de Diseño Gráfico & Motion",
@@ -134,8 +140,8 @@
       recommendedTitle: "También te puede interesar",
 
       contactEyebrow: "CONTACTO DIRECTO",
-      contactTitle: "¿Tienes un proyecto, vacante o idea en mente?",
-      contactDesc: "Cuéntame qué necesitas producir —un rig, una animación, un logo animado, una campaña de marca o sumar talento a tu estudio— y te respondo directo a tu correo.",
+      contactTitle: "¿Trabajamos juntos?",
+      contactDesc: "Cuéntame tu proyecto o vacante y te respondo directo a tu correo.",
       contactEmailLabel: "Correo directo",
       contactLocationLabel: "Ubicación",
       contactLocationVal: "México · Proyectos internacionales",
@@ -466,7 +472,9 @@
 
   let state = {
     lang: "es",
-    activeCategory: null, // Starts clean: carousel + 6 category cards; drawer opens on click or search
+    activeCategory: "all",
+    showAllProjects: false,
+    cvOpen: false,
     query: "",
     activeProjectId: null,
     stats: null
@@ -639,9 +647,8 @@
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
 
-    renderPreviewCarousel();
-    renderCategoryCards();
-    renderCategoryDrawer();
+    renderPortfolioFilters();
+    renderPortfolioGallery();
     renderArticles();
     updateStatsUi();
     if (state.activeProjectId) openModal(state.activeProjectId);
@@ -915,7 +922,7 @@
     if (latestEl && latest) {
       const latestSource = latest.source || (latest.origin === "studio" ? "Studio Le Chevallier" : "Revista La Llave de Pandora");
       latestEl.innerHTML = `
-        <button type="button" class="article-latest-card article-card-btn" data-home-article-id="${latest.id}">
+        <button type="button" class="article-latest-card article-card-btn luminous-border" data-home-article-id="${latest.id}">
           <div class="article-latest-media">
             ${latest.image ? `<img src="${latest.image}" alt="${latest.title.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
             <span class="article-date-pill">${formatArticleDate(latest.date)}</span>
@@ -949,6 +956,7 @@
               </div>
               <div class="articles-mini-body">
                 <h4 class="articles-mini-title">${a.title}</h4>
+                <p class="articles-mini-excerpt">${a.excerpt}</p>
                 <div class="articles-mini-foot">
                   <span class="articles-mini-cta">${t.articlesReadCta}</span>
                   <span class="article-views-inline" data-article-views="${a.id}" style="display: none;"></span>
@@ -1226,121 +1234,70 @@
     });
   }
 
-  function projectCardHTML(p, extraClass) {
-    const t = I18N[state.lang];
+  function bentoTileHTML(p, isWide) {
     const copy = p[state.lang];
     const catLabels = CATEGORY_LABELS[state.lang];
-    const catClass = (p.category === "marketing" || p.category === "motion") ? "marketing" : p.category === "2d" ? "two-d" : "";
-    const sourceClass = (p.category === "marketing" || p.category === "motion") ? "canva" : "";
     const previewVid = getProjectPreviewVideo(p);
     const videoAttrs = previewVid
       ? ` data-preview-video="${previewVid.src}" data-preview-poster="${previewVid.poster || p.image}"`
       : "";
 
     return `
-      <button type="button" class="${extraClass}" data-project-id="${p.id}">
-        <div class="project-thumb"${videoAttrs}>
+      <button type="button" class="bento-tile ${isWide ? "bento-wide" : ""}" data-project-id="${p.id}">
+        <div class="project-thumb bento-media"${videoAttrs}>
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
-          <span class="project-source-tag ${sourceClass}">${p.source}</span>
+          <div class="bento-scrim" aria-hidden="true"></div>
+          <span class="bento-cat-pill">${catLabels[p.category]}</span>
           ${previewVid ? `<span class="project-live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
-        </div>
-        <div class="project-body">
-          <span class="project-category ${catClass}">${catLabels[p.category]}</span>
-          <h3 class="project-title">${p.title}</h3>
-          <p class="project-excerpt">${copy.excerpt}</p>
-          <div class="project-footer">
-            <div class="tool-chips">
-              ${p.tools.slice(0, 2).map((tool) => `<span class="tool-chip">${tool}</span>`).join("")}
-            </div>
-            <span>${t.viewDetails}</span>
+          <div class="bento-overlay">
+            <h3 class="bento-title">${p.title}</h3>
+            <p class="bento-hover-desc">${copy.excerpt}</p>
           </div>
         </div>
       </button>
     `;
   }
 
-  function renderPreviewCarousel() {
-    const track = document.getElementById("preview-carousel");
-    if (!track) return;
-
-    const previewItems = PREVIEW_IDS
-      .map((id) => projects.find((p) => p.id === id))
-      .filter(Boolean);
-
-    track.innerHTML = previewItems.map((p) => projectCardHTML(p, "carousel-slide")).join("");
-
-    track.querySelectorAll("[data-project-id]").forEach((card) => {
-      card.addEventListener("click", () => openModal(card.dataset.projectId));
-    });
-    bindHoverVideoPreviews(track);
-  }
-
-  function renderCategoryCards() {
-    const container = document.getElementById("category-cards");
-    if (!container) return;
-
+  function renderPortfolioFilters() {
+    const bar = document.getElementById("portfolio-filters");
+    if (!bar) return;
     const t = I18N[state.lang];
+    const pills = [
+      { id: "all", label: `${t.allProjectsLabel} (${projects.length})` },
+      ...CATEGORIES.map((c) => ({
+        id: c.id,
+        label: `${CATEGORY_LABELS[state.lang][c.id]} (${projects.filter((p) => p.category === c.id).length})`
+      }))
+    ];
 
-    container.innerHTML = CATEGORIES.map((cat) => {
-      const catProjects = projects.filter((p) => p.category === cat.id);
-      const coverProj = projects.find((p) => p.id === cat.coverProjectId) || catProjects[0];
-      const coverSrc = coverProj ? coverProj.image : "";
-      const copy = cat[state.lang];
-      const isActive = state.activeCategory === cat.id && !state.query.trim();
+    bar.innerHTML = pills
+      .map(
+        (pill) =>
+          `<button type="button" class="portfolio-filter-pill ${state.activeCategory === pill.id && !state.query.trim() ? "active" : ""}" data-filter-cat="${pill.id}" role="tab" aria-selected="${state.activeCategory === pill.id}">${pill.label}</button>`
+      )
+      .join("");
 
-      return `
-        <button type="button" class="category-card ${isActive ? "active" : ""}" data-cat-id="${cat.id}">
-          <div class="category-card-media">
-            <img src="${coverSrc}" alt="${copy.title}" loading="lazy" />
-            <span class="category-count-pill">${catProjects.length}</span>
-          </div>
-          <div class="category-card-body">
-            <h4 class="category-card-title">${copy.title}</h4>
-            <p class="category-card-desc">${copy.shortDesc}</p>
-            <span class="category-card-cta">${isActive ? t.catOpenCta : t.catExploreCta}</span>
-          </div>
-        </button>
-      `;
-    }).join("");
-
-    container.querySelectorAll("[data-cat-id]").forEach((btn) => {
+    bar.querySelectorAll("[data-filter-cat]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.catId;
+        state.activeCategory = btn.dataset.filterCat;
         state.query = "";
+        state.showAllProjects = false;
         const searchInput = document.getElementById("portfolio-search");
         if (searchInput) searchInput.value = "";
-
-        state.activeCategory = state.activeCategory === id ? null : id;
-        renderCategoryCards();
-        renderCategoryDrawer();
-
-        if (state.activeCategory) {
-          const drawer = document.getElementById("category-drawer");
-          if (drawer) drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        renderPortfolioFilters();
+        renderPortfolioGallery();
       });
     });
   }
 
-  function renderCategoryDrawer() {
-    const drawer = document.getElementById("category-drawer");
-    const prompt = document.getElementById("category-prompt");
-    const grid = document.getElementById("projects-grid");
-    const titleEl = document.getElementById("drawer-title");
-    const subEl = document.getElementById("drawer-sub");
-    if (!drawer || !grid) return;
+  function renderPortfolioGallery() {
+    const grid = document.getElementById("portfolio-gallery");
+    const expandWrap = document.getElementById("portfolio-expand-wrap");
+    const expandBtn = document.getElementById("portfolio-expand-btn");
+    if (!grid) return;
 
     const t = I18N[state.lang];
     const q = state.query.trim().toLowerCase();
-
-    if (!q && !state.activeCategory) {
-      drawer.classList.remove("open");
-      if (prompt) prompt.style.display = "flex";
-      return;
-    }
-
-    drawer.classList.add("open");
-    if (prompt) prompt.style.display = "none";
 
     let items = [];
     if (q) {
@@ -1349,28 +1306,44 @@
         const hay = `${p.title} ${p.source} ${p.tools.join(" ")} ${copy.role} ${copy.excerpt}`.toLowerCase();
         return hay.includes(q);
       });
-      titleEl.textContent = `${t.searchResultsTitle}: "${state.query.trim()}" (${items.length})`;
-      subEl.textContent = "";
+    } else if (state.activeCategory === "all") {
+      // Curated order: highlights first, then remaining works
+      const featuredFirst = PREVIEW_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+      const rest = projects.filter((p) => !PREVIEW_IDS.includes(p.id));
+      items = [...featuredFirst, ...rest];
     } else {
-      const catMeta = CATEGORIES.find((c) => c.id === state.activeCategory);
       items = projects.filter((p) => p.category === state.activeCategory);
-      if (catMeta) {
-        titleEl.textContent = `${catMeta[state.lang].title} (${items.length})`;
-        subEl.textContent = catMeta[state.lang].drawerSub;
-      }
     }
 
     if (!items.length) {
       grid.innerHTML = `<div class="empty-state">${t.emptyState}</div>`;
+      if (expandWrap) expandWrap.style.display = "none";
       return;
     }
 
-    grid.innerHTML = items.map((p) => projectCardHTML(p, "project-card")).join("");
+    const canCollapse = !q && state.activeCategory === "all" && items.length > 9;
+    const visibleItems = canCollapse && !state.showAllProjects ? items.slice(0, 9) : items;
+    const isBentoMode = !q && state.activeCategory === "all";
+
+    grid.innerHTML = visibleItems
+      .map((p, idx) => bentoTileHTML(p, isBentoMode && (idx === 0 || idx === 3)))
+      .join("");
 
     grid.querySelectorAll("[data-project-id]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
     bindHoverVideoPreviews(grid);
+
+    if (expandWrap && expandBtn) {
+      if (canCollapse) {
+        expandWrap.style.display = "flex";
+        expandBtn.textContent = state.showAllProjects
+          ? t.collapseProjects
+          : t.expandAllProjects.replace("{n}", String(items.length));
+      } else {
+        expandWrap.style.display = "none";
+      }
+    }
   }
 
   function openModal(id) {
@@ -1566,6 +1539,12 @@
       artBtn.style.display = "inline-flex";
     } else {
       artBtn.style.display = "none";
+    }
+
+    const newTabBtn = document.getElementById("modal-newtab-btn");
+    if (newTabBtn) {
+      newTabBtn.href = `${window.location.origin}/proyecto/${encodeURIComponent(project.id)}/`;
+      newTabBtn.textContent = t.modalOpenTab || "Abrir en pestaña ↗";
     }
 
     const quoteBtn = document.getElementById("modal-quote-btn");
@@ -1904,36 +1883,11 @@
       });
     }
 
-    const track = document.getElementById("preview-carousel");
-    const prevBtn = document.getElementById("carousel-prev");
-    const nextBtn = document.getElementById("carousel-next");
-    if (track && prevBtn && nextBtn) {
-      prevBtn.addEventListener("click", () => {
-        track.scrollBy({ left: -Math.max(320, track.clientWidth * 0.72), behavior: "smooth" });
-      });
-      nextBtn.addEventListener("click", () => {
-        track.scrollBy({ left: Math.max(320, track.clientWidth * 0.72), behavior: "smooth" });
-      });
-    }
-
-    const openFirstBtn = document.getElementById("open-first-cat-btn");
-    if (openFirstBtn) {
-      openFirstBtn.addEventListener("click", () => {
-        state.activeCategory = "rig";
-        renderCategoryCards();
-        renderCategoryDrawer();
-      });
-    }
-
-    const drawerCloseBtn = document.getElementById("drawer-close-btn");
-    if (drawerCloseBtn) {
-      drawerCloseBtn.addEventListener("click", () => {
-        state.activeCategory = null;
-        state.query = "";
-        const searchInput = document.getElementById("portfolio-search");
-        if (searchInput) searchInput.value = "";
-        renderCategoryCards();
-        renderCategoryDrawer();
+    const expandBtn = document.getElementById("portfolio-expand-btn");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        state.showAllProjects = !state.showAllProjects;
+        renderPortfolioGallery();
       });
     }
 
@@ -1941,10 +1895,27 @@
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
         state.query = e.target.value;
-        renderCategoryCards();
-        renderCategoryDrawer();
+        renderPortfolioFilters();
+        renderPortfolioGallery();
       });
     }
+
+    // Interactive Services Accordions
+    document.querySelectorAll(".service-acc-head").forEach((head) => {
+      head.addEventListener("click", () => {
+        const item = head.closest(".service-acc-item");
+        if (!item) return;
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".service-acc-item.open").forEach((other) => {
+          other.classList.remove("open");
+          other.querySelector(".service-acc-head")?.setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("open");
+          head.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
 
     const heroInspectBtn = document.getElementById("hero-inspect-btn");
     if (heroInspectBtn) {
@@ -1957,36 +1928,55 @@
       });
     });
 
-    const CV_PDF_URL = slcConfig.cvUrl || resolveAsset("assets/cv/Raoul-Le-Chevallier-CV.pdf");
-    const cvModal = document.getElementById("cv-modal");
-    const cvIframe = document.getElementById("cv-iframe");
-    const cvCloseBtn = document.getElementById("cv-close-btn");
+    // Interactive In-Page Unfolding CV
+    const cvSheet = document.getElementById("interactive-cv-sheet");
+    const cvToggleBtn = document.getElementById("toggle-cv-btn");
+    const cvToggleLabel = document.getElementById("toggle-cv-label");
 
-    function openCvModal(e) {
-      if (e) e.preventDefault();
-      if (!cvModal) return;
-      if (cvIframe && !cvIframe.getAttribute("src")) {
-        cvIframe.setAttribute("src", `${CV_PDF_URL}#view=FitH`);
+    function setCvOpen(open, scrollToSection = false) {
+      state.cvOpen = Boolean(open);
+      if (cvSheet) {
+        cvSheet.classList.toggle("open", state.cvOpen);
+        cvSheet.setAttribute("aria-hidden", String(!state.cvOpen));
       }
-      cvModal.classList.add("open");
-      document.body.style.overflow = "hidden";
+      if (cvToggleBtn) {
+        cvToggleBtn.classList.toggle("open", state.cvOpen);
+        cvToggleBtn.setAttribute("aria-expanded", String(state.cvOpen));
+      }
+      if (cvToggleLabel) {
+        const t = I18N[state.lang];
+        cvToggleLabel.textContent = state.cvOpen ? (t.cvFoldBtn || "Plegar CV") : (t.cvUnfoldBtn || "Desplegar CV interactivo");
+      }
+      if (scrollToSection) {
+        const cvSection = document.getElementById("cv");
+        if (cvSection) cvSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
-    function closeCvModal() {
-      if (!cvModal) return;
-      cvModal.classList.remove("open");
-      document.body.style.overflow = "";
+    if (cvToggleBtn) {
+      cvToggleBtn.addEventListener("click", () => setCvOpen(!state.cvOpen, false));
     }
 
     document.querySelectorAll("[data-open-cv]").forEach((el) => {
-      el.addEventListener("click", openCvModal);
-    });
-    if (cvCloseBtn) cvCloseBtn.addEventListener("click", closeCvModal);
-    if (cvModal) {
-      cvModal.addEventListener("click", (e) => {
-        if (e.target.id === "cv-modal") closeCvModal();
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        setCvOpen(true, true);
       });
-    }
+    });
+
+    document.querySelectorAll("[data-cv-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.cvTab;
+        document.querySelectorAll("[data-cv-tab]").forEach((b) => {
+          const active = b.dataset.cvTab === target;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-cv-panel]").forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.cvPanel === target);
+        });
+      });
+    });
 
     const artModalClose = document.getElementById("article-modal-close");
     const artModalEl = document.getElementById("article-modal");
@@ -2080,7 +2070,6 @@
         if (showreelState.open) { closeShowreel(); return; }
         if (state.activeProjectId) closeModal();
         if (state.activeArticleId) closeHomeArticleModal();
-        if (cvModal && cvModal.classList.contains("open")) closeCvModal();
         const drawer = document.getElementById("mobile-drawer");
         if (drawer && drawer.classList.contains("open")) drawer.classList.remove("open");
       } else if (lightboxState.open) {
@@ -2181,7 +2170,7 @@
 
     // 2. Cursor-reactive spotlight coordinates on cards
     document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest(".service-card, .category-card, .project-card, .hero-showcase");
+      const card = e.target.closest(".service-acc-item, .cv-launcher-card, .bento-tile, .hero-showcase");
       if (!card) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
@@ -2190,7 +2179,7 @@
 
     // 3. Smooth scroll-reveal entrance choreography (static containers only, zero re-render flicker)
     const revealTargets = document.querySelectorAll(
-      ".section-header, .service-card, .exp-row, .stack-panel, .quote-form"
+      ".section-header, .service-acc-item, .cv-launcher-card, .quote-form"
     );
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const observer = new IntersectionObserver(
@@ -2217,11 +2206,14 @@
   initMotionPolish();
   initStats();
 
-  // Deep-link support: /proyecto/<id>/ or /?proyecto=<id> opens that project modal directly
+  // Deep-link support: /proyecto/<id>/, /?proyecto=<id>, or #cv
   try {
     const pathMatch = window.location.pathname.match(/^\/proyecto\/([^/]+)\/?$/i);
     const params = new URLSearchParams(window.location.search);
     const initialProj = (pathMatch && decodeURIComponent(pathMatch[1])) || params.get("proyecto");
     if (initialProj) openModal(initialProj);
+    if (window.location.hash === "#cv") {
+      document.getElementById("toggle-cv-btn")?.click();
+    }
   } catch (_) {}
 })();

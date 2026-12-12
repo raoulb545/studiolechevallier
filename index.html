@@ -136,9 +136,8 @@
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
-        <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
-        <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
       </nav>
 
       <div class="header-actions">
@@ -165,9 +164,8 @@
       <nav>
         <a href="#portafolio" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
-        <a href="#perfil" data-i18n="navAbout">Perfil</a>
+        <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
-        <a href="#cv" data-open-cv data-i18n="navCv">CV</a>
         <a href="#contacto" data-i18n="navCta">Contactar</a>
         <div class="mobile-social-row">
           <a href="https://www.linkedin.com/in/raoul-bernard-le-chevallier-jim%C3%A9nez-8143a825b/" target="_blank" rel="noopener" class="social-pill-btn linkedin">LinkedIn ↗</a>
@@ -188,17 +186,17 @@
         <div class="hero-grid">
           <div>
             <p class="hero-eyebrow"><span class="avail-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">RAOUL LE CHEVALLIER · MÉXICO · DISPONIBLE REMOTO</span></p>
-            <h1 class="hero-title" data-i18n="heroTitle">Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.</h1>
+            <h1 class="hero-title" data-i18n="heroTitle">Rigging 3D, Animación &amp; Dirección Visual.</h1>
             <p class="hero-desc" data-i18n="heroDesc">
-              Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.
+              Artista digital y rigger técnico creando personajes vivos, motion logos, sitios web y marcas.
             </p>
             <div class="hero-cta">
               <button type="button" id="open-showreel-btn" class="btn btn-primary btn-showreel">
                 <span class="reel-play-icon" aria-hidden="true">▶</span>
                 <span data-i18n="heroBtnReel">Ver Showreel</span>
               </button>
-              <a href="#portafolio" class="btn btn-secondary" data-i18n="heroBtnWork">Explorar portafolio</a>
-              <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary" data-i18n="btnCv">Descargar CV (PDF) ↓</a>
+              <a href="#portafolio" class="btn btn-secondary" data-i18n="heroBtnWork">Ver proyectos</a>
+              <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCv">CV interactivo ↓</button>
             </div>
 
             <div class="hero-social-bar" aria-label="Perfiles oficiales">
@@ -277,244 +275,278 @@
       </div>
     </section>
 
-    <!-- Portfolio: Preview Carousel + Categorized Explorer -->
+    <!-- Portfolio: Visual-First Cinema Gallery Grid -->
     <section id="portafolio" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="portfolio-head-bar">
           <div>
-            <p class="section-eyebrow" data-i18n="workEyebrow">PORTAFOLIO INTERACTIVO</p>
-            <h2 class="section-title" data-i18n="workTitle">Vista Previa &amp; Categorías por Disciplina</h2>
+            <p class="section-eyebrow" data-i18n="workEyebrow">PORTAFOLIO</p>
+            <h2 class="section-title" data-i18n="workTitle">Obras seleccionadas</h2>
           </div>
-          <p class="section-subtitle" data-i18n="workSubtitle">
-            Recorre una vista previa rápida en el carrusel o abre una categoría específica para ver todos sus proyectos, galerías y animaciones.
-          </p>
-        </div>
-
-        <!-- 1. Featured Highlights Carousel -->
-        <div class="carousel-block">
-          <div class="carousel-head">
-            <span class="carousel-label" data-i18n="carouselLabel">VISTA PREVIA DESTACADA · TODAS LAS DISCIPLINAS</span>
-            <div class="carousel-controls">
-              <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Anterior">←</button>
-              <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Siguiente">→</button>
-            </div>
-          </div>
-          <div id="preview-carousel" class="carousel-track"></div>
-        </div>
-
-        <!-- 2. Categorías por tipo de proyecto -->
-        <div class="categories-head">
-          <div>
-            <p class="section-eyebrow" data-i18n="catEyebrow">EXPLORAR POR TIPO DE PROYECTO</p>
-            <h3 class="section-title" style="font-size: clamp(1.35rem, 2.2vw, 1.85rem);" data-i18n="catTitle">Elige una categoría para abrir sus proyectos</h3>
-          </div>
-          <div class="search-box">
+          <div class="search-box portfolio-search-compact">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar proyecto o software (Maya, Canva...)" />
+            <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar obra o herramienta (Maya, Web, Bruna...)" />
           </div>
         </div>
 
-        <div id="category-cards" class="categories-grid"></div>
+        <div id="portfolio-filters" class="portfolio-filter-bar" role="tablist" aria-label="Filtrar portafolio"></div>
 
-        <!-- Hint when no category is open yet -->
-        <div id="category-prompt" class="category-prompt-bar">
-          <span data-i18n="catPromptText">Haz clic en cualquiera de las 5 categorías arriba para desplegar únicamente los proyectos de esa disciplina.</span>
-          <button type="button" id="open-first-cat-btn" class="btn btn-secondary btn-sm" data-i18n="catPromptBtn">Abrir Rigging 3D</button>
-        </div>
+        <div id="portfolio-gallery" class="portfolio-bento-grid" aria-live="polite"></div>
 
-        <!-- 3. Expandable Active Category Drawer -->
-        <div id="category-drawer" class="category-drawer" aria-live="polite">
-          <div class="category-drawer-header">
-            <div>
-              <h3 id="drawer-title" class="category-drawer-title"></h3>
-              <p id="drawer-sub" class="category-drawer-sub"></p>
-            </div>
-            <button type="button" id="drawer-close-btn" class="btn btn-secondary btn-sm" data-i18n="drawerClose">Ocultar proyectos ✕</button>
-          </div>
-          <div id="projects-grid" class="projects-grid"></div>
+        <div id="portfolio-expand-wrap" class="portfolio-expand-wrap" style="display: none;">
+          <button type="button" id="portfolio-expand-btn" class="btn btn-secondary"></button>
         </div>
       </div>
     </section>
 
-    <!-- Services -->
+    <!-- Services: Interactive Expandable Accordions -->
     <section id="servicios" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
           <div>
-            <p class="section-eyebrow" data-i18n="servicesEyebrow">SERVICIOS &amp; COLABORACIÓN</p>
-            <h2 class="section-title" data-i18n="servicesTitle">Cómo puedo ayudarte a producir y vender mejor</h2>
+            <p class="section-eyebrow" data-i18n="servicesEyebrow">SERVICIOS</p>
+            <h2 class="section-title" data-i18n="servicesTitle">Qué produzco</h2>
           </div>
           <p class="section-subtitle" data-i18n="servicesSubtitle">
-            Trabajo tanto por proyecto freelance con marcas y creadores, como integrado en equipos de estudios de animación, videojuegos o agencias.
+            Haz clic en cada disciplina para desplegar alcances y entregables.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card featured">
-            <span class="service-num">01 / TECHNICAL ART</span>
-            <h3 class="service-title" data-i18n="s1Title">Rigging 3D para Producción</h3>
-            <p class="service-desc" data-i18n="s1Desc"></p>
-            <ul id="s1-list" class="service-list"></ul>
-            <div class="service-meta">
-              <span class="service-turnaround" data-i18n="s1Meta"></span>
-              <button type="button" class="btn btn-primary btn-sm" data-service-quote="rig" data-i18n="serviceCta">Contactar</button>
+        <div class="services-accordion" id="services-accordion">
+          <article class="service-acc-item" data-service-acc="rig">
+            <button type="button" class="service-acc-head" aria-expanded="false">
+              <span class="service-acc-num">01</span>
+              <div class="service-acc-titles">
+                <h3 class="service-acc-title" data-i18n="s1Title">Rigging 3D para Producción</h3>
+                <span class="service-acc-brief" data-i18n="s1Desc">Personajes, criaturas y rigs mecánicos listos para animar en Maya.</span>
+              </div>
+              <span class="service-acc-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-acc-body">
+              <div class="service-acc-body-inner">
+                <ul id="s1-list" class="service-list"></ul>
+                <div class="service-acc-foot">
+                  <span class="service-turnaround" data-i18n="s1Meta"></span>
+                  <button type="button" class="btn btn-primary btn-sm" data-service-quote="rig" data-i18n="serviceCta">Cotizar / Contactar →</button>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="service-card">
-            <span class="service-num">02 / MOTION &amp; 2D</span>
-            <h3 class="service-title" data-i18n="s2Title">Animación 2D, Motion &amp; Mapping</h3>
-            <p class="service-desc" data-i18n="s2Desc"></p>
-            <ul id="s2-list" class="service-list"></ul>
-            <div class="service-meta">
-              <span class="service-turnaround" data-i18n="s2Meta"></span>
-              <button type="button" class="btn btn-secondary btn-sm" data-service-quote="2d" data-i18n="serviceCta">Contactar</button>
+          <article class="service-acc-item" data-service-acc="2d">
+            <button type="button" class="service-acc-head" aria-expanded="false">
+              <span class="service-acc-num">02</span>
+              <div class="service-acc-titles">
+                <h3 class="service-acc-title" data-i18n="s2Title">Animación 2D, Motion &amp; Mapping</h3>
+                <span class="service-acc-brief" data-i18n="s2Desc">Logos animados, narrativa 2D, edición y proyección arquitectónica.</span>
+              </div>
+              <span class="service-acc-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-acc-body">
+              <div class="service-acc-body-inner">
+                <ul id="s2-list" class="service-list"></ul>
+                <div class="service-acc-foot">
+                  <span class="service-turnaround" data-i18n="s2Meta"></span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-service-quote="2d" data-i18n="serviceCta">Cotizar / Contactar →</button>
+                </div>
+              </div>
             </div>
           </article>
 
-          <article class="service-card">
-            <span class="service-num">03 / BRAND &amp; GROWTH</span>
-            <h3 class="service-title" data-i18n="s3Title">Diseño Visual &amp; Marketing Digital</h3>
-            <p class="service-desc" data-i18n="s3Desc"></p>
-            <ul id="s3-list" class="service-list"></ul>
-            <div class="service-meta">
-              <span class="service-turnaround" data-i18n="s3Meta"></span>
-              <button type="button" class="btn btn-secondary btn-sm" data-service-quote="marketing" data-i18n="serviceCta">Contactar</button>
+          <article class="service-acc-item" data-service-acc="marketing">
+            <button type="button" class="service-acc-head" aria-expanded="false">
+              <span class="service-acc-num">03</span>
+              <div class="service-acc-titles">
+                <h3 class="service-acc-title" data-i18n="s3Title">Diseño Web, Apps &amp; Branding</h3>
+                <span class="service-acc-brief" data-i18n="s3Desc">Sitios web interactivos, identidad visual y campañas de marca.</span>
+              </div>
+              <span class="service-acc-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="service-acc-body">
+              <div class="service-acc-body-inner">
+                <ul id="s3-list" class="service-list"></ul>
+                <div class="service-acc-foot">
+                  <span class="service-turnaround" data-i18n="s3Meta"></span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-service-quote="marketing" data-i18n="serviceCta">Cotizar / Contactar →</button>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- About / Profile -->
-    <section id="perfil" class="section">
+    <!-- Unified Interactive Unfolding CV & Profile (Replaces static Profile + PDF Modal) -->
+    <section id="cv" class="section cv-interactive-section">
       <div class="container">
-        <div class="about-grid">
-        <div>
-          <p class="section-eyebrow" data-i18n="aboutEyebrow">PERFIL PROFESIONAL</p>
-          <h2 class="section-title" style="margin-bottom: 1.4rem;" data-i18n="aboutTitle">Arte técnico con visión comercial</h2>
-          <p class="about-lead" data-i18n="aboutLead"></p>
-          <p class="about-copy" data-i18n="aboutP1"></p>
-          <p class="about-copy" data-i18n="aboutP2"></p>
+        <div class="cv-launcher-card luminous-border">
+          <div class="cv-launcher-main">
+            <div class="cv-monogram" aria-hidden="true">RLC</div>
+            <div class="cv-launcher-info">
+              <p class="section-eyebrow" style="margin-bottom: 0.35rem;" data-i18n="aboutEyebrow">PERFIL &amp; CURRÍCULUM INTERACTIVO</p>
+              <h2 class="cv-launcher-name">Raoul Bernard Le Chevallier Jiménez</h2>
+              <p class="cv-launcher-role" data-i18n="aboutLead">Lic. en Arte Digital (Tec de Monterrey) · Especialidad en Rigging (Coco School) · INSIDE LVMH · México</p>
+              <div class="cv-quick-chips">
+                <span class="cv-chip">Maya &amp; Blender</span>
+                <span class="cv-chip">Rigging 3D</span>
+                <span class="cv-chip">Web &amp; Marca</span>
+                <span class="cv-chip">Español / Inglés C1</span>
+              </div>
+            </div>
+          </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
-            <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-primary" data-i18n="btnCvFull">Descargar CV (PDF) ↓</a>
-            <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCvPreview">Vista previa CV</button>
+          <div class="cv-launcher-actions">
+            <button type="button" id="toggle-cv-btn" class="btn btn-primary" aria-expanded="false" aria-controls="interactive-cv-sheet">
+              <span id="toggle-cv-label" data-i18n="cvUnfoldBtn">Desplegar CV interactivo</span>
+              <span class="cv-chevron" aria-hidden="true">↓</span>
+            </button>
+            <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary btn-sm" data-i18n="btnCvFull">PDF ↓</a>
             <a href="https://www.linkedin.com/in/raoul-bernard-le-chevallier-jim%C3%A9nez-8143a825b/" target="_blank" rel="noopener" class="social-pill-btn linkedin">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
               <span>LinkedIn</span>
               <span class="social-pill-arrow">↗</span>
             </a>
           </div>
-
-          <div class="experience-list">
-            <div class="exp-row">
-              <div>
-                <div class="exp-role" data-i18n="exp1Role"></div>
-                <div class="exp-place" data-i18n="exp1Place"></div>
-              </div>
-              <span class="exp-tag" data-i18n="exp1Tag"></span>
-            </div>
-            <div class="exp-row">
-              <div>
-                <div class="exp-role" data-i18n="exp2Role"></div>
-                <div class="exp-place" data-i18n="exp2Place"></div>
-              </div>
-              <span class="exp-tag" data-i18n="exp2Tag"></span>
-            </div>
-            <div class="exp-row">
-              <div>
-                <div class="exp-role" data-i18n="exp3Role"></div>
-                <div class="exp-place" data-i18n="exp3Place"></div>
-              </div>
-              <span class="exp-tag" data-i18n="exp3Tag"></span>
-            </div>
-            <div class="exp-row">
-              <div>
-                <div class="exp-role" data-i18n="exp4Role"></div>
-                <div class="exp-place">
-                  <span data-i18n="exp4Place"></span>
-                  · <a href="https://lallavedepandora.com/cronicas-de-un-universitario/" target="_blank" rel="noopener" class="exp-link" data-i18n="exp4Link">Leer columna ↗</a>
-                </div>
-              </div>
-              <span class="exp-tag" data-i18n="exp4Tag"></span>
-            </div>
-            <div class="exp-row">
-              <div>
-                <div class="exp-role" data-i18n="exp5Role"></div>
-                <div class="exp-place" data-i18n="exp5Place"></div>
-              </div>
-              <span class="exp-tag" data-i18n="exp5Tag"></span>
-            </div>
-          </div>
         </div>
 
-        <aside class="stack-panel">
-          <div class="stack-group">
-            <h3 class="stack-label" data-i18n="stackTitle1">Software &amp; Pipeline</h3>
-            <div class="stack-tags">
-              <span class="stack-tag">Autodesk Maya</span>
-              <span class="stack-tag">Blender</span>
-              <span class="stack-tag">ZBrush</span>
-              <span class="stack-tag">Toon Boom Studio</span>
-              <span class="stack-tag">After Effects</span>
-              <span class="stack-tag">Photoshop</span>
-              <span class="stack-tag">Canva</span>
-              <span class="stack-tag">Rigging Scripting</span>
+        <!-- Animated 3D Unfolding CV Document Inside the Page -->
+        <div id="interactive-cv-sheet" class="cv-sheet-wrap" aria-hidden="true">
+          <div class="cv-sheet-inner">
+            <div class="cv-sheet-header">
+              <div class="cv-tabs" role="tablist" aria-label="Secciones del CV">
+                <button type="button" class="cv-tab-btn active" data-cv-tab="exp" role="tab" aria-selected="true">Experiencia</button>
+                <button type="button" class="cv-tab-btn" data-cv-tab="edu" role="tab" aria-selected="false">Formación &amp; Certificados</button>
+                <button type="button" class="cv-tab-btn" data-cv-tab="stack" role="tab" aria-selected="false">Software &amp; Idiomas</button>
+              </div>
+              <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-secondary btn-sm">Descargar copia PDF ↓</a>
             </div>
-          </div>
 
-          <div class="stack-group">
-            <h3 class="stack-label" data-i18n="stackTitle2">Especialidades</h3>
-            <div class="stack-tags">
-              <span class="stack-tag">Rigging 3D</span>
-              <span class="stack-tag">Facial Rigging</span>
-              <span class="stack-tag">3D &amp; 2D Animation</span>
-              <span class="stack-tag">Character Design</span>
-              <span class="stack-tag">Game Design</span>
-              <span class="stack-tag">Motion Logos</span>
-              <span class="stack-tag">Video Mapping</span>
-              <span class="stack-tag">Brand &amp; Marketing</span>
-              <span class="stack-tag">Web Design</span>
-              <span class="stack-tag">Storytelling</span>
+            <!-- Tab 1: Experience -->
+            <div class="cv-tab-panel active" data-cv-panel="exp" role="tabpanel">
+              <div class="cv-timeline">
+                <details class="cv-exp-card" open>
+                  <summary>
+                    <div>
+                      <div class="exp-role" data-i18n="exp1Role">Auxiliar de Diseño Gráfico &amp; Motion</div>
+                      <div class="exp-place" data-i18n="exp1Place">Louvet &amp; Partners · Monterrey (Remoto)</div>
+                    </div>
+                    <span class="exp-tag" data-i18n="exp1Tag">Jun – Sept 2026</span>
+                  </summary>
+                  <p class="cv-exp-detail">Dirección de motion logos 3D/2D, campañas de posicionamiento, redes sociales y manuales de identidad para marcas de lujo y hospitalidad (Bruna, American Inn, Chère Monterrey, Alejandra Ramos).</p>
+                </details>
+
+                <details class="cv-exp-card">
+                  <summary>
+                    <div>
+                      <div class="exp-role" data-i18n="exp2Role">Encargado de Diseño y Página Web</div>
+                      <div class="exp-place" data-i18n="exp2Place">Save Democracy AL · México</div>
+                    </div>
+                    <span class="exp-tag" data-i18n="exp2Tag">2023 – Actualidad</span>
+                  </summary>
+                  <p class="cv-exp-detail">Diseño y desarrollo integral de savedemocracyal.org, aplicaciones interactivas cívicas (Mapa de 20 países, Fake Detective) y sistema de identidad visual y campañas regionales.</p>
+                </details>
+
+                <details class="cv-exp-card">
+                  <summary>
+                    <div>
+                      <div class="exp-role" data-i18n="exp3Role">Rigging &amp; Technical Artist Independiente</div>
+                      <div class="exp-place" data-i18n="exp3Place">Studio Le Chevallier · México</div>
+                    </div>
+                    <span class="exp-tag" data-i18n="exp3Tag">3D / 2D / Freelance</span>
+                  </summary>
+                  <p class="cv-exp-detail">Rigs mecánicos, bípedos, cuadrúpedos y faciales en Maya y Blender; animación 2D, sitios web e identidad de marca (Mezcal Xquiá, videojuegos indie y proyectos audiovisuales).</p>
+                </details>
+
+                <details class="cv-exp-card">
+                  <summary>
+                    <div>
+                      <div class="exp-role" data-i18n="exp4Role">Columnista — «Crónicas de un Universitario»</div>
+                      <div class="exp-place">Revista La Llave de Pandora</div>
+                    </div>
+                    <span class="exp-tag" data-i18n="exp4Tag">2014 – Actualidad</span>
+                  </summary>
+                  <p class="cv-exp-detail">Más de 10 años publicando narrativa editorial y crónicas mensuales (+33 columnas publicadas). <a href="articulos.html" class="exp-link">Leer archivo completo →</a></p>
+                </details>
+              </div>
             </div>
-          </div>
 
-          <div class="stack-group">
-            <h3 class="stack-label" data-i18n="stackTitleCerts">Certificaciones Verificadas</h3>
-            <div class="cert-list">
-              <a href="https://www.insidelvmh.com/certificate/47c8e51a-2cd2-466e-a6aa-418cfac602b2" target="_blank" rel="noopener" class="cert-card">
-                <div>
-                  <div class="cert-title">INSIDE LVMH Certificate (2026)</div>
-                  <div class="cert-meta" data-i18n="cert1Meta">LVMH · Creation &amp; Branding, Retail &amp; Client Experience</div>
+            <!-- Tab 2: Education & Certifications -->
+            <div class="cv-tab-panel" data-cv-panel="edu" role="tabpanel">
+              <div class="cv-edu-grid">
+                <div class="cv-edu-card">
+                  <span class="exp-tag">2022 – 2026</span>
+                  <h4>Licenciatura en Arte Digital</h4>
+                  <p>Tecnológico de Monterrey</p>
                 </div>
-                <span class="cert-badge" data-i18n="certVerify">Ver ↗</span>
-              </a>
-              <a href="https://www.credential.net/b613389f-de3c-46b0-8373-b80421402ed5" target="_blank" rel="noopener" class="cert-card">
-                <div>
-                  <div class="cert-title" data-i18n="cert2Title">Fundamentos Personales para el Liderazgo</div>
-                  <div class="cert-meta" data-i18n="cert2Meta">Tecnológico de Monterrey · Jun 2026</div>
+                <div class="cv-edu-card">
+                  <span class="exp-tag">2025</span>
+                  <h4>Especialidad en Rigging 3D</h4>
+                  <p>Coco School</p>
                 </div>
-                <span class="cert-badge" data-i18n="certVerify">Ver ↗</span>
-              </a>
+              </div>
+              <div class="cert-list" style="margin-top: 1rem;">
+                <a href="https://www.insidelvmh.com/certificate/47c8e51a-2cd2-466e-a6aa-418cfac602b2" target="_blank" rel="noopener" class="cert-card">
+                  <div>
+                    <div class="cert-title">INSIDE LVMH Certificate (2026)</div>
+                    <div class="cert-meta" data-i18n="cert1Meta">LVMH · Creation &amp; Branding, Retail &amp; Client Experience · Nov 2026</div>
+                  </div>
+                  <span class="cert-badge" data-i18n="certVerify">Verificar ↗</span>
+                </a>
+                <a href="https://www.credential.net/b613389f-de3c-46b0-8373-b80421402ed5" target="_blank" rel="noopener" class="cert-card">
+                  <div>
+                    <div class="cert-title" data-i18n="cert2Title">Fundamentos Personales para el Liderazgo</div>
+                    <div class="cert-meta" data-i18n="cert2Meta">Tecnológico de Monterrey · Jun 2026</div>
+                  </div>
+                  <span class="cert-badge" data-i18n="certVerify">Verificar ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Tab 3: Software & Languages -->
+            <div class="cv-tab-panel" data-cv-panel="stack" role="tabpanel">
+              <div class="cv-stack-grid">
+                <div class="stack-group">
+                  <h3 class="stack-label">Software &amp; Pipeline</h3>
+                  <div class="stack-tags">
+                    <span class="stack-tag">Autodesk Maya</span>
+                    <span class="stack-tag">Blender</span>
+                    <span class="stack-tag">ZBrush</span>
+                    <span class="stack-tag">Toon Boom Studio</span>
+                    <span class="stack-tag">After Effects</span>
+                    <span class="stack-tag">Photoshop</span>
+                    <span class="stack-tag">Canva</span>
+                    <span class="stack-tag">MEL / Python Scripting</span>
+                  </div>
+                </div>
+                <div class="stack-group">
+                  <h3 class="stack-label">Especialidades</h3>
+                  <div class="stack-tags">
+                    <span class="stack-tag">Rigging 3D</span>
+                    <span class="stack-tag">Facial Rigging</span>
+                    <span class="stack-tag">Animación 2D &amp; 3D</span>
+                    <span class="stack-tag">Motion Logos</span>
+                    <span class="stack-tag">Video Mapping</span>
+                    <span class="stack-tag">Diseño Web &amp; Apps</span>
+                    <span class="stack-tag">Identidad &amp; Marca</span>
+                  </div>
+                </div>
+                <div class="stack-group">
+                  <h3 class="stack-label">Idiomas &amp; Modalidad</h3>
+                  <div class="stack-tags">
+                    <span class="stack-tag">Español · Nativo</span>
+                    <span class="stack-tag">Inglés · C1 Avanzado</span>
+                    <span class="stack-tag">Freelance</span>
+                    <span class="stack-tag">Contrato / Tiempo completo (Remoto)</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div class="stack-group">
-            <h3 class="stack-label" data-i18n="stackTitleLangs">Idiomas</h3>
-            <div id="languages-tags" class="stack-tags"></div>
-          </div>
-
-          <div class="stack-group">
-            <h3 class="stack-label" data-i18n="stackTitle3">Modalidades de trabajo</h3>
-            <div id="modalities-tags" class="stack-tags"></div>
-          </div>
-        </aside>
         </div>
       </div>
     </section>
@@ -671,6 +703,7 @@
         <div class="modal-actions">
           <button type="button" id="modal-quote-btn" class="btn btn-primary"></button>
           <a id="modal-artstation-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary"></a>
+          <a id="modal-newtab-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="modalOpenTab">Abrir en pestaña ↗</a>
           <div class="share-menu-wrap">
             <button type="button" id="project-share-btn" class="btn btn-secondary" aria-expanded="false" aria-haspopup="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -692,32 +725,6 @@
               <button type="button" id="proj-share-copy" class="share-option copy" role="menuitem" data-i18n="readerCopy">Copiar enlace</button>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Built-in PDF CV Viewer Modal -->
-  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
-    <div class="cv-modal-dialog">
-      <div class="cv-modal-bar">
-        <h3 id="cv-modal-title" class="cv-modal-title" data-i18n="cvModalTitle">Currículum · Raoul Bernard Le Chevallier Jiménez</h3>
-        <div class="cv-modal-actions">
-          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" class="btn btn-primary btn-sm" data-i18n="cvDownloadBtn">Descargar PDF ↓</a>
-          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-i18n="cvOpenTab">Abrir PDF ↗</a>
-          <button type="button" id="cv-close-btn" class="btn btn-secondary btn-sm" aria-label="Cerrar">✕</button>
-        </div>
-      </div>
-      <div class="cv-embed-wrap">
-        <iframe
-          id="cv-iframe"
-          class="cv-embed-frame"
-          title="Currículum Raoul Bernard Le Chevallier Jiménez (PDF)"
-          loading="lazy"
-        ></iframe>
-        <div class="cv-embed-footer">
-          <span data-i18n="cvFooterHint">Vista previa directa en PDF. Si tu navegador no muestra el visor integrado, descárgalo con un clic.</span>
-          <a href="assets/cv/Raoul-Le-Chevallier-CV.pdf" download="Raoul-Le-Chevallier-CV.pdf" style="color: var(--accent); font-weight: 600;" data-i18n="cvDirectLink">Descargar PDF ↓</a>
         </div>
       </div>
     </div>
