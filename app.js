@@ -950,7 +950,7 @@
 
     if (miniTrack) {
       const recent = articles.slice(1, 9);
-      miniTrack.innerHTML = recent
+      const cardMarkup = recent
         .map(
           (a) => `
             <button type="button" class="articles-mini-card article-card-btn" data-home-article-id="${a.id}">
@@ -970,10 +970,37 @@
           `
         )
         .join("");
+      miniTrack.innerHTML = cardMarkup + cardMarkup;
+      miniTrack.classList.add("is-auto-gliding");
 
       miniTrack.querySelectorAll("[data-home-article-id]").forEach((card) => {
         card.addEventListener("click", () => openHomeArticleModal(card.dataset.homeArticleId));
       });
+
+      if (!miniTrack.dataset.autoGlideBound && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        miniTrack.dataset.autoGlideBound = "1";
+        let paused = false;
+        let pos = 0;
+        miniTrack.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+        miniTrack.addEventListener("pointerleave", () => { pos = miniTrack.scrollLeft; paused = false; });
+        miniTrack.addEventListener("focusin", () => { paused = true; });
+        miniTrack.addEventListener("focusout", () => { pos = miniTrack.scrollLeft; paused = false; });
+        miniTrack.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+        miniTrack.addEventListener("touchend", () => { setTimeout(() => { pos = miniTrack.scrollLeft; paused = false; }, 1600); }, { passive: true });
+
+        const glideArticles = () => {
+          if (!paused && !state.activeArticleId && !state.activeProjectId && !showreelState.open && !document.hidden) {
+            const half = miniTrack.scrollWidth / 2;
+            if (half > miniTrack.clientWidth * 0.5) {
+              pos += 0.46;
+              if (pos >= half) pos -= half;
+              miniTrack.scrollLeft = pos;
+            }
+          }
+          requestAnimationFrame(glideArticles);
+        };
+        requestAnimationFrame(glideArticles);
+      }
     }
 
     updateStatsUi();

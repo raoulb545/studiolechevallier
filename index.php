@@ -38,6 +38,7 @@ $port_js_ver  = file_exists($theme_dir . '/portafolio.js') ? filemtime($theme_di
 $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/app.js') : '1';
 $tr_ver       = file_exists($theme_dir . '/translate-widget.js') ? filemtime($theme_dir . '/translate-widget.js') : '1';
 $cam_ver      = file_exists($theme_dir . '/centinel-cameos.js') ? filemtime($theme_dir . '/centinel-cameos.js') : '1';
+$atm_ver      = file_exists($theme_dir . '/studio-atmosphere.js') ? filemtime($theme_dir . '/studio-atmosphere.js') : '1';
 $cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
 
 $slc_config = wp_json_encode([
@@ -66,8 +67,9 @@ $replacements = [
     '<script src="articulos.js"></script>'        => '<script src="' . esc_url($theme_uri . 'articulos.js?v=' . $art_js_ver) . '"></script>',
     '<script src="portafolio.js"></script>'       => '<script src="' . esc_url($theme_uri . 'portafolio.js?v=' . $port_js_ver) . '"></script>',
     '<script src="app.js"></script>'              => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
-    '<script src="translate-widget.js"></script>' => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
-    '<script src="centinel-cameos.js"></script>'  => '<script src="' . esc_url($theme_uri . 'centinel-cameos.js?v=' . $cam_ver) . '"></script>',
+    '<script src="translate-widget.js"></script>'  => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
+    '<script src="centinel-cameos.js"></script>'   => '<script src="' . esc_url($theme_uri . 'centinel-cameos.js?v=' . $cam_ver) . '"></script>',
+    '<script src="studio-atmosphere.js"></script>' => '<script src="' . esc_url($theme_uri . 'studio-atmosphere.js?v=' . $atm_ver) . '"></script>',
 ];
 
 $html = str_replace(array_keys($replacements), array_values($replacements), $html);

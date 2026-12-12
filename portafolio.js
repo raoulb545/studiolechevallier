@@ -163,14 +163,55 @@
     `;
   }
 
+  let railControllers = [];
+  let railRafId = null;
+
+  function stopAutoRails() {
+    if (railRafId) {
+      cancelAnimationFrame(railRafId);
+      railRafId = null;
+    }
+    railControllers = [];
+  }
+
+  function startAutoRails() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!railControllers.length) return;
+
+    function step() {
+      const modalBusy = Boolean(state.activeProjectId || showreelState.open || lightboxState.open || document.hidden);
+      if (!modalBusy) {
+        railControllers.forEach((ctrl) => {
+          if (ctrl.paused || ctrl.hovered || ctrl.touching) return;
+          const el = ctrl.el;
+          const half = el.scrollWidth / 2;
+          if (half <= el.clientWidth * 0.5) return;
+
+          ctrl.pos += ctrl.speed;
+          if (ctrl.speed > 0 && ctrl.pos >= half) {
+            ctrl.pos -= half;
+          } else if (ctrl.speed < 0 && ctrl.pos <= 0) {
+            ctrl.pos += half;
+          }
+          el.scrollLeft = ctrl.pos;
+        });
+      }
+      railRafId = requestAnimationFrame(step);
+    }
+
+    railRafId = requestAnimationFrame(step);
+  }
+
   function renderUniverses() {
     const stack = document.getElementById("cinema-universes");
     if (!stack) return;
 
+    stopAutoRails();
+
     const q = state.query.trim().toLowerCase();
     let totalShown = 0;
 
-    const html = UNIVERSES.map((u) => {
+    const html = UNIVERSES.map((u, uIdx) => {
       // Order projects according to u.categories order so flagship pieces appear first
       let items = [];
       u.categories.forEach((catId) => {
@@ -188,6 +229,11 @@
       if (!items.length) return "";
       totalShown += items.length;
 
+      // Duplicate track once when browsing (no search) for a 100% seamless infinite gliding loop
+      const shouldLoop = !q && items.length >= 3;
+      const cardsHtml = items.map(cinemaCardHTML).join("");
+      const trackHtml = shouldLoop ? cardsHtml + cardsHtml : cardsHtml;
+
       return `
         <section id="${u.id}" class="cinema-universe" data-u-accent="${u.accent}">
           <div class="cinema-universe-head">
@@ -200,12 +246,13 @@
               <p class="cinema-u-sub">${u.subtitle}</p>
             </div>
             <div class="cinema-rail-controls">
+              ${shouldLoop ? `<button type="button" class="carousel-arrow cinema-rail-toggle" data-rail-toggle="rail-${u.id}" aria-label="Pausar o reanudar carrusel" title="Pausar / Reanudar">❚❚</button>` : ""}
               <button type="button" class="carousel-arrow cinema-rail-prev" data-rail-target="rail-${u.id}" aria-label="Deslizar a la izquierda">←</button>
               <button type="button" class="carousel-arrow cinema-rail-next" data-rail-target="rail-${u.id}" aria-label="Deslizar a la derecha">→</button>
             </div>
           </div>
-          <div id="rail-${u.id}" class="cinema-rail">
-            ${items.map(cinemaCardHTML).join("")}
+          <div id="rail-${u.id}" class="cinema-rail ${shouldLoop ? "is-auto-gliding" : ""}" data-loop="${shouldLoop ? "1" : "0"}" data-dir="${uIdx % 2 === 1 ? "-1" : "1"}">
+            ${trackHtml}
           </div>
         </section>
       `;
@@ -222,16 +269,57 @@
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
 
+    // Wire seamless auto-gliding rails
+    stack.querySelectorAll('.cinema-rail[data-loop="1"]').forEach((rail, idx) => {
+      const dir = Number(rail.dataset.dir) || 1;
+      const speed = dir * (idx === 0 ? 0.58 : idx === 1 ? 0.48 : 0.54);
+      const startPos = dir < 0 ? Math.max(0, rail.scrollWidth / 2 - 20) : 0;
+      rail.scrollLeft = startPos;
+
+      const ctrl = { el: rail, speed, pos: startPos, paused: false, hovered: false, touching: false };
+      railControllers.push(ctrl);
+
+      rail.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") ctrl.hovered = true;
+      });
+      rail.addEventListener("pointerleave", () => {
+        ctrl.pos = rail.scrollLeft;
+        ctrl.hovered = false;
+      });
+      rail.addEventListener("focusin", () => { ctrl.hovered = true; });
+      rail.addEventListener("focusout", () => { ctrl.pos = rail.scrollLeft; ctrl.hovered = false; });
+      rail.addEventListener("touchstart", () => { ctrl.touching = true; }, { passive: true });
+      rail.addEventListener("touchend", () => {
+        setTimeout(() => { ctrl.pos = rail.scrollLeft; ctrl.touching = false; }, 1600);
+      }, { passive: true });
+
+      const toggleBtn = stack.querySelector(`[data-rail-toggle="${rail.id}"]`);
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          ctrl.paused = !ctrl.paused;
+          ctrl.pos = rail.scrollLeft;
+          toggleBtn.textContent = ctrl.paused ? "▶" : "❚❚";
+        });
+      }
+    });
+
     stack.querySelectorAll(".cinema-rail-prev, .cinema-rail-next").forEach((btn) => {
       btn.addEventListener("click", () => {
         const rail = document.getElementById(btn.dataset.railTarget);
         if (!rail) return;
         const dir = btn.classList.contains("cinema-rail-next") ? 1 : -1;
-        rail.scrollBy({ left: dir * Math.max(360, rail.clientWidth * 0.76), behavior: "smooth" });
+        const delta = dir * Math.max(360, rail.clientWidth * 0.72);
+        rail.scrollBy({ left: delta, behavior: "smooth" });
+        const ctrl = railControllers.find((c) => c.el === rail);
+        if (ctrl) {
+          ctrl.touching = true;
+          setTimeout(() => { ctrl.pos = rail.scrollLeft; ctrl.touching = false; }, 520);
+        }
       });
     });
 
     bindHoverVideos(stack);
+    startAutoRails();
   }
 
   function openModal(id) {
