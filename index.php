@@ -12,10 +12,11 @@ $theme_dir   = get_template_directory();
 $theme_uri   = trailingslashit(get_template_directory_uri());
 $home_url    = trailingslashit(home_url('/'));
 $req_path    = isset($_SERVER['REQUEST_URI']) ? trim((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') : '';
-$is_articles = function_exists('slc_is_articles_route') && slc_is_articles_route();
-$is_project  = function_exists('slc_is_project_route') && slc_is_project_route();
+$is_articles  = function_exists('slc_is_articles_route') && slc_is_articles_route();
+$is_portfolio = function_exists('slc_is_portfolio_route') && slc_is_portfolio_route();
+$is_project   = function_exists('slc_is_project_route') && slc_is_project_route();
 
-$html_file = $theme_dir . ($is_articles ? '/articulos.html' : '/index.html');
+$html_file = $theme_dir . ($is_articles ? '/articulos.html' : ($is_portfolio ? '/portafolio.html' : '/index.html'));
 
 if (!file_exists($html_file)) {
     status_header(500);
@@ -23,7 +24,7 @@ if (!file_exists($html_file)) {
     exit;
 }
 
-if ($is_articles || $is_project) {
+if ($is_articles || $is_portfolio || $is_project) {
     status_header(200);
 }
 
@@ -33,6 +34,7 @@ $css_ver      = file_exists($theme_dir . '/styles.css') ? filemtime($theme_dir .
 $data_ver     = file_exists($theme_dir . '/projects-data.js') ? filemtime($theme_dir . '/projects-data.js') : '1';
 $articles_ver = file_exists($theme_dir . '/articles-data.js') ? filemtime($theme_dir . '/articles-data.js') : '1';
 $art_js_ver   = file_exists($theme_dir . '/articulos.js') ? filemtime($theme_dir . '/articulos.js') : '1';
+$port_js_ver  = file_exists($theme_dir . '/portafolio.js') ? filemtime($theme_dir . '/portafolio.js') : '1';
 $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/app.js') : '1';
 $tr_ver       = file_exists($theme_dir . '/translate-widget.js') ? filemtime($theme_dir . '/translate-widget.js') : '1';
 $cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
@@ -55,11 +57,13 @@ $replacements = [
     'poster="assets/'         => 'poster="' . esc_url($theme_uri . 'assets/'),
     'src="assets/'            => 'src="' . esc_url($theme_uri . 'assets/'),
     'href="articulos.html"'   => 'href="' . esc_url($home_url . 'articulos/') . '"',
+    'href="portafolio.html"'  => 'href="' . esc_url($home_url . 'portafolio/') . '"',
     'href="index.html#'       => 'href="' . esc_url($home_url) . '#',
     'href="index.html"'       => 'href="' . esc_url($home_url) . '"',
-    '<script src="projects-data.js"></script>' => '<script src="' . esc_url($theme_uri . 'projects-data.js?v=' . $data_ver) . '"></script>',
-    '<script src="articles-data.js"></script>' => '<script src="' . esc_url($theme_uri . 'articles-data.js?v=' . $articles_ver) . '"></script>',
+    '<script src="projects-data.js"></script>'    => '<script src="' . esc_url($theme_uri . 'projects-data.js?v=' . $data_ver) . '"></script>',
+    '<script src="articles-data.js"></script>'    => '<script src="' . esc_url($theme_uri . 'articles-data.js?v=' . $articles_ver) . '"></script>',
     '<script src="articulos.js"></script>'        => '<script src="' . esc_url($theme_uri . 'articulos.js?v=' . $art_js_ver) . '"></script>',
+    '<script src="portafolio.js"></script>'       => '<script src="' . esc_url($theme_uri . 'portafolio.js?v=' . $port_js_ver) . '"></script>',
     '<script src="app.js"></script>'              => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
     '<script src="translate-widget.js"></script>' => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
 ];

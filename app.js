@@ -14,7 +14,7 @@
       heroEyebrow: "RAOUL LE CHEVALLIER · MÉXICO · DISPONIBLE REMOTO",
       heroTitle: "Rigging 3D, Animación & Dirección Visual.",
       heroDesc: "Artista digital y rigger técnico creando personajes vivos, motion logos, sitios web y marcas.",
-      heroBtnWork: "Ver proyectos",
+      heroBtnWork: "Ver portafolio →",
       heroBtnReel: "Ver Showreel",
       heroBtnContact: "Contactar",
       trustLabel: "COLABORACIONES & FORMACIÓN",
@@ -34,7 +34,9 @@
       heroCaptionBtn: "Ver ficha",
 
       workEyebrow: "PORTAFOLIO",
-      workTitle: "Obras seleccionadas",
+      workTitle: "Obras destacadas",
+      workAllBtn: "Ver portafolio completo (23) →",
+      workExploreAll: "Explorar los 23 proyectos en Portafolio →",
       workSubtitle: "",
       allProjectsLabel: "Todos",
       expandAllProjects: "Explorar los {n} proyectos ↓",
@@ -541,6 +543,8 @@
 
     setText("[data-i18n='workEyebrow']", t.workEyebrow);
     setText("[data-i18n='workTitle']", t.workTitle);
+    setText("[data-i18n='workAllBtn']", t.workAllBtn);
+    setText("[data-i18n='workExploreAll']", t.workExploreAll);
     setText("[data-i18n='workSubtitle']", t.workSubtitle);
     setText("[data-i18n='carouselLabel']", t.carouselLabel);
     setText("[data-i18n='catEyebrow']", t.catEyebrow);
@@ -1292,58 +1296,25 @@
 
   function renderPortfolioGallery() {
     const grid = document.getElementById("portfolio-gallery");
-    const expandWrap = document.getElementById("portfolio-expand-wrap");
-    const expandBtn = document.getElementById("portfolio-expand-btn");
     if (!grid) return;
 
-    const t = I18N[state.lang];
-    const q = state.query.trim().toLowerCase();
+    // Clean 4-tile homepage highlight preview (full 23-project gallery lives on /portafolio/)
+    const HOME_TEASER_IDS = [
+      "centinel-ball-robot",
+      "save-democracy-web",
+      "xquia-mezcal-web",
+      "louvet-motion-logos"
+    ];
+    const items = HOME_TEASER_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
-    let items = [];
-    if (q) {
-      items = projects.filter((p) => {
-        const copy = p[state.lang];
-        const hay = `${p.title} ${p.source} ${p.tools.join(" ")} ${copy.role} ${copy.excerpt}`.toLowerCase();
-        return hay.includes(q);
-      });
-    } else if (state.activeCategory === "all") {
-      // Curated order: highlights first, then remaining works
-      const featuredFirst = PREVIEW_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
-      const rest = projects.filter((p) => !PREVIEW_IDS.includes(p.id));
-      items = [...featuredFirst, ...rest];
-    } else {
-      items = projects.filter((p) => p.category === state.activeCategory);
-    }
-
-    if (!items.length) {
-      grid.innerHTML = `<div class="empty-state">${t.emptyState}</div>`;
-      if (expandWrap) expandWrap.style.display = "none";
-      return;
-    }
-
-    const canCollapse = !q && state.activeCategory === "all" && items.length > 9;
-    const visibleItems = canCollapse && !state.showAllProjects ? items.slice(0, 9) : items;
-    const isBentoMode = !q && state.activeCategory === "all";
-
-    grid.innerHTML = visibleItems
-      .map((p, idx) => bentoTileHTML(p, isBentoMode && (idx === 0 || idx === 3)))
+    grid.innerHTML = items
+      .map((p, idx) => bentoTileHTML(p, idx === 0 || idx === 3))
       .join("");
 
     grid.querySelectorAll("[data-project-id]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
     bindHoverVideoPreviews(grid);
-
-    if (expandWrap && expandBtn) {
-      if (canCollapse) {
-        expandWrap.style.display = "flex";
-        expandBtn.textContent = state.showAllProjects
-          ? t.collapseProjects
-          : t.expandAllProjects.replace("{n}", String(items.length));
-      } else {
-        expandWrap.style.display = "none";
-      }
-    }
   }
 
   function openModal(id) {

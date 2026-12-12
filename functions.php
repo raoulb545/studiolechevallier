@@ -29,6 +29,15 @@ function slc_is_articles_route() {
 }
 
 /**
+ * Check if current request targets the dedicated full Portfolio page (/portafolio/).
+ */
+function slc_is_portfolio_route() {
+    $req = isset($_SERVER['REQUEST_URI']) ? wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+    $path = trim((string) $req, '/');
+    return in_array($path, ['portafolio', 'portfolio', 'portafolio.html', 'proyectos'], true);
+}
+
+/**
  * Check if current request targets a clean individual project route (/proyecto/<id>/).
  */
 function slc_is_project_route() {
@@ -39,10 +48,10 @@ function slc_is_project_route() {
 
 /**
  * Prevent WordPress from returning HTTP 404 or canonical-redirecting our virtual
- * /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes.
+ * /portafolio/, /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes.
  */
 add_filter('pre_handle_404', function ($preempt, $wp_query) {
-    if (!is_admin() && (slc_is_articles_route() || slc_is_project_route())) {
+    if (!is_admin() && (slc_is_articles_route() || slc_is_portfolio_route() || slc_is_project_route())) {
         $wp_query->is_404 = false;
         return true;
     }
@@ -50,21 +59,21 @@ add_filter('pre_handle_404', function ($preempt, $wp_query) {
 }, 10, 2);
 
 add_filter('redirect_canonical', function ($redirect_url) {
-    if (!is_admin() && (slc_is_articles_route() || slc_is_project_route())) {
+    if (!is_admin() && (slc_is_articles_route() || slc_is_portfolio_route() || slc_is_project_route())) {
         return false;
     }
     return $redirect_url;
 }, PHP_INT_MAX);
 
 /**
- * Serve virtual /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes early on init
+ * Serve virtual /portafolio/, /articulos/, /articulos/<slug>/ and /proyecto/<id>/ routes early on init
  * so legacy 404/SEO redirect plugins cannot 301-redirect them back to the homepage.
  */
 add_action('init', function () {
     if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
         return;
     }
-    if (slc_is_articles_route() || slc_is_project_route()) {
+    if (slc_is_articles_route() || slc_is_portfolio_route() || slc_is_project_route()) {
         $slc_index = get_template_directory() . '/index.php';
         if (file_exists($slc_index)) {
             status_header(200);
@@ -98,6 +107,12 @@ add_action('init', function () {
         echo "    <lastmod>{$home_mod}</lastmod>\n";
         echo "    <changefreq>weekly</changefreq>\n";
         echo "    <priority>1.0</priority>\n";
+        echo "  </url>\n";
+        echo "  <url>\n";
+        echo "    <loc>https://studiolechevallier.com/portafolio/</loc>\n";
+        echo "    <lastmod>{$home_mod}</lastmod>\n";
+        echo "    <changefreq>weekly</changefreq>\n";
+        echo "    <priority>0.9</priority>\n";
         echo "  </url>\n";
         echo "  <url>\n";
         echo "    <loc>https://studiolechevallier.com/articulos/</loc>\n";

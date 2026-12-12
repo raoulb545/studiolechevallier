@@ -134,7 +134,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#portafolio" data-i18n="navWork">Portafolio</a>
+        <a href="portafolio.html" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
@@ -162,7 +162,7 @@
 
     <div id="mobile-drawer" class="mobile-drawer">
       <nav>
-        <a href="#portafolio" data-i18n="navWork">Portafolio</a>
+        <a href="portafolio.html" data-i18n="navWork">Portafolio</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
@@ -195,7 +195,7 @@
                 <span class="reel-play-icon" aria-hidden="true">▶</span>
                 <span data-i18n="heroBtnReel">Ver Showreel</span>
               </button>
-              <a href="#portafolio" class="btn btn-secondary" data-i18n="heroBtnWork">Ver proyectos</a>
+              <a href="portafolio.html" class="btn btn-secondary" data-i18n="heroBtnWork">Ver portafolio →</a>
               <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCv">CV interactivo ↓</button>
             </div>
 
@@ -275,29 +275,21 @@
       </div>
     </section>
 
-    <!-- Portfolio: Visual-First Cinema Gallery Grid -->
+    <!-- Portfolio: Clean 4-Tile Teaser Linking to Dedicated /portafolio/ Page -->
     <section id="portafolio" class="section">
       <div class="container">
         <div class="portfolio-head-bar">
           <div>
             <p class="section-eyebrow" data-i18n="workEyebrow">PORTAFOLIO</p>
-            <h2 class="section-title" data-i18n="workTitle">Obras seleccionadas</h2>
+            <h2 class="section-title" data-i18n="workTitle">Obras destacadas</h2>
           </div>
-          <div class="search-box portfolio-search-compact">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="portfolio-search" type="search" class="search-input" placeholder="Buscar obra o herramienta (Maya, Web, Bruna...)" />
-          </div>
+          <a href="portafolio.html" class="btn btn-primary btn-sm" data-i18n="workAllBtn">Ver portafolio completo (23) →</a>
         </div>
-
-        <div id="portfolio-filters" class="portfolio-filter-bar" role="tablist" aria-label="Filtrar portafolio"></div>
 
         <div id="portfolio-gallery" class="portfolio-bento-grid" aria-live="polite"></div>
 
-        <div id="portfolio-expand-wrap" class="portfolio-expand-wrap" style="display: none;">
-          <button type="button" id="portfolio-expand-btn" class="btn btn-secondary"></button>
+        <div class="portfolio-expand-wrap">
+          <a href="portafolio.html" class="btn btn-secondary" data-i18n="workExploreAll">Explorar los 23 proyectos en Portafolio →</a>
         </div>
       </div>
     </section>
