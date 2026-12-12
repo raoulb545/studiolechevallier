@@ -7,7 +7,7 @@ window.STUDIO_PROJECTS = [
     id: "centinel-ball-robot",
     title: "Centinel Ball Robot",
     category: "rig",
-    source: "ArtStation · 3 Video Clips",
+    source: "3 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/P6ALl3",
     image: "assets/artstation/centinel-ball-robot.webp",
     mediaGallery: [
@@ -42,7 +42,7 @@ window.STUDIO_PROJECTS = [
     id: "robomichael",
     title: "RoboMichael",
     category: "rig",
-    source: "ArtStation · 4 Video Clips",
+    source: "4 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/eRExVG",
     image: "assets/artstation/robomichael.webp",
     mediaGallery: [
@@ -77,7 +77,7 @@ window.STUDIO_PROJECTS = [
     id: "metal-sonic",
     title: "Metal Sonic",
     category: "rig",
-    source: "ArtStation · 2 Video Clips",
+    source: "2 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/GvblJB",
     image: "assets/artstation/metal-sonic.webp",
     mediaGallery: [
@@ -110,7 +110,7 @@ window.STUDIO_PROJECTS = [
     id: "ori-rig",
     title: "Ori_Rig",
     category: "rig",
-    source: "ArtStation · 5 Video Clips",
+    source: "5 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/x3lqZr",
     image: "assets/artstation/ori-rig.webp",
     mediaGallery: [
@@ -146,7 +146,7 @@ window.STUDIO_PROJECTS = [
     id: "tanana",
     title: "Tanana",
     category: "rig",
-    source: "ArtStation · 5 Video Clips",
+    source: "5 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/nJaWDK",
     image: "assets/artstation/tanana.webp",
     mediaGallery: [
@@ -182,7 +182,7 @@ window.STUDIO_PROJECTS = [
     id: "lizard",
     title: "Lizard",
     category: "rig",
-    source: "ArtStation · 3 Video Clips",
+    source: "3 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/lG3P9V",
     image: "assets/artstation/lizard.jpg",
     mediaGallery: [
@@ -213,7 +213,7 @@ window.STUDIO_PROJECTS = [
     id: "museum-robbery",
     title: "Museum robery gone wrong",
     category: "rig",
-    source: "ArtStation · 4 Video Clips",
+    source: "4 Video Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/BkBWR4",
     image: "assets/artstation/museum-robbery.webp",
     mediaGallery: [
@@ -250,7 +250,7 @@ window.STUDIO_PROJECTS = [
     id: "pita-y-los-girasoles",
     title: "Pita Y los Girasoles",
     category: "2d",
-    source: "ArtStation · 4 Láminas + 2 Videos",
+    source: "4 Láminas + 2 Videos",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/L4AV4v",
     image: "assets/artstation/pita-1.webp",
     mediaGallery: [
@@ -286,7 +286,7 @@ window.STUDIO_PROJECTS = [
     id: "lenchos-rescue",
     title: "Lencho's Rescue",
     category: "2d",
-    source: "ArtStation · 6 Ilustraciones",
+    source: "6 Ilustraciones",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/4NDx1k",
     image: "assets/artstation/lencho-1.webp",
     gallery: [
@@ -322,7 +322,7 @@ window.STUDIO_PROJECTS = [
     id: "museums-anahuacali-tamayo",
     title: "The History of the Museums Anahuacali and Tamayo",
     category: "2d",
-    source: "ArtStation · 7 Videos & Clips",
+    source: "7 Videos & Clips",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/XJAXrY",
     image: "assets/artstation/museums-anahuacali-tamayo.jpg",
     mediaGallery: [
@@ -361,7 +361,7 @@ window.STUDIO_PROJECTS = [
     id: "jedis-tlant-show",
     title: "Jedi's Tlant Show",
     category: "2d",
-    source: "ArtStation · Video Clip",
+    source: "Video Clip",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/nJAe4O",
     image: "assets/artstation/jedis-tlant-show.webp",
     mediaGallery: [
@@ -393,7 +393,7 @@ window.STUDIO_PROJECTS = [
     id: "videomapping-abstract-art",
     title: "Videomaping Abstract Art",
     category: "other",
-    source: "ArtStation · 2 Videos YouTube",
+    source: "2 Videos YouTube",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/98Yoaa",
     image: "assets/artstation/videomapping.jpg",
     mediaGallery: [
@@ -426,7 +426,7 @@ window.STUDIO_PROJECTS = [
     id: "venitos-taqueria-game",
     title: "Venito's Taqueria The Game",
     category: "other",
-    source: "ArtStation · Jugable en Itch.io",
+    source: "Jugable en Itch.io",
     artstationUrl: "https://raoullechevallier.artstation.com/projects/kNYdQy",
     image: "assets/artstation/venitos-taqueria.webp",
     mediaGallery: [

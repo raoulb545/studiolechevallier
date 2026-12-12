@@ -99,7 +99,7 @@
   })();
 
   const state = {
-    lang: savedLang === "en" ? "en" : "es",
+    lang: "es",
     origin: "all",
     year: "all",
     sort: "recent",

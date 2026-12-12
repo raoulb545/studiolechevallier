@@ -34,6 +34,7 @@ $data_ver     = file_exists($theme_dir . '/projects-data.js') ? filemtime($theme
 $articles_ver = file_exists($theme_dir . '/articles-data.js') ? filemtime($theme_dir . '/articles-data.js') : '1';
 $art_js_ver   = file_exists($theme_dir . '/articulos.js') ? filemtime($theme_dir . '/articulos.js') : '1';
 $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/app.js') : '1';
+$tr_ver       = file_exists($theme_dir . '/translate-widget.js') ? filemtime($theme_dir . '/translate-widget.js') : '1';
 $cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
 
 $slc_config = wp_json_encode([
@@ -58,8 +59,9 @@ $replacements = [
     'href="index.html"'       => 'href="' . esc_url($home_url) . '"',
     '<script src="projects-data.js"></script>' => '<script src="' . esc_url($theme_uri . 'projects-data.js?v=' . $data_ver) . '"></script>',
     '<script src="articles-data.js"></script>' => '<script src="' . esc_url($theme_uri . 'articles-data.js?v=' . $articles_ver) . '"></script>',
-    '<script src="articulos.js"></script>'     => '<script src="' . esc_url($theme_uri . 'articulos.js?v=' . $art_js_ver) . '"></script>',
-    '<script src="app.js"></script>'           => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
+    '<script src="articulos.js"></script>'        => '<script src="' . esc_url($theme_uri . 'articulos.js?v=' . $art_js_ver) . '"></script>',
+    '<script src="app.js"></script>'              => '<script src="' . esc_url($theme_uri . 'app.js?v=' . $app_ver) . '"></script>',
+    '<script src="translate-widget.js"></script>' => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
 ];
 
 $html = str_replace(array_keys($replacements), array_values($replacements), $html);

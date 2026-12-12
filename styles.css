@@ -3359,11 +3359,259 @@ textarea {
   }
 }
 
+/* Animated Luminous Border System */
+@property --slc-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes slcBorderSpin {
+  to {
+    --slc-border-angle: 360deg;
+  }
+}
+
+.luminous-border {
+  position: relative;
+  border-color: transparent !important;
+  isolation: isolate;
+}
+
+.luminous-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--slc-border-angle, 0deg),
+    rgba(224, 90, 43, 0.14) 0deg,
+    rgba(224, 90, 43, 0.85) 55deg,
+    rgba(255, 196, 145, 0.92) 95deg,
+    rgba(99, 212, 232, 0.55) 140deg,
+    rgba(244, 241, 234, 0.08) 210deg,
+    rgba(224, 90, 43, 0.14) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+  animation: slcBorderSpin 7s linear infinite;
+}
+
+.luminous-border::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--slc-border-angle, 0deg),
+    transparent 0deg,
+    rgba(224, 90, 43, 0.22) 70deg,
+    rgba(99, 212, 232, 0.14) 135deg,
+    transparent 210deg
+  );
+  filter: blur(14px);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: -1;
+  animation: slcBorderSpin 7s linear infinite;
+}
+
+.studio-banner-frame {
+  position: relative;
+}
+
+.studio-banner-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--slc-border-angle, 0deg),
+    rgba(244, 241, 234, 0.08) 0deg,
+    rgba(224, 90, 43, 0.55) 80deg,
+    rgba(99, 212, 232, 0.35) 150deg,
+    rgba(244, 241, 234, 0.08) 240deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: slcBorderSpin 11s linear infinite;
+}
+
+/* Floating All-Languages Translator Widget */
+.slc-gt-hidden-mount,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.slc-translate-wrap {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.slc-translate-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 42px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 90, 43, 0.48);
+  background: rgba(18, 18, 22, 0.9);
+  color: var(--text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 16px rgba(224, 90, 43, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.slc-translate-fab svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.slc-translate-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(24, 24, 29, 0.96);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(224, 90, 43, 0.34);
+}
+
+.slc-translate-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: min(286px, calc(100vw - 2rem));
+  padding: 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(18, 18, 22, 0.96);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68);
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.slc-translate-popover.open {
+  display: flex;
+}
+
+.slc-tr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.slc-tr-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.slc-tr-reset {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+}
+
+.slc-tr-reset:hover {
+  text-decoration: underline;
+}
+
+.slc-tr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.slc-tr-item {
+  padding: 0.44rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.slc-tr-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+
+.slc-tr-item.active {
+  background: var(--accent-soft);
+  border-color: rgba(224, 90, 43, 0.55);
+  color: #ffb195;
+  font-weight: 600;
+}
+
+.slc-tr-select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luminous-border::before,
+  .luminous-border::after,
+  .studio-banner-frame::after {
+    animation: none;
+  }
+}
+
 /* Floating Back-to-Top Button */
 .back-to-top {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  bottom: max(4.55rem, calc(env(safe-area-inset-bottom) + 3.6rem));
   z-index: 45;
   width: 44px;
   height: 44px;

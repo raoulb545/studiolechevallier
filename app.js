@@ -11,7 +11,7 @@
       navCv: "CV",
       navCta: "Contactar",
 
-      heroEyebrow: "RAOUL LE CHEVALLIER · PUEBLA, MÉXICO · DISPONIBLE REMOTO",
+      heroEyebrow: "RAOUL LE CHEVALLIER · MÉXICO · DISPONIBLE REMOTO",
       heroTitle: "Rigging 3D, Animación y Dirección Visual que dan vida a tus ideas.",
       heroDesc: "Soy Raoul Bernard Le Chevallier Jiménez, artista digital, rigger y creador visual. Combino precisión técnica en Maya y animación 2D/3D con experiencia real en marketing digital para estudios, videojuegos y marcas.",
       heroBtnWork: "Explorar portafolio",
@@ -27,7 +27,7 @@
       metricProjectsLabel: "Proyectos reales (3D, Web & Marca)",
       metricDisciplinesLabel: "Categorías especializadas",
       metricAvailLabel: "Freelance, contrato y empleo",
-      heroKicker: "PROYECTO REAL · ARTSTATION",
+      heroKicker: "RIGGING 3D · EN VIVO",
       heroCaptionBtn: "Ver ficha",
 
       workEyebrow: "PORTAFOLIO INTERACTIVO",
@@ -88,7 +88,7 @@
       exp2Place: "Save Democracy AL · México",
       exp2Tag: "2023 – Actualidad",
       exp3Role: "Rigging & Technical Artist Independiente",
-      exp3Place: "Studio Le Chevallier · Puebla, MX",
+      exp3Place: "Studio Le Chevallier · México",
       exp3Tag: "3D / 2D / Freelance",
       exp4Role: "Columnista — «Crónicas de un Universitario»",
       exp4Place: "Revista La Llave de Pandora",
@@ -138,7 +138,7 @@
       contactDesc: "Cuéntame qué necesitas producir —un rig, una animación, un logo animado, una campaña de marca o sumar talento a tu estudio— y te respondo directo a tu correo.",
       contactEmailLabel: "Correo directo",
       contactLocationLabel: "Ubicación",
-      contactLocationVal: "Puebla, México · Proyectos internacionales",
+      contactLocationVal: "México · Proyectos internacionales",
       contactProfilesLabel: "Perfiles & CV",
 
       formName: "Tu nombre",
@@ -179,7 +179,7 @@
       navCv: "Resume",
       navCta: "Contact",
 
-      heroEyebrow: "RAOUL LE CHEVALLIER · PUEBLA, MEXICO · AVAILABLE WORLDWIDE",
+      heroEyebrow: "RAOUL LE CHEVALLIER · MEXICO · AVAILABLE WORLDWIDE",
       heroTitle: "3D Rigging, Animation & Visual Direction built to move audiences.",
       heroDesc: "I'm Raoul Bernard Le Chevallier Jiménez—a Digital Artist, Rigger, and Visual Designer combining technical Maya rigging and 2D/3D animation with real-world digital marketing experience for studios, games, and brands.",
       heroBtnWork: "Explore portfolio",
@@ -195,7 +195,7 @@
       metricProjectsLabel: "Real works (3D, Web & Brand)",
       metricDisciplinesLabel: "Specialized categories",
       metricAvailLabel: "Freelance, contract & full-time",
-      heroKicker: "ORIGINAL WORK · ARTSTATION",
+      heroKicker: "3D RIGGING · LIVE",
       heroCaptionBtn: "Inspect",
 
       workEyebrow: "SELECTED PORTFOLIO",
@@ -256,7 +256,7 @@
       exp2Place: "Save Democracy AL · Mexico",
       exp2Tag: "2023 – Present",
       exp3Role: "Independent Rigging & Technical Artist",
-      exp3Place: "Studio Le Chevallier · Puebla, MX",
+      exp3Place: "Studio Le Chevallier · Mexico",
       exp3Tag: "3D / 2D / Freelance",
       exp4Role: "Columnist — “Crónicas de un Universitario”",
       exp4Place: "La Llave de Pandora Magazine",
@@ -306,7 +306,7 @@
       contactDesc: "Tell me what you want to build—a character rig, animated piece, motion logo, brand campaign, or studio collaboration—and I'll reply straight to your inbox.",
       contactEmailLabel: "Direct email",
       contactLocationLabel: "Location",
-      contactLocationVal: "Puebla, Mexico · Worldwide remote",
+      contactLocationVal: "Mexico · Worldwide remote",
       contactProfilesLabel: "Profiles & Resume",
 
       formName: "Your name",
@@ -348,12 +348,12 @@
       es: {
         title: "Rigging 3D",
         shortDesc: "Rigs mecánicos, de personajes, criaturas y faciales en Maya.",
-        drawerSub: "7 proyectos técnicos de rigging y pipeline 3D de mi portafolio en ArtStation."
+        drawerSub: "7 proyectos técnicos de rigging y pipeline 3D."
       },
       en: {
         title: "3D Rigging",
         shortDesc: "Mechanical, character, creature, and facial rigs in Maya.",
-        drawerSub: "7 technical 3D rigging and pipeline works from my ArtStation portfolio."
+        drawerSub: "7 technical 3D rigging and pipeline works."
       }
     },
     {
@@ -465,7 +465,7 @@
   })();
 
   let state = {
-    lang: savedLang === "en" ? "en" : "es",
+    lang: "es",
     activeCategory: null, // Starts clean: carousel + 6 category cards; drawer opens on click or search
     query: "",
     activeProjectId: null,
@@ -1563,10 +1563,6 @@
     if (project.liveUrl) {
       artBtn.href = project.liveUrl;
       artBtn.textContent = t.modalLiveSite;
-      artBtn.style.display = "inline-flex";
-    } else if (project.artstationUrl) {
-      artBtn.href = project.artstationUrl;
-      artBtn.textContent = t.modalArtstation;
       artBtn.style.display = "inline-flex";
     } else {
       artBtn.style.display = "none";
