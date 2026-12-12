@@ -1,58 +1,41 @@
-// Studio Le Chevallier — Interactive Curated Portfolio Experience (/portafolio/)
+// Studio Le Chevallier — 3 Cinema Universes Horizontal Rails Portfolio (/portafolio/)
 
 (function () {
-  const DISCIPLINES = [
+  const UNIVERSES = [
     {
-      id: "rig",
+      id: "universo-3d",
       num: "01",
-      label: "Rigging 3D",
-      accent: "rig",
-      heroProjectId: "centinel-ball-robot",
-      tagline: "Rigs mecánicos, bípedos, cuadrúpedos y faciales construidos para producción en Maya y Blender."
+      accent: "3d",
+      title: "3D, Rigging & Videojuegos",
+      subtitle: "Rigs mecánicos, personajes, criaturas, video mapping y desarrollo indie.",
+      categories: ["rig", "other"]
     },
     {
-      id: "web",
+      id: "universo-motion",
       num: "02",
-      label: "Diseño Web & Apps",
-      accent: "web",
-      heroProjectId: "save-democracy-web",
-      tagline: "Plataformas interactivas, experiencias de marca y sitios web publicados en producción."
-    },
-    {
-      id: "motion",
-      num: "03",
-      label: "Motion Logos",
       accent: "motion",
-      heroProjectId: "louvet-motion-logos",
-      tagline: "Logotipos animados en 3D y 2D con identidad en movimiento y reproducción inmediata."
+      title: "Animación 2D & Motion Logos",
+      subtitle: "Identidad en movimiento, cortos animados, ilustración y narrativa visual.",
+      categories: ["motion", "2d"]
     },
     {
-      id: "marketing",
-      num: "04",
-      label: "Branding & Marca",
-      accent: "marketing",
-      heroProjectId: "bruna-brand-packaging",
-      tagline: "Identidad visual, empaque editorial, manuales de marca y campañas digitales."
-    },
-    {
-      id: "2d",
-      num: "05",
-      label: "Animación 2D",
-      accent: "2d",
-      heroProjectId: "pita-y-los-girasoles",
-      tagline: "Cortos animados, narrativa cultural, ilustración y desarrollo visual."
-    },
-    {
-      id: "other",
-      num: "06",
-      label: "Mapping & Juegos",
-      accent: "other",
-      heroProjectId: "videomapping-abstract-art",
-      tagline: "Proyección arquitectónica en vivo sobre fachada y desarrollo de videojuegos indie."
+      id: "universo-web",
+      num: "03",
+      accent: "web",
+      title: "Web, Apps & Branding",
+      subtitle: "Sitios web publicados, aplicaciones interactivas, packaging y campañas de marca.",
+      categories: ["web", "marketing"]
     }
   ];
 
-  const CATEGORY_LABELS = Object.fromEntries(DISCIPLINES.map((d) => [d.id, d.label]));
+  const CATEGORY_LABELS = {
+    rig: "Rigging 3D",
+    other: "Mapping & Juegos",
+    motion: "Motion Logo",
+    "2d": "Animación 2D",
+    web: "Web & Apps",
+    marketing: "Branding"
+  };
 
   const slcConfig = window.SLC_CONFIG || {};
   const assetBase = slcConfig.assetBase || "";
@@ -72,8 +55,6 @@
   }));
 
   const state = {
-    activeDiscipline: "rig", // Starts curated & uncluttered on flagship Rigging 3D!
-    showAllArchive: false,
     query: "",
     activeProjectId: null,
     selectModalSlide: null,
@@ -98,213 +79,83 @@
     return p.mediaGallery.find((m) => m && m.type === "video" && typeof m.src === "string" && /\.mp4(\?|$)/i.test(m.src)) || null;
   }
 
-  function bindHoverVideoAndTilt(root) {
+  function bindHoverVideos(root) {
     if (!root) return;
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     root.querySelectorAll("[data-project-id]").forEach((card) => {
       const thumb = card.querySelector(".project-thumb[data-preview-video]");
-      if (thumb && !card.dataset.hoverVideoBound && !reduceMotion) {
-        card.dataset.hoverVideoBound = "1";
+      if (!thumb || card.dataset.hoverVideoBound) return;
+      card.dataset.hoverVideoBound = "1";
 
-        const stopPreview = () => {
-          thumb.classList.remove("is-playing");
-          const vid = thumb.querySelector("video.project-hover-video");
-          if (vid) { try { vid.pause(); } catch (_) {} }
-        };
+      const stopPreview = () => {
+        thumb.classList.remove("is-playing");
+        const vid = thumb.querySelector("video.project-hover-video");
+        if (vid) { try { vid.pause(); } catch (_) {} }
+      };
 
-        const startPreview = () => {
-          const src = thumb.dataset.previewVideo;
-          if (!src) return;
-          let vid = thumb.querySelector("video.project-hover-video");
-          if (!vid) {
-            vid = document.createElement("video");
-            vid.className = "project-hover-video";
-            vid.muted = true;
-            vid.defaultMuted = true;
-            vid.loop = true;
-            vid.playsInline = true;
-            vid.preload = "metadata";
-            vid.setAttribute("muted", "");
-            vid.setAttribute("playsinline", "");
-            vid.setAttribute("aria-hidden", "true");
-            if (thumb.dataset.previewPoster) vid.poster = thumb.dataset.previewPoster;
-            vid.src = src;
-            vid.addEventListener("playing", () => {
-              if (card.matches(":hover") || card.matches(":focus-within")) thumb.classList.add("is-playing");
-            });
-            thumb.appendChild(vid);
-          }
-          const playPromise = vid.play();
-          if (playPromise && typeof playPromise.then === "function") {
-            playPromise.then(() => {
-              if (card.matches(":hover") || card.matches(":focus-within")) thumb.classList.add("is-playing");
-            }).catch(() => {});
-          }
-        };
+      const startPreview = () => {
+        const src = thumb.dataset.previewVideo;
+        if (!src) return;
+        let vid = thumb.querySelector("video.project-hover-video");
+        if (!vid) {
+          vid = document.createElement("video");
+          vid.className = "project-hover-video";
+          vid.muted = true;
+          vid.defaultMuted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          vid.setAttribute("muted", "");
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("aria-hidden", "true");
+          if (thumb.dataset.previewPoster) vid.poster = thumb.dataset.previewPoster;
+          vid.src = src;
+          vid.addEventListener("playing", () => {
+            if (card.matches(":hover") || card.matches(":focus-within")) thumb.classList.add("is-playing");
+          });
+          thumb.appendChild(vid);
+        }
+        const playPromise = vid.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            if (card.matches(":hover") || card.matches(":focus-within")) thumb.classList.add("is-playing");
+          }).catch(() => {});
+        }
+      };
 
-        card.addEventListener("pointerenter", (e) => {
-          if (e.pointerType === "touch") return;
-          startPreview();
-        });
-        card.addEventListener("pointerleave", stopPreview);
-        card.addEventListener("focusin", startPreview);
-        card.addEventListener("focusout", stopPreview);
-      }
-
-      // Subtle 3D perspective tilt + cursor spotlight
-      if (!card.dataset.tiltBound && !reduceMotion) {
-        card.dataset.tiltBound = "1";
-        card.addEventListener("pointermove", (e) => {
-          if (e.pointerType === "touch") return;
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width;
-          const y = (e.clientY - r.top) / r.height;
-          const rx = (0.5 - y) * 5.5;
-          const ry = (x - 0.5) * 6.5;
-          card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-          card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-          card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
-          card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
-        }, { passive: true });
-        card.addEventListener("pointerleave", () => {
-          card.style.setProperty("--rx", "0deg");
-          card.style.setProperty("--ry", "0deg");
-        });
-      }
-    });
-  }
-
-  function renderStage() {
-    const disc = DISCIPLINES.find((d) => d.id === state.activeDiscipline) || DISCIPLINES[0];
-    const discProjects = projects.filter((p) => p.category === disc.id);
-    const heroProj = projects.find((p) => p.id === disc.heroProjectId) || discProjects[0];
-    if (!heroProj) return;
-
-    document.body.setAttribute("data-accent", disc.accent);
-
-    const stage = document.getElementById("port-stage");
-    if (stage) {
-      stage.classList.remove("stage-morph");
-      void stage.offsetWidth;
-      stage.classList.add("stage-morph");
-    }
-
-    const imgEl = document.getElementById("stage-img");
-    const vidEl = document.getElementById("stage-video");
-    const liveEl = document.getElementById("stage-live-badge");
-    const previewVid = getProjectPreviewVideo(heroProj);
-
-    if (imgEl) {
-      imgEl.src = heroProj.image;
-      imgEl.alt = heroProj.title;
-    }
-
-    if (vidEl) {
-      if (previewVid && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-        vidEl.poster = previewVid.poster || heroProj.image;
-        vidEl.src = previewVid.src;
-        vidEl.style.display = "block";
-        vidEl.load();
-        vidEl.play().catch(() => { vidEl.style.display = "none"; });
-        if (liveEl) liveEl.style.display = "inline-flex";
-      } else {
-        vidEl.pause();
-        vidEl.removeAttribute("src");
-        vidEl.style.display = "none";
-        if (liveEl) liveEl.style.display = "none";
-      }
-    }
-
-    const numEl = document.getElementById("stage-num");
-    const discEl = document.getElementById("stage-discipline");
-    const titleEl = document.getElementById("stage-title");
-    const tagEl = document.getElementById("stage-tagline");
-    const toolsEl = document.getElementById("stage-tools");
-    const inspectBtn = document.getElementById("stage-inspect-btn");
-
-    if (numEl) numEl.textContent = `${disc.num} / 0${DISCIPLINES.length}`;
-    if (discEl) discEl.textContent = `${disc.label} · ${discProjects.length} ${discProjects.length === 1 ? "obra" : "obras"}`;
-    if (titleEl) titleEl.textContent = heroProj.title;
-    if (tagEl) tagEl.textContent = (heroProj.es && heroProj.es.excerpt) || disc.tagline;
-    if (toolsEl) {
-      toolsEl.innerHTML = (heroProj.tools || [])
-        .slice(0, 4)
-        .map((tool) => `<span class="port-stage-tool">${tool}</span>`)
-        .join("");
-    }
-    if (inspectBtn) {
-      inspectBtn.onclick = () => openModal(heroProj.id);
-    }
-  }
-
-  function renderDock() {
-    const dock = document.getElementById("port-discipline-dock");
-    if (!dock) return;
-
-    dock.innerHTML = DISCIPLINES.map((disc) => {
-      const discProjects = projects.filter((p) => p.category === disc.id);
-      const coverProj = projects.find((p) => p.id === disc.heroProjectId) || discProjects[0];
-      const active = !state.showAllArchive && !state.query.trim() && state.activeDiscipline === disc.id;
-      return `
-        <button type="button" class="port-dock-card ${active ? "active" : ""}" data-disc-id="${disc.id}" data-disc-accent="${disc.accent}" role="tab" aria-selected="${active}">
-          <div class="port-dock-thumb">
-            ${coverProj ? `<img src="${coverProj.image}" alt="${disc.label}" loading="lazy" />` : ""}
-            <span class="port-dock-count">${discProjects.length}</span>
-          </div>
-          <div class="port-dock-meta">
-            <span class="port-dock-num">${disc.num}</span>
-            <span class="port-dock-name">${disc.label}</span>
-          </div>
-        </button>
-      `;
-    }).join("");
-
-    dock.querySelectorAll("[data-disc-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeDiscipline = btn.dataset.discId;
-        state.showAllArchive = false;
-        state.query = "";
-        const searchEl = document.getElementById("portfolio-search");
-        if (searchEl) searchEl.value = "";
-        updateAllToggleUi();
-        renderStage();
-        renderDock();
-        renderShowcase();
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        startPreview();
       });
+      card.addEventListener("pointerleave", stopPreview);
+      card.addEventListener("focusin", startPreview);
+      card.addEventListener("focusout", stopPreview);
     });
   }
 
-  function updateAllToggleUi() {
-    const btn = document.getElementById("port-all-toggle");
-    if (!btn) return;
-    btn.classList.toggle("active", state.showAllArchive);
-    btn.setAttribute("aria-pressed", String(state.showAllArchive));
-    btn.textContent = state.showAllArchive ? "Volver a vista por disciplina" : `Ver archivo completo (${projects.length})`;
-  }
-
-  function cardHTML(p, isHeroTile) {
-    const copy = p.es || p.en || { excerpt: "", role: "" };
+  function cinemaCardHTML(p) {
+    const copy = p.es || p.en || { excerpt: "" };
     const previewVid = getProjectPreviewVideo(p);
     const videoAttrs = previewVid
       ? ` data-preview-video="${previewVid.src}" data-preview-poster="${previewVid.poster || p.image}"`
       : "";
 
     return `
-      <button type="button" class="port-card ${isHeroTile ? "port-card-hero" : ""}" data-project-id="${p.id}">
-        <div class="project-thumb port-card-media"${videoAttrs}>
+      <button type="button" class="cinema-card" data-project-id="${p.id}">
+        <div class="project-thumb cinema-card-media"${videoAttrs}>
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
           <div class="bento-scrim" aria-hidden="true"></div>
           <span class="bento-cat-pill">${CATEGORY_LABELS[p.category] || p.category}</span>
           ${previewVid ? `<span class="project-live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
-          <div class="port-card-overlay">
-            <div class="port-card-top-line">
-              <h3 class="port-card-title">${p.title}</h3>
-              <span class="port-card-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="port-card-excerpt">${copy.excerpt}</p>
-            <div class="port-card-chips">
-              ${(p.tools || []).slice(0, 3).map((tool) => `<span class="port-card-chip">${tool}</span>`).join("")}
+          <div class="cinema-card-overlay">
+            <h3 class="cinema-card-title">${p.title}</h3>
+            <p class="cinema-card-excerpt">${copy.excerpt}</p>
+            <div class="cinema-card-foot">
+              <div class="cinema-card-tools">
+                ${(p.tools || []).slice(0, 2).map((t) => `<span class="port-card-chip">${t}</span>`).join("")}
+              </div>
+              <span class="cinema-card-cta">Ver obra ↗</span>
             </div>
           </div>
         </div>
@@ -312,72 +163,75 @@
     `;
   }
 
-  function renderShowcase() {
-    const grid = document.getElementById("portfolio-gallery");
-    const eyebrowEl = document.getElementById("active-disc-eyebrow");
-    const titleEl = document.getElementById("active-disc-title");
-    const descEl = document.getElementById("active-disc-desc");
-    if (!grid) return;
+  function renderUniverses() {
+    const stack = document.getElementById("cinema-universes");
+    if (!stack) return;
 
     const q = state.query.trim().toLowerCase();
+    let totalShown = 0;
 
-    // 1. Search mode (searches across all 23 cleanly)
-    if (q) {
-      const found = projects.filter((p) => {
-        const copy = p.es || {};
-        const hay = `${p.title} ${p.source} ${(p.tools || []).join(" ")} ${copy.role || ""} ${copy.excerpt || ""}`.toLowerCase();
-        return hay.includes(q);
+    const html = UNIVERSES.map((u) => {
+      // Order projects according to u.categories order so flagship pieces appear first
+      let items = [];
+      u.categories.forEach((catId) => {
+        items = items.concat(projects.filter((p) => p.category === catId));
       });
-      if (eyebrowEl) eyebrowEl.textContent = "BÚSQUEDA GLOBAL";
-      if (titleEl) titleEl.textContent = `Resultados para "${state.query.trim()}" (${found.length})`;
-      if (descEl) descEl.textContent = "";
 
-      grid.className = "port-curated-grid";
-      grid.innerHTML = found.length
-        ? found.map((p) => cardHTML(p, false)).join("")
-        : `<div class="empty-state">No encontré obras con esa palabra. Prueba con Maya, Web, Bruna o Motion.</div>`;
-    }
-    // 2. Full Archive mode (cleanly grouped by discipline chapters, NOT an undifferentiated wall!)
-    else if (state.showAllArchive) {
-      if (eyebrowEl) eyebrowEl.textContent = "ARCHIVO ORGANIZADO POR CAPÍTULOS";
-      if (titleEl) titleEl.textContent = `Todas las obras (${projects.length})`;
-      if (descEl) descEl.textContent = "Cada disciplina agrupada en su propio capítulo visual.";
+      if (q) {
+        items = items.filter((p) => {
+          const copy = p.es || {};
+          const hay = `${p.title} ${p.source} ${(p.tools || []).join(" ")} ${copy.role || ""} ${copy.excerpt || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
 
-      grid.className = "port-archive-chapters";
-      grid.innerHTML = DISCIPLINES.map((disc) => {
-        const items = projects.filter((p) => p.category === disc.id);
-        return `
-          <div class="port-chapter" data-chapter-accent="${disc.accent}">
-            <div class="port-chapter-head">
-              <span class="port-chapter-num">${disc.num}</span>
-              <h3 class="port-chapter-title">${disc.label}</h3>
-              <span class="port-chapter-count">${items.length} ${items.length === 1 ? "obra" : "obras"}</span>
+      if (!items.length) return "";
+      totalShown += items.length;
+
+      return `
+        <section id="${u.id}" class="cinema-universe" data-u-accent="${u.accent}">
+          <div class="cinema-universe-head">
+            <div class="cinema-universe-titles">
+              <div class="cinema-u-kicker-row">
+                <span class="cinema-u-num">${u.num}</span>
+                <span class="cinema-u-count">${items.length} ${items.length === 1 ? "obra" : "obras"}</span>
+              </div>
+              <h2 class="cinema-u-title">${u.title}</h2>
+              <p class="cinema-u-sub">${u.subtitle}</p>
             </div>
-            <div class="port-curated-grid">
-              ${items.map((p, i) => cardHTML(p, i === 0 && items.length % 2 === 1 && items.length > 2)).join("")}
+            <div class="cinema-rail-controls">
+              <button type="button" class="carousel-arrow cinema-rail-prev" data-rail-target="rail-${u.id}" aria-label="Deslizar a la izquierda">←</button>
+              <button type="button" class="carousel-arrow cinema-rail-next" data-rail-target="rail-${u.id}" aria-label="Deslizar a la derecha">→</button>
             </div>
           </div>
-        `;
-      }).join("");
-    }
-    // 3. Default Curated Active Discipline mode (spacious, focused, 2–7 works only!)
-    else {
-      const disc = DISCIPLINES.find((d) => d.id === state.activeDiscipline) || DISCIPLINES[0];
-      const items = projects.filter((p) => p.category === disc.id);
-      if (eyebrowEl) eyebrowEl.textContent = `${disc.num} · DISCIPLINA SELECCIONADA`;
-      if (titleEl) titleEl.textContent = `${disc.label} (${items.length})`;
-      if (descEl) descEl.textContent = disc.tagline;
+          <div id="rail-${u.id}" class="cinema-rail">
+            ${items.map(cinemaCardHTML).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
 
-      grid.className = "port-curated-grid port-fade-in";
-      grid.innerHTML = items
-        .map((p, idx) => cardHTML(p, idx === 0 && items.length >= 3))
-        .join("");
+    if (!totalShown) {
+      stack.innerHTML = `<div class="empty-state">No encontré obras con "${state.query.trim()}". Prueba con Maya, Web, Motion o Bruna.</div>`;
+      return;
     }
 
-    grid.querySelectorAll("[data-project-id]").forEach((card) => {
+    stack.innerHTML = html;
+
+    stack.querySelectorAll("[data-project-id]").forEach((card) => {
       card.addEventListener("click", () => openModal(card.dataset.projectId));
     });
-    bindHoverVideoAndTilt(grid);
+
+    stack.querySelectorAll(".cinema-rail-prev, .cinema-rail-next").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rail = document.getElementById(btn.dataset.railTarget);
+        if (!rail) return;
+        const dir = btn.classList.contains("cinema-rail-next") ? 1 : -1;
+        rail.scrollBy({ left: dir * Math.max(360, rail.clientWidth * 0.76), behavior: "smooth" });
+      });
+    });
+
+    bindHoverVideos(stack);
   }
 
   function openModal(id) {
@@ -714,34 +568,9 @@
   }
 
   // Event bindings
-  document.getElementById("stage-next-disc-btn")?.addEventListener("click", () => {
-    const idx = DISCIPLINES.findIndex((d) => d.id === state.activeDiscipline);
-    const next = DISCIPLINES[(idx + 1) % DISCIPLINES.length];
-    state.activeDiscipline = next.id;
-    state.showAllArchive = false;
-    state.query = "";
-    const searchEl = document.getElementById("portfolio-search");
-    if (searchEl) searchEl.value = "";
-    updateAllToggleUi();
-    renderStage();
-    renderDock();
-    renderShowcase();
-  });
-
-  document.getElementById("port-all-toggle")?.addEventListener("click", () => {
-    state.showAllArchive = !state.showAllArchive;
-    state.query = "";
-    const searchEl = document.getElementById("portfolio-search");
-    if (searchEl) searchEl.value = "";
-    updateAllToggleUi();
-    renderDock();
-    renderShowcase();
-  });
-
   document.getElementById("portfolio-search")?.addEventListener("input", (e) => {
     state.query = e.target.value;
-    renderDock();
-    renderShowcase();
+    renderUniverses();
   });
 
   document.getElementById("modal-close-btn")?.addEventListener("click", closeModal);
@@ -827,15 +656,6 @@
     mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileDrawer.classList.remove("open")));
   }
 
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get("cat");
-    if (cat && CATEGORY_LABELS[cat]) state.activeDiscipline = cat;
-  } catch (_) {}
-
-  updateAllToggleUi();
-  renderStage();
-  renderDock();
-  renderShowcase();
+  renderUniverses();
   initVisitBadge();
 })();
