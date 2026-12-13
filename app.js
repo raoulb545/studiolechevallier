@@ -82,7 +82,7 @@
         "Campañas de redes sociales, anuncios y creatividad en Canva / Photoshop"
       ],
       s3Meta: "Proyectos o colaboraciones",
-      serviceCta: "Cotizar / Contactar →",
+      serviceCta: "Contactar →",
 
       aboutEyebrow: "PERFIL & CURRÍCULUM INTERACTIVO",
       aboutTitle: "Arte técnico con visión comercial",
