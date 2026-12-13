@@ -1,36 +1,66 @@
-// Studio Le Chevallier — 3 Cinema Universes Horizontal Rails Portfolio (/portafolio/)
+// Studio Le Chevallier — 6 Focused Cinema Chapters & Auto-Gliding Rails Portfolio (/portafolio/)
 
 (function () {
   const UNIVERSES = [
     {
-      id: "universo-3d",
+      id: "universo-rigging",
       num: "01",
       accent: "3d",
-      title: "3D, Rigging & Videojuegos",
-      subtitle: "Rigs mecánicos, personajes, criaturas, video mapping y desarrollo indie.",
-      categories: ["rig", "other"]
+      title: "Rigging 3D & Producción",
+      subtitle: "Rigs mecánicos, personajes faciales, criaturas con dinámica y cortometraje 3D en Maya.",
+      categories: ["rig"],
+      layout: "rail"
+    },
+    {
+      id: "universo-2d",
+      num: "02",
+      accent: "2d",
+      title: "Animación 2D & Narrativa Visual",
+      subtitle: "Cortos animados independientes, documentales culturales y cuentos ilustrados.",
+      categories: ["2d"],
+      layout: "rail"
     },
     {
       id: "universo-motion",
-      num: "02",
+      num: "03",
       accent: "motion",
-      title: "Animación 2D & Motion Logos",
-      subtitle: "Identidad en movimiento, cortos animados, ilustración y narrativa visual.",
-      categories: ["motion", "2d"]
+      title: "Motion Logos & Identidad en Movimiento",
+      subtitle: "Intros 3D, trazos vectoriales y logotipos animados listos para reels y campañas.",
+      categories: ["motion"],
+      layout: "rail"
+    },
+    {
+      id: "universo-interactivo",
+      num: "04",
+      accent: "interactive",
+      title: "Videojuegos & Video Mapping",
+      subtitle: "Experiencias interactivas: videojuego cooperativo en Itch.io y proyección arquitectónica en vivo.",
+      categories: ["other"],
+      layout: "spotlight"
     },
     {
       id: "universo-web",
-      num: "03",
+      num: "05",
       accent: "web",
-      title: "Web, Apps & Branding",
-      subtitle: "Sitios web publicados, aplicaciones interactivas, packaging y campañas de marca.",
-      categories: ["web", "marketing"]
+      title: "Diseño Web & Apps Interactivas",
+      subtitle: "Plataformas publicadas, mapas cívicos interactivos, apps de verificación con IA y e-commerce.",
+      categories: ["web"],
+      layout: "rail"
+    },
+    {
+      id: "universo-branding",
+      num: "06",
+      accent: "branding",
+      title: "Branding, Packaging & Campañas",
+      subtitle: "Identidad visual, empaques de lujo, reportes ejecutivos, manuales de marca y redes sociales.",
+      categories: ["marketing"],
+      layout: "rail"
     }
   ];
 
   const CATEGORY_LABELS = {
     rig: "Rigging 3D",
-    other: "Mapping & Juegos",
+    other: "Interactivo",
     motion: "Motion Logo",
     "2d": "Animación 2D",
     web: "Web & Apps",
@@ -134,20 +164,23 @@
     });
   }
 
-  function cinemaCardHTML(p) {
+  function cinemaCardHTML(p, extraClass = "") {
     const copy = p.es || p.en || { excerpt: "" };
     const previewVid = getProjectPreviewVideo(p);
     const videoAttrs = previewVid
       ? ` data-preview-video="${previewVid.src}" data-preview-poster="${previewVid.poster || p.image}"`
       : "";
+    const statusBadge = previewVid
+      ? `<span class="project-live-pill"><span class="live-dot"></span>LIVE</span>`
+      : (p.liveUrl ? `<span class="project-live-pill is-web-live"><span class="live-dot"></span>WEB EN VIVO</span>` : "");
 
     return `
-      <button type="button" class="cinema-card" data-project-id="${p.id}">
+      <button type="button" class="cinema-card ${extraClass}" data-project-id="${p.id}">
         <div class="project-thumb cinema-card-media"${videoAttrs}>
           <img src="${p.image}" alt="${p.title}" loading="lazy" />
           <div class="bento-scrim" aria-hidden="true"></div>
           <span class="bento-cat-pill">${CATEGORY_LABELS[p.category] || p.category}</span>
-          ${previewVid ? `<span class="project-live-pill"><span class="live-dot"></span>LIVE</span>` : ""}
+          ${statusBadge}
           <div class="cinema-card-overlay">
             <h3 class="cinema-card-title">${p.title}</h3>
             <p class="cinema-card-excerpt">${copy.excerpt}</p>
@@ -184,14 +217,14 @@
         railControllers.forEach((ctrl) => {
           if (ctrl.paused || ctrl.hovered || ctrl.touching) return;
           const el = ctrl.el;
-          const half = el.scrollWidth / 2;
-          if (half <= el.clientWidth * 0.5) return;
+          const unit = el.scrollWidth / ctrl.copies;
+          if (unit <= 120) return;
 
           ctrl.pos += ctrl.speed;
-          if (ctrl.speed > 0 && ctrl.pos >= half) {
-            ctrl.pos -= half;
+          if (ctrl.speed > 0 && ctrl.pos >= unit) {
+            ctrl.pos -= unit;
           } else if (ctrl.speed < 0 && ctrl.pos <= 0) {
-            ctrl.pos += half;
+            ctrl.pos += unit;
           }
           el.scrollLeft = ctrl.pos;
         });
@@ -212,7 +245,6 @@
     let totalShown = 0;
 
     const html = UNIVERSES.map((u, uIdx) => {
-      // Order projects according to u.categories order so flagship pieces appear first
       let items = [];
       u.categories.forEach((catId) => {
         items = items.concat(projects.filter((p) => p.category === catId));
@@ -229,10 +261,24 @@
       if (!items.length) return "";
       totalShown += items.length;
 
-      // Duplicate track once when browsing (no search) for a 100% seamless infinite gliding loop
-      const shouldLoop = !q && items.length >= 3;
-      const cardsHtml = items.map(cinemaCardHTML).join("");
-      const trackHtml = shouldLoop ? cardsHtml + cardsHtml : cardsHtml;
+      const isSpotlight = u.layout === "spotlight";
+      const shouldLoop = !isSpotlight && !q && items.length >= 3;
+      const copies = shouldLoop ? (items.length <= 4 ? 3 : 2) : 1;
+      const cardExtra = isSpotlight ? "cinema-spotlight-card luminous-border" : "";
+      const cardsHtml = items.map((item) => cinemaCardHTML(item, cardExtra)).join("");
+      const trackHtml = shouldLoop ? cardsHtml.repeat(copies) : cardsHtml;
+
+      const controlsHtml = isSpotlight
+        ? `<span class="cinema-spotlight-tag">✦ Destacados de gran formato</span>`
+        : `<div class="cinema-rail-controls">
+            ${shouldLoop ? `<button type="button" class="carousel-arrow cinema-rail-toggle" data-rail-toggle="rail-${u.id}" aria-pressed="false" aria-label="Pausar o reanudar carrusel" title="Pausar / Reanudar">❚❚</button>` : ""}
+            <button type="button" class="carousel-arrow cinema-rail-prev" data-rail-target="rail-${u.id}" aria-label="Deslizar a la izquierda">←</button>
+            <button type="button" class="carousel-arrow cinema-rail-next" data-rail-target="rail-${u.id}" aria-label="Deslizar a la derecha">→</button>
+          </div>`;
+
+      const bodyHtml = isSpotlight
+        ? `<div id="rail-${u.id}" class="cinema-spotlight-grid">${trackHtml}</div>`
+        : `<div id="rail-${u.id}" class="cinema-rail ${shouldLoop ? "is-auto-gliding" : ""}" data-loop="${shouldLoop ? "1" : "0"}" data-copies="${copies}" data-dir="${uIdx % 2 === 1 ? "-1" : "1"}">${trackHtml}</div>`;
 
       return `
         <section id="${u.id}" class="cinema-universe" data-u-accent="${u.accent}">
@@ -245,21 +291,15 @@
               <h2 class="cinema-u-title">${u.title}</h2>
               <p class="cinema-u-sub">${u.subtitle}</p>
             </div>
-            <div class="cinema-rail-controls">
-              ${shouldLoop ? `<button type="button" class="carousel-arrow cinema-rail-toggle" data-rail-toggle="rail-${u.id}" aria-pressed="false" aria-label="Pausar o reanudar carrusel" title="Pausar / Reanudar">❚❚</button>` : ""}
-              <button type="button" class="carousel-arrow cinema-rail-prev" data-rail-target="rail-${u.id}" aria-label="Deslizar a la izquierda">←</button>
-              <button type="button" class="carousel-arrow cinema-rail-next" data-rail-target="rail-${u.id}" aria-label="Deslizar a la derecha">→</button>
-            </div>
+            ${controlsHtml}
           </div>
-          <div id="rail-${u.id}" class="cinema-rail ${shouldLoop ? "is-auto-gliding" : ""}" data-loop="${shouldLoop ? "1" : "0"}" data-dir="${uIdx % 2 === 1 ? "-1" : "1"}">
-            ${trackHtml}
-          </div>
+          ${bodyHtml}
         </section>
       `;
     }).join("");
 
     if (!totalShown) {
-      stack.innerHTML = `<div class="empty-state">No encontré obras con "${state.query.trim()}". Prueba con Maya, Web, Motion o Bruna.</div>`;
+      stack.innerHTML = `<div class="empty-state">No encontré obras con "${state.query.trim()}". Prueba con Maya, Web, Motion, Fake Detective o Bruna.</div>`;
       return;
     }
 
@@ -272,11 +312,14 @@
     // Wire seamless auto-gliding rails
     stack.querySelectorAll('.cinema-rail[data-loop="1"]').forEach((rail, idx) => {
       const dir = Number(rail.dataset.dir) || 1;
-      const speed = dir * (idx === 0 ? 0.58 : idx === 1 ? 0.48 : 0.54);
-      const startPos = dir < 0 ? Math.max(0, rail.scrollWidth / 2 - 20) : 0;
+      const copies = Math.max(2, Number(rail.dataset.copies) || 2);
+      const speedMag = [0.58, 0.50, 0.54, 0.48, 0.52][idx % 5];
+      const speed = dir * speedMag;
+      const unit = rail.scrollWidth / copies;
+      const startPos = dir < 0 ? Math.max(0, unit - 20) : 0;
       rail.scrollLeft = startPos;
 
-      const ctrl = { el: rail, speed, pos: startPos, paused: false, hovered: false, touching: false };
+      const ctrl = { el: rail, speed, copies, pos: startPos, paused: false, hovered: false, touching: false };
       railControllers.push(ctrl);
 
       rail.addEventListener("pointerenter", (e) => {

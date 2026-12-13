@@ -35,8 +35,8 @@
 
       workEyebrow: "PORTAFOLIO",
       workTitle: "Obras destacadas",
-      workAllBtn: "Ver portafolio completo (23) →",
-      workExploreAll: "Explorar los 23 proyectos en Portafolio →",
+      workAllBtn: "Ver portafolio completo (26) →",
+      workExploreAll: "Explorar las 26 obras en Portafolio →",
       workSubtitle: "",
       allProjectsLabel: "Todos",
       expandAllProjects: "Explorar los {n} proyectos ↓",

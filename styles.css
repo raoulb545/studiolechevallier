@@ -5265,17 +5265,38 @@ body {
   transform: translateY(-2px);
 }
 
-.port-jump-pill.u-motion:hover {
+.port-jump-pill.u-2d:hover {
   border-color: #a78bfa;
   background: rgba(167, 139, 250, 0.18);
   box-shadow: 0 0 18px rgba(167, 139, 250, 0.3);
   transform: translateY(-2px);
 }
 
-.port-jump-pill.u-web:hover {
+.port-jump-pill.u-motion:hover {
   border-color: #38bdf8;
   background: rgba(56, 189, 248, 0.18);
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+  transform: translateY(-2px);
+}
+
+.port-jump-pill.u-interactive:hover {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.18);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.3);
+  transform: translateY(-2px);
+}
+
+.port-jump-pill.u-web:hover {
+  border-color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.18);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.3);
+  transform: translateY(-2px);
+}
+
+.port-jump-pill.u-branding:hover {
+  border-color: #f472b6;
+  background: rgba(244, 114, 182, 0.18);
+  box-shadow: 0 0 18px rgba(244, 114, 182, 0.3);
   transform: translateY(-2px);
 }
 
@@ -5286,7 +5307,7 @@ body {
 .cinema-universes-stack {
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
+  gap: 3.1rem;
 }
 
 .cinema-universe {
@@ -5295,14 +5316,94 @@ body {
   scroll-margin-top: 90px;
 }
 
-.cinema-universe[data-u-accent="motion"] {
+.cinema-universe[data-u-accent="2d"] {
   --u-color: #a78bfa;
   --u-glow: rgba(167, 139, 250, 0.24);
 }
 
-.cinema-universe[data-u-accent="web"] {
+.cinema-universe[data-u-accent="motion"] {
   --u-color: #38bdf8;
   --u-glow: rgba(56, 189, 248, 0.24);
+}
+
+.cinema-universe[data-u-accent="interactive"] {
+  --u-color: #f59e0b;
+  --u-glow: rgba(245, 158, 11, 0.26);
+}
+
+.cinema-universe[data-u-accent="web"] {
+  --u-color: #2dd4bf;
+  --u-glow: rgba(45, 212, 191, 0.24);
+}
+
+.cinema-universe[data-u-accent="branding"] {
+  --u-color: #f472b6;
+  --u-glow: rgba(244, 114, 182, 0.24);
+}
+
+/* Spotlight Dual Showcase (Chapter 04: Games & Video Mapping) */
+.cinema-spotlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--u-color) 42%, transparent);
+  background: color-mix(in srgb, var(--u-color) 12%, rgba(14, 14, 18, 0.72));
+  color: var(--u-color);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cinema-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  padding: 1.15rem 0 0.65rem;
+}
+
+.cinema-spotlight-card {
+  flex: none !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.cinema-spotlight-card .cinema-card-media {
+  aspect-ratio: 16 / 9;
+  min-height: 290px;
+}
+
+.cinema-spotlight-card .cinema-card-title {
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+}
+
+.cinema-spotlight-card .cinema-card-excerpt {
+  -webkit-line-clamp: 3;
+  max-width: 52ch;
+}
+
+.project-live-pill.is-web-live {
+  background: rgba(15, 32, 34, 0.82);
+  border-color: rgba(45, 212, 191, 0.5);
+  color: #5eead4;
+}
+
+.project-live-pill.is-web-live .live-dot {
+  background: #2dd4bf;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
+}
+
+@media (max-width: 760px) {
+  .cinema-spotlight-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .cinema-spotlight-card .cinema-card-media {
+    min-height: 230px;
+  }
 }
 
 .cinema-universe-head {

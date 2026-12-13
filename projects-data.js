@@ -495,21 +495,16 @@ window.STUDIO_PROJECTS = [
   },
   {
     id: "louvet-positioning-campaign",
-    title: "Louvet & Partners — Campaña & Brand Consulting",
+    title: "Louvet & Partners — Campaña Editorial de Posicionamiento",
     category: "marketing",
-    source: "Louvet & Partners · 9 Piezas",
+    source: "Louvet & Partners · 4 Piezas",
     artstationUrl: "",
     image: "assets/louvet/louvet-1.webp",
     mediaGallery: [
       { type: "image", src: "assets/louvet/louvet-1.webp", label: "Positioning 1" },
       { type: "image", src: "assets/louvet/louvet-2.webp", label: "Positioning 2" },
       { type: "image", src: "assets/louvet/louvet-3.webp", label: "Positioning 3" },
-      { type: "image", src: "assets/louvet/louvet-4.webp", label: "Positioning 4" },
-      { type: "image", src: "assets/louvet/louvet-5.jpg", label: "Report Cover" },
-      { type: "image", src: "assets/louvet/louvet-6.jpg", label: "KPIs Overview" },
-      { type: "image", src: "assets/louvet/louvet-7.jpg", label: "Insights" },
-      { type: "image", src: "assets/louvet/louvet-8.jpg", label: "Optimización" },
-      { type: "image", src: "assets/louvet/louvet-9.jpg", label: "Cierre" }
+      { type: "image", src: "assets/louvet/louvet-4.webp", label: "Positioning 4" }
     ],
     videos: [],
     tools: ["Canva", "Social Media", "Dirección de Arte"],
@@ -527,6 +522,39 @@ window.STUDIO_PROJECTS = [
       description: [
         "Multi-format social media campaign created for LinkedIn and Instagram to communicate the brand consulting positioning of Louvet & Partners.",
         "Pairs European street photography with bold typographic statements (“It's not just presence. It's positioning.”, “Visibility gets attention. Strategy earns trust.”, “Luxury is not a price. It's a perception.”)."
+      ]
+    }
+  },
+  {
+    id: "louvet-kpi-report",
+    title: "Louvet & Partners — Reporte Ejecutivo & KPIs",
+    category: "marketing",
+    source: "Louvet & Partners · 5 Láminas",
+    artstationUrl: "",
+    image: "assets/louvet/louvet-5.jpg",
+    mediaGallery: [
+      { type: "image", src: "assets/louvet/louvet-5.jpg", label: "Portada" },
+      { type: "image", src: "assets/louvet/louvet-6.jpg", label: "KPIs Overview" },
+      { type: "image", src: "assets/louvet/louvet-7.jpg", label: "Insights" },
+      { type: "image", src: "assets/louvet/louvet-8.jpg", label: "Optimización" },
+      { type: "image", src: "assets/louvet/louvet-9.jpg", label: "Cierre" }
+    ],
+    videos: [],
+    tools: ["Editorial Design", "Data Storytelling", "Canva"],
+    es: {
+      role: "Diseño Editorial & Reportes de Agencia (Louvet & Partners)",
+      excerpt: "Sistema visual de reportes ejecutivos, tableros de KPIs, hallazgos estratégicos y plan de optimización para clientes.",
+      description: [
+        "Diseño editorial de presentaciones ejecutivas y reportes de rendimiento creados para comunicar métricas clave, insights de campaña y oportunidades de optimización a clientes de Louvet & Partners.",
+        "Traduce datos de rendimiento digital en láminas claras, sobrias y alineadas al estándar visual de consultoría de marca."
+      ]
+    },
+    en: {
+      role: "Editorial & Agency Reporting Design (Louvet & Partners)",
+      excerpt: "Executive reporting deck system presenting KPIs, strategic insights, and campaign optimization roadmaps for clients.",
+      description: [
+        "Editorial presentation system built to communicate digital performance KPIs, audience insights, and optimization plans to Louvet & Partners clients.",
+        "Translates campaign analytics into crisp, high-contrast slides aligned with luxury brand consulting standards."
       ]
     }
   },
@@ -668,76 +696,130 @@ window.STUDIO_PROJECTS = [
   },
   {
     id: "lr-brand-explorations",
-    title: "LR* & Logos Potenciales — Identidad y Animación",
+    title: "LR* — Monograma & Animación Vectorial",
     category: "motion",
-    source: "Branding + 2 Videos",
+    source: "Motion Logo · Video + 2 Láminas",
     artstationUrl: "",
     image: "assets/louvet/lr-logo-terracotta.webp",
     mediaGallery: [
       { type: "video", src: "assets/videos/lr-logo.mp4", poster: "assets/louvet/lr-logo-black.webp", label: "Animación LR*" },
-      { type: "video", src: "assets/videos/logos-potenciales.mp4", poster: "assets/louvet/lr-sunrise.webp", label: "Reel Logos" },
       { type: "image", src: "assets/louvet/lr-logo-terracotta.webp", label: "LR* Terracota" },
-      { type: "image", src: "assets/louvet/lr-logo-black.webp", label: "LR* Negro" },
-      { type: "image", src: "assets/louvet/lr-sunrise.webp", label: "Emblema Sol" }
+      { type: "image", src: "assets/louvet/lr-logo-black.webp", label: "LR* Negro" }
     ],
     videos: [],
     tools: ["Logo Design", "After Effects", "Vector Identity"],
     es: {
-      role: "Diseño de Logotipos & Motion Reveal",
-      excerpt: "Exploración de monograma tipográfico LR*, emblema minimalista y animación de trazo vectorial limpio.",
+      role: "Diseño de Monograma & Motion Reveal",
+      excerpt: "Monograma tipográfico LR* en paletas terracota y negro acompañado de su animación limpia de trazo vectorial.",
       description: [
-        "Propuestas de diseño de logotipo (monograma LR* en versiones terracota y negro, más isotipo lineal de horizonte/sol) acompañadas de sus pruebas de animación de trazo vectorial.",
-        "Explora las 2 animaciones y las 3 láminas gráficas usando la tira inferior."
+        "Desarrollo del monograma editorial LR* en sus variaciones cromáticas (terracota y negro profundo) pensado para firmas visuales minimalistas.",
+        "Incluye su revelado animado de trazo vectorial limpio en After Effects listo para cortinillas e intros de marca."
       ]
     },
     en: {
-      role: "Logo Design & Motion Reveal",
-      excerpt: "Typographic LR* monogram, minimalist line emblem, and clean vector stroke reveal animations.",
+      role: "Monogram Design & Motion Reveal",
+      excerpt: "Typographic LR* monogram in terracotta and black paired with a crisp vector draw-on motion reveal.",
       description: [
-        "Identity concepts—LR* monogram in terracotta and black alongside a minimalist sunrise emblem—paired with vector draw-on motion tests.",
-        "Switch between the 2 looping animations and 3 static marks in the strip below."
+        "Editorial LR* monogram crafted in terracotta and obsidian variations for minimalist brand signatures.",
+        "Paired with a clean After Effects vector stroke reveal ready for intros and reels."
+      ]
+    }
+  },
+  {
+    id: "logos-potenciales-motion",
+    title: "Emblema Horizonte & Reel de Logotipos",
+    category: "motion",
+    source: "Motion Logo · Reel + Emblema",
+    artstationUrl: "",
+    image: "assets/louvet/lr-sunrise.webp",
+    mediaGallery: [
+      { type: "video", src: "assets/videos/logos-potenciales.mp4", poster: "assets/louvet/lr-sunrise.webp", label: "Reel Logos" },
+      { type: "image", src: "assets/louvet/lr-sunrise.webp", label: "Emblema Sol" }
+    ],
+    videos: [],
+    tools: ["After Effects", "Motion Graphics", "Brand Marks"],
+    es: {
+      role: "Motion Branding & Exploración de Isotipo",
+      excerpt: "Isotipo lineal de horizonte/sol y reel animado de propuestas de identidad en movimiento.",
+      description: [
+        "Exploración de emblemas minimalistas basados en geometría limpia —destacando el isotipo de horizonte y sol— llevados a movimiento en un reel rápido de propuestas de marca.",
+        "Ideal para mostrar transiciones tipográficas, entradas minimalistas y ritmo visual en identidad corporativa."
+      ]
+    },
+    en: {
+      role: "Motion Branding & Mark Exploration",
+      excerpt: "Minimalist sunrise/horizon line emblem paired with an animated showcase reel of logo motion concepts.",
+      description: [
+        "Geometric brand mark exploration anchored by a minimalist sunrise emblem, brought to life in a kinetic logo-motion showcase reel.",
+        "Highlights clean vector transitions, pacing, and visual identity adaptability in motion."
       ]
     }
   },
 
-  // ======================== DISEÑO WEB, APPS & MARCA (2 + Save Democracy Brand) ========================
+  // ======================== DISEÑO WEB, APPS & MARCA (3 Web/Apps + Save Democracy Brand) ========================
   {
     id: "save-democracy-web",
-    title: "Save Democracy — Plataforma Web, Apps & Marca",
+    title: "Save Democracy — Plataforma Web & Semáforo 20 Países",
     category: "web",
     preview: true,
-    source: "Web & Apps · savedemocracyal.org",
+    source: "Plataforma Web · savedemocracyal.org",
     artstationUrl: "",
     liveUrl: "https://savedemocracyal.org",
     image: "assets/web/sd-web-1.jpg",
     mediaGallery: [
       { type: "image", src: "assets/web/sd-web-1.jpg", label: "Inicio & ECG" },
       { type: "image", src: "assets/web/sd-web-2.jpg", label: "Semáforo 20 Países" },
-      { type: "image", src: "assets/web/sd-web-3.jpg", label: "Fake Detective App" },
-      { type: "image", src: "assets/web/sd-web-4.jpg", label: "Archivo Alertas SD" },
-      { type: "image", src: "assets/web/sd-brand-2.jpg", label: "Banner Marca" },
-      { type: "image", src: "assets/web/sd-brand-1.jpg", label: "Sello Oficial" },
-      { type: "image", src: "assets/web/sd-brand-3.jpg", label: "Campaña 25N" },
-      { type: "image", src: "assets/web/sd-brand-4.jpg", label: "Alerta No. 25" }
+      { type: "image", src: "assets/web/sd-web-4.jpg", label: "Archivo Alertas SD" }
     ],
     videos: [],
-    tools: ["Web Design & Dev", "Interactive Apps", "Brand Identity", "UI/UX"],
+    tools: ["Web Design & Dev", "Interactive Maps", "UI/UX"],
     es: {
-      role: "Diseño Web, Apps Interactivas & Identidad de Marca (Save Democracy AL)",
-      excerpt: "Plataforma civic-tech («Hospital de la Democracia») para 20 países de América Latina con mapa interactivo, Fake Detective y archivo editorial.",
+      role: "Diseño & Desarrollo Web Integral (Save Democracy AL)",
+      excerpt: "Plataforma civic-tech («Hospital de la Democracia») para 20 países de América Latina con tablero ECG, mapa interactivo y hemeroteca digital.",
       description: [
-        "Diseño y desarrollo integral del sitio web savedemocracyal.org y la identidad visual de Save Democracy AL, ONG apartidista enfocada en monitorear y fortalecer la democracia en 20 países de América Latina y el Caribe.",
-        "La arquitectura parte de la metáfora del «Hospital de la Democracia»: incluye el tablero de Signos Vitales, el mapa coroplético interactivo del Semáforo Democrático, el archivo digital de 25+ números de la revista Alertas SD y calendario electoral.",
-        "Además integra las aplicaciones interactivas de Fake Detective (verificador de noticias frente a 52+ medios fact-checkers y detector forense de imágenes con IA que corre directamente en el navegador analizando C2PA/EXIF), junto con el diseño de su sello oficial, banners y campañas digitales."
+        "Diseño y desarrollo integral del sitio web savedemocracyal.org para Save Democracy AL, ONG apartidista dedicada a monitorear y fortalecer la democracia en 20 países de América Latina y el Caribe.",
+        "La arquitectura parte de la metáfora del «Hospital de la Democracia»: incluye el tablero de Signos Vitales ECG, el mapa coroplético interactivo del Semáforo Democrático, calendario electoral en vivo y el archivo digital filtrable de 25+ números de la revista Alertas SD."
       ]
     },
     en: {
-      role: "Web Design, Interactive Apps & Brand Identity (Save Democracy AL)",
-      excerpt: "Civic-tech platform (“Hospital of Democracy”) monitoring 20 Latin American countries with interactive maps, Fake Detective AI tools, and editorial archive.",
+      role: "End-to-End Web Design & Development (Save Democracy AL)",
+      excerpt: "Civic-tech platform (“Hospital of Democracy”) monitoring 20 Latin American countries with ECG vitals, interactive choropleth map, and digital archive.",
       description: [
-        "End-to-end web creation and visual brand identity for Save Democracy AL (savedemocracyal.org), a non-partisan civic organization monitoring and strengthening democracy across 20 countries in Latin America and the Caribbean.",
-        "Built around a signature “Hospital of Democracy” editorial system featuring the Regional Vitals ECG dashboard, an interactive 20-country Democratic Traffic Light choropleth map, electoral calendar ticker, and filterable 25+ issue Alertas SD digital magazine archive.",
-        "Includes interactive Fake Detective web apps—a News Fact-Checker across 52+ outlets and a client-side AI Image Forensic Detector inspecting C2PA/EXIF metadata—paired with the organization's seal, banners, and social campaign graphics."
+        "End-to-end website creation for Save Democracy AL (savedemocracyal.org), a non-partisan civic organization monitoring democracy across 20 countries in Latin America and the Caribbean.",
+        "Built around the signature “Hospital of Democracy” system featuring Regional Vitals ECG dashboards, an interactive 20-country Democratic Traffic Light map, electoral calendar ticker, and a searchable 25+ issue Alertas SD digital magazine archive."
+      ]
+    }
+  },
+  {
+    id: "fake-detective-app",
+    title: "Fake Detective — Apps de Verificación & Detector Forense IA",
+    category: "web",
+    preview: true,
+    source: "Web Apps · savedemocracyal.org",
+    artstationUrl: "",
+    liveUrl: "https://savedemocracyal.org",
+    image: "assets/web/sd-web-3.jpg",
+    mediaGallery: [
+      { type: "image", src: "assets/web/sd-web-3.jpg", label: "Fake Detective App" },
+      { type: "image", src: "assets/web/sd-web-1.jpg", label: "Integración Web" },
+      { type: "image", src: "assets/web/sd-web-2.jpg", label: "Ecosistema Civic-Tech" }
+    ],
+    videos: [],
+    tools: ["Interactive Web Apps", "AI Image Forensics", "C2PA / EXIF"],
+    es: {
+      role: "Diseño UX/UI & Desarrollo de Aplicaciones Web (Save Democracy AL)",
+      excerpt: "Suite de apps interactivas en navegador: verificador de noticias contra 52+ fact-checkers y detector forense de imágenes generadas con IA (C2PA/EXIF).",
+      description: [
+        "Desarrollo y diseño de interfaz para Fake Detective, el módulo de aplicaciones interactivas de verificación ciudadana dentro de savedemocracyal.org.",
+        "Integra dos herramientas clave que corren directamente en el navegador: un verificador de noticias conectado con más de 52 medios fact-checkers de la región y un detector forense de imágenes generadas con inteligencia artificial que inspecciona metadatos C2PA y EXIF."
+      ]
+    },
+    en: {
+      role: "Web App UX/UI & Frontend Development (Save Democracy AL)",
+      excerpt: "Browser-native civic-tech web apps: real-time news fact-checker across 52+ outlets and client-side AI image forensic detector (C2PA/EXIF).",
+      description: [
+        "UX/UI design and interactive development for Fake Detective, the citizen-verification web app suite powering savedemocracyal.org.",
+        "Combines two browser-based tools: a regional news fact-checker querying 52+ verification outlets and a client-side AI image forensic analyzer inspecting C2PA and EXIF metadata."
       ]
     }
   },
