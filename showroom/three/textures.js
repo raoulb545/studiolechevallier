@@ -366,3 +366,70 @@ export function createCenterRugTexture() {
   tex.anisotropy = 8;
   return tex;
 }
+
+/**
+ * Crisp museum-grade nameplate plaque for 3D figurine pedestals and framed artworks.
+ */
+export function createNameplateTexture(code, title, accentHex = '#e05a2b') {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 112;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#0f0f14';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+  ctx.fillStyle = accentHex;
+  ctx.font = '700 24px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(code, c.width / 2, 34);
+
+  ctx.fillStyle = '#f4f1ea';
+  ctx.font = '800 32px Inter, system-ui, sans-serif';
+  ctx.fillText(title.slice(0, 22).toUpperCase(), c.width / 2, 74);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Glowing vertical neon blade sign for the boutique storefront facade.
+ */
+export function createBladeSignTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 768;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#0e0e13';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = '#e05a2b';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
+
+  ctx.fillStyle = '#5ec2e6';
+  ctx.font = '800 44px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('OPEN', 128, 86);
+
+  ctx.fillStyle = '#f4f1ea';
+  ctx.font = '900 84px Inter, system-ui, sans-serif';
+  const letters = ['A', 'T', 'E', 'L', 'I', 'E', 'R'];
+  letters.forEach((ch, idx) => {
+    ctx.fillText(ch, 128, 185 + idx * 78);
+  });
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}

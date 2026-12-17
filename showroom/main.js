@@ -4,14 +4,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=2';
-import { createShopEnvironments } from './three/studioEnv.js?v=2';
-import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=2';
-import { buildStudioShop } from './three/shopBuilder.js?v=2';
-import { buildCameraHotspots } from './three/hotspots.js?v=2';
-import { createCentinelMascot } from './three/centinel3d.js?v=2';
-import { createCameraRig } from './three/cameraRig.js?v=2';
-import { createShowroomHUD } from './ui/hud.js?v=2';
+import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=3';
+import { createShopEnvironments } from './three/studioEnv.js?v=3';
+import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=3';
+import { buildStudioShop } from './three/shopBuilder.js?v=3';
+import { buildCameraHotspots } from './three/hotspots.js?v=3';
+import { createCentinelMascot } from './three/centinel3d.js?v=3';
+import { createCameraRig } from './three/cameraRig.js?v=3';
+import { createShowroomHUD } from './ui/hud.js?v=3';
 
 const CENTINEL_QUIPS = [
   'Centinel: ¡Bienvenido al Showroom 3D de Studio Le Chevallier! 🤖',
@@ -226,7 +226,7 @@ function initShowroom() {
 
     cameraRig.update(delta);
     islandWorld.update(elapsed);
-    shopCtrl.update(elapsed);
+    shopCtrl.update(elapsed, delta);
     hotspots.update(elapsed);
     centinel.update(elapsed, delta);
     composer.render();
