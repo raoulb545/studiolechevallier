@@ -5,6 +5,7 @@
   const I18N = {
     es: {
       navWork: "Portafolio",
+      navShowroom: "✦ Showroom 3D",
       navServices: "Servicios",
       navAbout: "CV & Perfil",
       navArticles: "Artículos",
@@ -14,9 +15,14 @@
       heroEyebrow: "RAOUL LE CHEVALLIER · MÉXICO · DISPONIBLE REMOTO",
       heroTitle: "Rigging 3D, Animación & Dirección Visual.",
       heroDesc: "Artista digital y rigger técnico creando personajes vivos, motion logos, sitios web y marcas.",
+      heroBtnShowroom: "✦ Showroom 3D",
       heroBtnWork: "Ver portafolio →",
       heroBtnReel: "Ver Showreel",
       heroBtnContact: "Contactar",
+      showroomEyebrow: "EXPERIENCIA VIRTUAL 3D · EN VIVO",
+      showroomTitle: "Showroom 3D · Tienda de Figuras & Cómics",
+      showroomSubtitle: "Recorre mis proyectos publicados y arte original de Canva exhibidos como figuras de colección, cómics, pósters y gabinete arcade.",
+      showroomFullscreenBtn: "Abrir en pantalla completa ↗",
       trustLabel: "COLABORACIONES & FORMACIÓN",
       modalZoom: "Ampliar",
       modalOpenTab: "Abrir en pestaña ↗",
@@ -181,6 +187,7 @@
     },
     en: {
       navWork: "Portfolio",
+      navShowroom: "✦ 3D Showroom",
       navServices: "Services",
       navAbout: "Profile",
       navArticles: "Writing",
@@ -188,6 +195,11 @@
       navCta: "Contact",
 
       heroEyebrow: "RAOUL LE CHEVALLIER · MEXICO · AVAILABLE WORLDWIDE",
+      heroBtnShowroom: "✦ 3D Showroom",
+      showroomEyebrow: "LIVE INTERACTIVE 3D SPACE",
+      showroomTitle: "3D Showroom · Designer Toy & Comic Shop",
+      showroomSubtitle: "Explore my published portfolio and original Canva artworks showcased as boxed collectible figures, indie comics, posters, and a retro arcade cabinet.",
+      showroomFullscreenBtn: "Open full screen ↗",
       heroTitle: "3D Rigging, Animation & Visual Direction built to move audiences.",
       heroDesc: "I'm Raoul Bernard Le Chevallier Jiménez—a Digital Artist, Rigger, and Visual Designer combining technical Maya rigging and 2D/3D animation with real-world digital marketing experience for studios, games, and brands.",
       heroBtnWork: "Explore portfolio",

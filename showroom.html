@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showroom 3D — Tienda de Figuras &amp; Cómics | Studio Le Chevallier</title>
+  <meta name="description" content="Explora el Showroom 3D interactivo de Raoul Le Chevallier: estanterías de figuras 3D de Rigging, cómics, ilustraciones originales de Canva, gabinete arcade y vitrina de marcas en vivo." />
+  <meta name="author" content="Raoul Bernard Le Chevallier Jiménez" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://studiolechevallier.com/showroom/" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Studio Le Chevallier" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:url" content="https://studiolechevallier.com/showroom/" />
+  <meta property="og:title" content="Showroom 3D Interactivo — Studio Le Chevallier" />
+  <meta property="og:description" content="Recorre en 3D la tienda de figuras, cómics y galería Canva de Raoul Le Chevallier: todo el arte exhibido es 100% original." />
+  <meta property="og:image" content="assets/og/banner-showcase.jpg" />
+  <meta property="og:image:secure_url" content="assets/og/banner-showcase.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Showroom 3D Interactivo — Studio Le Chevallier" />
+  <meta name="twitter:description" content="Tienda virtual 3D de figuras, cómics, arcade y arte original de Canva por Raoul Le Chevallier." />
+  <meta name="twitter:image" content="assets/og/banner-showcase.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="showroom/showroom.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="showroom-loader" class="showroom-loader">
+    <div class="loader-emblem">LC</div>
+    <div class="loader-title">Studio Le Chevallier</div>
+    <div class="loader-sub">Cargando Showroom 3D · Toy &amp; Comic Shop</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="canvas-container" aria-label="Espacio virtual 3D interactivo de Studio Le Chevallier"></div>
+  <div id="hud-root"></div>
+
+  <script src="projects-data.js"></script>
+  <script type="module" src="showroom/main.js"></script>
+</body>
+</html>

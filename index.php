@@ -14,9 +14,10 @@ $home_url    = trailingslashit(home_url('/'));
 $req_path    = isset($_SERVER['REQUEST_URI']) ? trim((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') : '';
 $is_articles  = function_exists('slc_is_articles_route') && slc_is_articles_route();
 $is_portfolio = function_exists('slc_is_portfolio_route') && slc_is_portfolio_route();
+$is_showroom  = function_exists('slc_is_showroom_route') && slc_is_showroom_route();
 $is_project   = function_exists('slc_is_project_route') && slc_is_project_route();
 
-$html_file = $theme_dir . ($is_articles ? '/articulos.html' : ($is_portfolio ? '/portafolio.html' : '/index.html'));
+$html_file = $theme_dir . ($is_showroom ? '/showroom.html' : ($is_articles ? '/articulos.html' : ($is_portfolio ? '/portafolio.html' : '/index.html')));
 
 if (!file_exists($html_file)) {
     status_header(500);
@@ -24,7 +25,7 @@ if (!file_exists($html_file)) {
     exit;
 }
 
-if ($is_articles || $is_portfolio || $is_project) {
+if ($is_articles || $is_portfolio || $is_showroom || $is_project) {
     status_header(200);
 }
 
@@ -39,13 +40,18 @@ $app_ver      = file_exists($theme_dir . '/app.js') ? filemtime($theme_dir . '/a
 $tr_ver       = file_exists($theme_dir . '/translate-widget.js') ? filemtime($theme_dir . '/translate-widget.js') : '1';
 $cam_ver      = file_exists($theme_dir . '/centinel-cameos.js') ? filemtime($theme_dir . '/centinel-cameos.js') : '1';
 $atm_ver      = file_exists($theme_dir . '/studio-atmosphere.js') ? filemtime($theme_dir . '/studio-atmosphere.js') : '1';
+$sr_css_ver   = file_exists($theme_dir . '/showroom/showroom.css') ? filemtime($theme_dir . '/showroom/showroom.css') : '1';
+$sr_js_ver    = file_exists($theme_dir . '/showroom/main.js') ? filemtime($theme_dir . '/showroom/main.js') : '1';
 $cv_ver       = file_exists($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') ? filemtime($theme_dir . '/assets/cv/Raoul-Le-Chevallier-CV.pdf') : '1';
 
 $slc_config = wp_json_encode([
-    'assetBase'  => $theme_uri,
-    'contactUrl' => esc_url_raw(rest_url('slc/v1/contact')),
-    'statsUrl'   => esc_url_raw(rest_url('slc/v1/stats')),
-    'cvUrl'      => esc_url_raw($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver),
+    'assetBase'    => $theme_uri,
+    'homeUrl'      => $home_url,
+    'portfolioUrl' => $home_url . 'portafolio/',
+    'showroomUrl'  => $home_url . 'showroom/',
+    'contactUrl'   => esc_url_raw(rest_url('slc/v1/contact')),
+    'statsUrl'     => esc_url_raw(rest_url('slc/v1/stats')),
+    'cvUrl'        => esc_url_raw($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver),
 ]);
 
 $config_script = '<script>window.SLC_CONFIG = ' . $slc_config . ';</script>' . "\n</head>";
@@ -53,6 +59,7 @@ $config_script = '<script>window.SLC_CONFIG = ' . $slc_config . ';</script>' . "
 $replacements = [
     '</head>'                 => $config_script,
     'href="styles.css"'       => 'href="' . esc_url($theme_uri . 'styles.css?v=' . $css_ver) . '"',
+    'href="showroom/showroom.css"' => 'href="' . esc_url($theme_uri . 'showroom/showroom.css?v=' . $sr_css_ver) . '"',
     'href="assets/cv/Raoul-Le-Chevallier-CV.pdf"' => 'href="' . esc_url($theme_uri . 'assets/cv/Raoul-Le-Chevallier-CV.pdf?v=' . $cv_ver) . '"',
     'href="assets/'           => 'href="' . esc_url($theme_uri . 'assets/'),
     'content="assets/'        => 'content="' . esc_url($theme_uri . 'assets/'),
@@ -60,6 +67,8 @@ $replacements = [
     'src="assets/'            => 'src="' . esc_url($theme_uri . 'assets/'),
     'href="articulos.html"'   => 'href="' . esc_url($home_url . 'articulos/') . '"',
     'href="portafolio.html"'  => 'href="' . esc_url($home_url . 'portafolio/') . '"',
+    'href="showroom.html"'    => 'href="' . esc_url($home_url . 'showroom/') . '"',
+    'src="showroom.html"'     => 'src="' . esc_url($home_url . 'showroom/') . '"',
     'href="index.html#'       => 'href="' . esc_url($home_url) . '#',
     'href="index.html"'       => 'href="' . esc_url($home_url) . '"',
     '<script src="projects-data.js"></script>'    => '<script src="' . esc_url($theme_uri . 'projects-data.js?v=' . $data_ver) . '"></script>',
@@ -70,6 +79,7 @@ $replacements = [
     '<script src="translate-widget.js"></script>'  => '<script src="' . esc_url($theme_uri . 'translate-widget.js?v=' . $tr_ver) . '"></script>',
     '<script src="centinel-cameos.js"></script>'   => '<script src="' . esc_url($theme_uri . 'centinel-cameos.js?v=' . $cam_ver) . '"></script>',
     '<script src="studio-atmosphere.js"></script>' => '<script src="' . esc_url($theme_uri . 'studio-atmosphere.js?v=' . $atm_ver) . '"></script>',
+    '<script type="module" src="showroom/main.js"></script>' => '<script type="module" src="' . esc_url($theme_uri . 'showroom/main.js?v=' . $sr_js_ver) . '"></script>',
 ];
 
 $html = str_replace(array_keys($replacements), array_values($replacements), $html);

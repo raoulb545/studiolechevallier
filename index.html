@@ -135,6 +135,7 @@
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="portafolio.html" data-i18n="navWork">Portafolio</a>
+        <a href="showroom.html" class="nav-showroom-pill" data-i18n="navShowroom">✦ Showroom 3D</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
@@ -163,6 +164,7 @@
     <div id="mobile-drawer" class="mobile-drawer">
       <nav>
         <a href="portafolio.html" data-i18n="navWork">Portafolio</a>
+        <a href="showroom.html" class="nav-showroom-pill" data-i18n="navShowroom">✦ Showroom 3D</a>
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#cv" data-open-cv data-i18n="navCv">CV &amp; Perfil</a>
         <a href="articulos.html" data-i18n="navArticles">Artículos</a>
@@ -195,6 +197,7 @@
                 <span class="reel-play-icon" aria-hidden="true">▶</span>
                 <span data-i18n="heroBtnReel">Ver Showreel</span>
               </button>
+              <a href="showroom.html" class="btn btn-secondary btn-showroom-cta" data-i18n="heroBtnShowroom">✦ Showroom 3D</a>
               <a href="portafolio.html" class="btn btn-secondary" data-i18n="heroBtnWork">Ver portafolio →</a>
               <button type="button" class="btn btn-secondary" data-open-cv data-i18n="btnCv">CV interactivo ↓</button>
             </div>
@@ -271,6 +274,32 @@
           <span class="trust-item">Tec de Monterrey</span>
           <span class="trust-item">Coco School</span>
           <span class="trust-item">INSIDE LVMH</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Virtual Showroom Portal (Live Embedded Toy & Comic Shop) -->
+    <section id="showroom-3d" class="section showroom-portal-section">
+      <div class="container">
+        <div class="portfolio-head-bar">
+          <div>
+            <p class="section-eyebrow" data-i18n="showroomEyebrow">EXPERIENCIA VIRTUAL 3D · EN VIVO</p>
+            <h2 class="section-title" data-i18n="showroomTitle">Showroom 3D · Tienda de Figuras &amp; Cómics</h2>
+            <p class="section-subtitle" data-i18n="showroomSubtitle">
+              Recorre mis proyectos publicados y arte original de Canva exhibidos como figuras de colección, cómics, pósters y gabinete arcade.
+            </p>
+          </div>
+          <a href="showroom.html" class="btn btn-primary btn-sm" data-i18n="showroomFullscreenBtn">Abrir en pantalla completa ↗</a>
+        </div>
+
+        <div class="showroom-embed-shell luminous-border">
+          <iframe
+            src="showroom.html"
+            title="Showroom 3D Interactivo — Studio Le Chevallier"
+            loading="lazy"
+            allow="fullscreen"
+            class="showroom-embed-iframe"
+          ></iframe>
         </div>
       </div>
     </section>
