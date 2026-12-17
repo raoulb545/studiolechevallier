@@ -24,10 +24,10 @@ export function createCameraRig(camera, domElement, initialStation) {
       controls.minPolarAngle = Math.PI * 0.16;
       controls.maxPolarAngle = Math.PI * 0.54;
     } else if (station.isDiorama) {
-      controls.minDistance = 5.5;
-      controls.maxDistance = 30.0;
-      controls.minPolarAngle = Math.PI * 0.14;
-      controls.maxPolarAngle = Math.PI * 0.47;
+      controls.minDistance = 6.0;
+      controls.maxDistance = 38.0;
+      controls.minPolarAngle = Math.PI * 0.12;
+      controls.maxPolarAngle = Math.PI * 0.56;
     } else {
       controls.minDistance = 1.6;
       controls.maxDistance = 16.0;

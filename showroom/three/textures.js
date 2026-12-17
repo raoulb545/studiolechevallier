@@ -217,7 +217,7 @@ export function createMarqueeTexture() {
   // Subtitle
   ctx.fillStyle = '#5ec2e6';
   ctx.font = '700 44px "JetBrains Mono", monospace';
-  ctx.fillText('3D RIGGING  ✦  DESIGNER TOYS  ✦  COMICS & CANVA GALLERY', 334, 256);
+  ctx.fillText('3D RIGGING  ✦  DESIGNER TOYS  ✦  COMICS & VISUAL ART', 334, 256);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

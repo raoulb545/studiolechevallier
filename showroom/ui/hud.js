@@ -1,4 +1,4 @@
-import { resolveAssetUrl } from '../three/textures.js';
+import { resolveAssetUrl } from '../three/textures.js?v=2';
 
 export function createShowroomHUD({
   catalog,

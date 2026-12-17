@@ -4,13 +4,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js';
-import { createShopEnvironments } from './three/studioEnv.js';
-import { buildStudioShop } from './three/shopBuilder.js';
-import { buildCameraHotspots } from './three/hotspots.js';
-import { createCentinelMascot } from './three/centinel3d.js';
-import { createCameraRig } from './three/cameraRig.js';
-import { createShowroomHUD } from './ui/hud.js';
+import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=2';
+import { createShopEnvironments } from './three/studioEnv.js?v=2';
+import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=2';
+import { buildStudioShop } from './three/shopBuilder.js?v=2';
+import { buildCameraHotspots } from './three/hotspots.js?v=2';
+import { createCentinelMascot } from './three/centinel3d.js?v=2';
+import { createCameraRig } from './three/cameraRig.js?v=2';
+import { createShowroomHUD } from './ui/hud.js?v=2';
 
 const CENTINEL_QUIPS = [
   'Centinel: ¡Bienvenido al Showroom 3D de Studio Le Chevallier! 🤖',
@@ -28,16 +29,16 @@ function initShowroom() {
   const catalog = buildUnifiedCatalog();
   const initialStation = CAMERA_STATIONS[0];
 
-  // Scene & Atmospheric Fog
+  // Scene & Atmospheric Sky Fog (subtle horizon haze, never hiding sky dome or clouds)
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0d0d11);
-  scene.fog = new THREE.FogExp2(0x0d0d11, 0.014);
+  scene.background = new THREE.Color(0x282032);
+  scene.fog = new THREE.FogExp2(0x3a2a38, 0.0052);
 
   const camera = new THREE.PerspectiveCamera(
     initialStation.fov,
     window.innerWidth / window.innerHeight,
     0.15,
-    180
+    240
   );
 
   const renderer = new THREE.WebGLRenderer({
@@ -69,7 +70,8 @@ function initShowroom() {
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
-  // Build 3D Comic & Designer Toy Shop + Hotspots + Centinel Ball Robot Mascot
+  // Build Floating Island World + 3D Comic & Designer Toy Shop + Hotspots + Centinel Mascot
+  const islandWorld = buildFloatingIslandWorld(scene);
   const shopCtrl = buildStudioShop(scene, catalog);
   const hotspots = buildCameraHotspots(shopCtrl.shop, CAMERA_STATIONS);
   hotspots.setActiveStation(initialStation.id);
@@ -108,9 +110,10 @@ function initShowroom() {
     onSelectItem: selectCatalogItem,
     onToggleNeon(neonEnabled) {
       scene.environment = neonEnabled ? envs.neon : envs.warm;
-      scene.background.setHex(neonEnabled ? 0x060710 : 0x0d0d11);
-      scene.fog.color.setHex(neonEnabled ? 0x060710 : 0x0d0d11);
-      bloomPass.strength = neonEnabled ? 0.44 : 0.26;
+      scene.background.setHex(neonEnabled ? 0x070a18 : 0x282032);
+      scene.fog.color.setHex(neonEnabled ? 0x0a1228 : 0x3a2a38);
+      bloomPass.strength = neonEnabled ? 0.42 : 0.24;
+      islandWorld.setMood(neonEnabled ? 'neon' : 'warm');
       shopCtrl.setLightingMode(neonEnabled ? 'neon' : 'warm');
     },
     onToggleAutoRotate(enabled) {
@@ -222,6 +225,7 @@ function initShowroom() {
     const elapsed = clock.getElapsedTime();
 
     cameraRig.update(delta);
+    islandWorld.update(elapsed);
     shopCtrl.update(elapsed);
     hotspots.update(elapsed);
     centinel.update(elapsed, delta);

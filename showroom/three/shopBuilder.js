@@ -9,7 +9,7 @@ import {
   createToyBoxHeaderTexture,
   createArcadeMarqueeTexture,
   createCenterRugTexture,
-} from './textures.js';
+} from './textures.js?v=2';
 
 /**
  * Builds the complete Studio Le Chevallier 3D Boutique Comic & Designer Toy Shop.
@@ -486,12 +486,12 @@ export function buildStudioShop(scene, catalogItems) {
   bellJarGroup.add(trophyOrb);
   shop.add(bellJarGroup);
 
-  // Lower shelf display crates with Studio Banner + extra collector art cards
+  // Lower shelf display crates featuring published Studio Le Chevallier portfolio art
   const lowerDisplayItems = [
     { id: 'centinel-ball-robot', z: -2.82, img: 'assets/brand/banner-showcase.webp' },
-    { id: 'canva-arte-tigre', z: -0.94, img: 'assets/showroom/canva/arte-tigre.jpg' },
-    { id: 'canva-ilustraciones-finales', z: 0.94, img: 'assets/showroom/canva/ilustraciones-finales.jpg' },
-    { id: 'canva-storyboard', z: 2.82, img: 'assets/showroom/canva/storyboard-personaje.jpg' },
+    { id: 'pita-y-los-girasoles', z: -0.94, img: 'assets/artstation/pita-4.webp' },
+    { id: 'lenchos-rescue', z: 0.94, img: 'assets/artstation/lencho-6.webp' },
+    { id: 'canva-arte-tigre', z: 2.82, img: 'assets/showroom/canva/arte-tigre-p2.jpg' },
   ];
   lowerDisplayItems.forEach((ld) => {
     const crate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.48, 1.38), oakMat);
@@ -512,7 +512,7 @@ export function buildStudioShop(scene, catalogItems) {
   // 3. ZONE 3 (BACK WALL): COMIC RACK, STORYBOOKS & CANVA GALLERY WALL
   // ---------------------------------------------------------------------------
   // Helper: Framed Gallery Poster on Back Wall
-  function buildFramedPoster(item, x, y, w, h, frameAccent = 0x18181f) {
+  function buildFramedPoster(item, x, y, w, h, frameAccent = 0x18181f, imageOverride = null) {
     if (!item) return;
     const g = new THREE.Group();
     g.position.set(x, y, -D / 2 + 0.05);
@@ -531,7 +531,7 @@ export function buildStudioShop(scene, catalogItems) {
     matBoard.position.z = 0.032;
     g.add(matBoard);
 
-    const artTex = loadArtTexture(item.image);
+    const artTex = loadArtTexture(imageOverride || item.image);
     const art = new THREE.Mesh(
       new THREE.PlaneGeometry(w - 0.04, h - 0.04),
       new THREE.MeshStandardMaterial({
@@ -562,19 +562,16 @@ export function buildStudioShop(scene, catalogItems) {
     registerInteractable(g, hit, item, new THREE.Vector3(0, 0.05, 2.5));
   }
 
-  // Upper Framed Gallery Wall (Canva Originals + 2D Art)
-  buildFramedPoster(byId.get('canva-arte-tigre'), -3.65, 2.74, 1.12, 1.12, 0xd9a85b);
-  buildFramedPoster(byId.get('canva-ilustraciones-finales'), -1.85, 2.74, 1.72, 1.0, 0x1b1b22);
-  buildFramedPoster(byId.get('pita-y-los-girasoles'), 0.05, 2.74, 1.72, 1.0, 0xe05a2b);
-  buildFramedPoster(byId.get('canva-storyboard'), 1.95, 2.74, 1.72, 1.0, 0x1b1b22);
-  buildFramedPoster(byId.get('canva-creative-pattern'), 3.7, 2.74, 1.38, 0.96, 0x5ec2e6);
+  // Upper Framed Gallery Wall — 100% Curated Portfolio Highlights + Arte Tigre Gallery Prints
+  buildFramedPoster(byId.get('lenchos-rescue'), -3.55, 2.74, 1.56, 1.0, 0x5ec2e6);
+  buildFramedPoster(byId.get('museums-anahuacali-tamayo'), -1.8, 2.74, 1.56, 1.0, 0x1b1b22);
+  buildFramedPoster(byId.get('pita-y-los-girasoles'), 0.0, 2.74, 1.78, 1.04, 0xe05a2b);
+  buildFramedPoster(byId.get('jedis-tlant-show'), 1.8, 2.74, 1.56, 1.0, 0x1b1b22);
+  buildFramedPoster(byId.get('xquia-mezcal-web'), 3.55, 2.74, 1.56, 1.0, 0xd9a85b);
 
-  // Tall Vertical Poster Frame on Left Back Wing ("El Boom de la Animación Japonesa" - Canva)
-  buildFramedPoster(byId.get('canva-boom-anime'), -4.78, 2.22, 0.72, 1.78, 0x5ec2e6);
-
-  // Tall Vertical Poster Frame on Right Back Wing (Canva Portrait / Tiger Vol. 2)
-  const rightWingItem = byId.get('canva-arte-tigre-2') || byId.get('canva-retrato-linea') || byId.get('lenchos-rescue');
-  buildFramedPoster(rightWingItem, 4.78, 2.22, 0.78, 1.12, 0xe05a2b);
+  // Flanking Signature Canva Art Prints (Arte Tigre Esmeralda & Expresionismo Cobalto)
+  buildFramedPoster(byId.get('canva-arte-tigre'), -4.82, 2.42, 0.88, 0.88, 0xd9a85b, 'assets/showroom/canva/arte-tigre.jpg');
+  buildFramedPoster(byId.get('canva-arte-tigre'), 4.82, 2.42, 0.88, 0.88, 0xe05a2b, 'assets/showroom/canva/arte-tigre-p2.jpg');
 
   // Multi-Tier Angled Wooden Comic Book & Artbook Rack along Back Wall (z = -4.18)
   const rackZ = -D / 2 + 0.62;
@@ -653,35 +650,35 @@ export function buildStudioShop(scene, catalogItems) {
     registerInteractable(g, hit, item, new THREE.Vector3(0, 0.3, 2.0));
   }
 
-  // Top Comic Rack Row (8 Featured Comics & Canva Artbooks)
+  // Top Comic Rack Row (8 Highlighted Editions from Published Portfolio + Arte Tigre & Storyboard)
   const topRackSpecs = [
-    { id: 'pita-y-los-girasoles', w: 0.78, h: 0.66 },
-    { id: 'lenchos-rescue', w: 0.78, h: 0.66 },
-    { id: 'canva-libro-perro', w: 0.78, h: 0.62 },
-    { id: 'museums-anahuacali-tamayo', w: 0.78, h: 0.66 },
-    { id: 'jedis-tlant-show', w: 0.78, h: 0.66 },
-    { id: 'canva-arte-tigre', w: 0.66, h: 0.68 },
-    { id: 'canva-arte-tigre-2', w: 0.66, h: 0.68 },
-    { id: 'canva-boceto', w: 0.78, h: 0.64 },
+    { id: 'pita-y-los-girasoles', w: 0.78, h: 0.66, cover: 'assets/artstation/pita-1.webp' },
+    { id: 'pita-y-los-girasoles', w: 0.78, h: 0.66, cover: 'assets/artstation/pita-2.webp' },
+    { id: 'lenchos-rescue', w: 0.78, h: 0.66, cover: 'assets/artstation/lencho-1.webp' },
+    { id: 'lenchos-rescue', w: 0.78, h: 0.66, cover: 'assets/artstation/lencho-3.webp' },
+    { id: 'museums-anahuacali-tamayo', w: 0.78, h: 0.66, cover: null },
+    { id: 'jedis-tlant-show', w: 0.78, h: 0.66, cover: null },
+    { id: 'canva-arte-tigre', w: 0.66, h: 0.68, cover: 'assets/showroom/canva/arte-tigre.jpg' },
+    { id: 'canva-storyboard', w: 0.78, h: 0.62, cover: null },
   ].filter((s) => byId.has(s.id));
 
   topRackSpecs.forEach((spec, idx) => {
     const count = topRackSpecs.length;
     const spacing = (rackW - 0.9) / Math.max(1, count - 1);
     const cx = -(rackW - 0.9) / 2 + idx * spacing;
-    buildComicBook(byId.get(spec.id), cx, 1.2, rackZ - 0.14, spec.w, spec.h);
+    buildComicBook(byId.get(spec.id), cx, 1.2, rackZ - 0.14, spec.w, spec.h, spec.cover);
   });
 
-  // Lower Comic Rack Row (Storybook Plates, Canva Zines & Bonus Issues)
+  // Lower Comic Rack Row (Additional Storybook Plates & Editorial Editions from studiolechevallier.com)
   const bottomRackSpecs = [
-    { id: 'pita-y-los-girasoles', cover: 'assets/artstation/pita-2.webp' },
+    { id: 'pita-y-los-girasoles', cover: 'assets/artstation/pita-3.webp' },
+    { id: 'pita-y-los-girasoles', cover: 'assets/artstation/pita-4.webp' },
     { id: 'lenchos-rescue', cover: 'assets/artstation/lencho-2.webp' },
     { id: 'lenchos-rescue', cover: 'assets/artstation/lencho-4.webp' },
-    { id: 'canva-ilustraciones-finales', cover: null },
-    { id: 'canva-storyboard', cover: null },
-    { id: 'canva-retrato-linea', cover: null },
-    { id: 'canva-logo-reciente', cover: null },
-    { id: 'canva-boom-anime', cover: null },
+    { id: 'lenchos-rescue', cover: 'assets/artstation/lencho-5.webp' },
+    { id: 'xquia-mezcal-web', cover: 'assets/web/xquia-web-2.jpg' },
+    { id: 'save-democracy-brand-campaigns', cover: 'assets/web/sd-brand-4.jpg' },
+    { id: 'bruna-brand-packaging', cover: 'assets/louvet/bruna-2.webp' },
   ].filter((s) => byId.has(s.id));
 
   bottomRackSpecs.forEach((spec, idx) => {
