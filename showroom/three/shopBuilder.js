@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {
   loadArtTexture,
+  resolveAssetUrl,
   fitDimensionsToAspect,
   createShopFloorTexture,
   createWoodTexture,
@@ -11,12 +12,12 @@ import {
   createBladeSignTexture,
   createArcadeMarqueeTexture,
   createCenterRugTexture,
-} from './textures.js?v=4';
+} from './textures.js?v=5';
 import {
   createAnimatedFigurine,
   createXquiaMiniBottle,
   createBrunaGiftBoxes,
-} from './characterModels.js?v=4';
+} from './characterModels.js?v=5';
 
 /**
  * Builds the Flagship Studio Le Chevallier 3D Neon Boutique on the Floating Island.
@@ -32,6 +33,8 @@ export function buildStudioShop(scene, catalogItems) {
   const byId = new Map(catalogItems.map((item) => [item.id, item]));
   const interactables = [];
   const itemMeshMap = new Map();
+  const displayUpdaters = new Map(); // itemId -> Array<(mediaItem) => void>
+  const activeVideos = new Map(); // key -> { videoEl, tex }
   const animatedFigurines = [];
 
   // ---------------------------------------------------------------------------
@@ -139,11 +142,82 @@ export function buildStudioShop(scene, catalogItems) {
     }
   }
 
+  function registerDisplayUpdater(itemId, updaterFn) {
+    if (!itemId || typeof updaterFn !== 'function') return;
+    if (!displayUpdaters.has(itemId)) displayUpdaters.set(itemId, []);
+    displayUpdaters.get(itemId).push(updaterFn);
+  }
+
+  /**
+   * Swaps an artwork mesh's texture live to a new image or local MP4 video slide,
+   * automatically adapting its 3D aspect ratio with zero distortion or cropping.
+   */
+  function applyMediaToFittedPlane(mesh, maxW, maxH, mediaItem, onFit, slotKey) {
+    if (!mesh || !mediaItem) return;
+
+    // Stop any previous video playing in this slot
+    if (slotKey && activeVideos.has(slotKey)) {
+      const prev = activeVideos.get(slotKey);
+      try {
+        prev.videoEl.pause();
+        prev.videoEl.src = '';
+        prev.tex.dispose();
+      } catch (_) {}
+      activeVideos.delete(slotKey);
+    }
+
+    // Live looping 3D VideoTexture for local same-origin MP4 videos (Motion Logos!)
+    const isLocalVideo =
+      mediaItem.type === 'video' &&
+      mediaItem.src &&
+      !/^https?:\/\//i.test(mediaItem.src);
+
+    if (isLocalVideo) {
+      const video = document.createElement('video');
+      video.src = resolveAssetUrl(mediaItem.src);
+      video.crossOrigin = 'anonymous';
+      video.loop = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.addEventListener('loadedmetadata', () => {
+        if (video.videoWidth > 0 && video.videoHeight > 0) {
+          const { w, h } = fitDimensionsToAspect(maxW, maxH, video.videoWidth / video.videoHeight);
+          mesh.scale.set(w, h, 1);
+          if (typeof onFit === 'function') onFit(w, h);
+        }
+      });
+      video.play().catch(() => {});
+      const vTex = new THREE.VideoTexture(video);
+      vTex.colorSpace = THREE.SRGBColorSpace;
+      mesh.material.map = vTex;
+      mesh.material.emissiveMap = vTex;
+      mesh.material.needsUpdate = true;
+      if (slotKey) activeVideos.set(slotKey, { videoEl: video, tex: vTex });
+      return;
+    }
+
+    // For images, YouTube posters, or remote video posters: load cleanly into the 3D frame!
+    const imgSrc = mediaItem.type === 'image' ? mediaItem.src : mediaItem.poster || null;
+    if (!imgSrc) return;
+
+    const tex = loadArtTexture(imgSrc, {
+      onAspect(aspect) {
+        const { w, h } = fitDimensionsToAspect(maxW, maxH, aspect);
+        mesh.scale.set(w, h, 1);
+        if (typeof onFit === 'function') onFit(w, h);
+      },
+    });
+    mesh.material.map = tex;
+    mesh.material.emissiveMap = tex;
+    mesh.material.needsUpdate = true;
+  }
+
   /**
    * Creates an artwork plane whose width & height automatically adapt to the image's
    * exact natural aspect ratio inside (maxW x maxH) so ZERO images stretch or crop.
    */
-  function createFittedArtPlane(relPath, maxW, maxH, { emissiveIntensity = 0.26, onFit = null } = {}) {
+  function createFittedArtPlane(relPath, maxW, maxH, { emissiveIntensity = 0.26, onFit = null, itemId = null, slotKey = null } = {}) {
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.6,
@@ -165,6 +239,12 @@ export function buildStudioShop(scene, catalogItems) {
     mat.emissiveMap = tex;
     mat.emissiveIntensity = emissiveIntensity;
     mat.needsUpdate = true;
+
+    if (itemId) {
+      registerDisplayUpdater(itemId, (mediaItem) => {
+        applyMediaToFittedPlane(mesh, maxW, maxH, mediaItem, onFit, slotKey || `${itemId}-plane`);
+      });
+    }
     return mesh;
   }
 
@@ -422,7 +502,11 @@ export function buildStudioShop(scene, catalogItems) {
     artBackdrop.position.set(0, 0.56, -0.45);
     g.add(artBackdrop);
 
-    const backdrop = createFittedArtPlane(item.image, 1.62, 0.92, { emissiveIntensity: 0.28 });
+    const backdrop = createFittedArtPlane(item.image, 1.62, 0.92, {
+      emissiveIntensity: 0.28,
+      itemId: item.id,
+      slotKey: `alcove-${item.id}`,
+    });
     backdrop.position.set(0, 0.56, -0.442);
     g.add(backdrop);
 
@@ -581,6 +665,8 @@ export function buildStudioShop(scene, catalogItems) {
     // Automatically hug the frame, mat board, lamp & plaque tightly to the artwork's EXACT native aspect ratio!
     const art = createFittedArtPlane(imageOverride || item.image, maxW, maxH, {
       emissiveIntensity: 0.28,
+      itemId: item.id,
+      slotKey: `frame-${item.id}`,
       onFit(fitW, fitH) {
         frame.scale.set(fitW + 0.14, fitH + 0.14, 1);
         matBoard.scale.set(fitW + 0.04, fitH + 0.04, 1);
@@ -594,7 +680,7 @@ export function buildStudioShop(scene, catalogItems) {
     g.add(art);
 
     shop.add(g);
-    registerInteractable(g, hit, item, new THREE.Vector3(0, 0.05, 2.85));
+    registerInteractable(g, hit, item, new THREE.Vector3(0.65, 0.04, 3.1));
     return g;
   }
 
@@ -730,7 +816,11 @@ export function buildStudioShop(scene, catalogItems) {
     screenBack.rotation.x = -0.14;
     arc.add(screenBack);
 
-    const screen = createFittedArtPlane(arcadeItem.image, 0.84, 0.62, { emissiveIntensity: 0.52 });
+    const screen = createFittedArtPlane(arcadeItem.image, 0.84, 0.62, {
+      emissiveIntensity: 0.52,
+      itemId: arcadeItem.id,
+      slotKey: `arcade-${arcadeItem.id}`,
+    });
     screen.position.set(0, 1.52, 0.394);
     screen.rotation.x = -0.14;
     arc.add(screen);
@@ -802,7 +892,11 @@ export function buildStudioShop(scene, catalogItems) {
     mGlowBorder.position.z = -0.02;
     mg.add(mGlowBorder);
 
-    const mScreen = createFittedArtPlane(mappingItem.image, 2.14, 1.22, { emissiveIntensity: 0.44 });
+    const mScreen = createFittedArtPlane(mappingItem.image, 2.14, 1.22, {
+      emissiveIntensity: 0.44,
+      itemId: mappingItem.id,
+      slotKey: `mapping-${mappingItem.id}`,
+    });
     mScreen.position.z = 0.056;
     mg.add(mScreen);
 
@@ -852,7 +946,11 @@ export function buildStudioShop(scene, catalogItems) {
     scrBg.position.z = 0.038;
     tv.add(scrBg);
 
-    const scr = createFittedArtPlane(item.image, 1.16, 0.74, { emissiveIntensity: 0.38 });
+    const scr = createFittedArtPlane(item.image, 1.16, 0.74, {
+      emissiveIntensity: 0.38,
+      itemId: item.id,
+      slotKey: `tv-${item.id}`,
+    });
     scr.position.z = 0.042;
     tv.add(scr);
 
@@ -917,7 +1015,11 @@ export function buildStudioShop(scene, catalogItems) {
     frame.castShadow = true;
     mon.add(frame);
 
-    const scr = createFittedArtPlane(item.image, 1.28, 0.78, { emissiveIntensity: 0.42 });
+    const scr = createFittedArtPlane(item.image, 1.28, 0.78, {
+      emissiveIntensity: 0.42,
+      itemId: item.id,
+      slotKey: `web-${item.id}`,
+    });
     scr.position.set(0, 0.48, 0.032);
     scr.rotation.x = -0.08;
     mon.add(scr);
@@ -1007,6 +1109,8 @@ export function buildStudioShop(scene, catalogItems) {
 
     const face = createFittedArtPlane(item.image, maxW, maxH, {
       emissiveIntensity: 0.28,
+      itemId: item.id,
+      slotKey: `counter-${item.id}`,
       onFit(w, h) {
         stand.scale.set(w + 0.04, h + 0.04, 1);
         stand.position.y = h / 2 + 0.02;
@@ -1028,17 +1132,40 @@ export function buildStudioShop(scene, catalogItems) {
     registerInteractable(eg, hit, item, new THREE.Vector3(0, 1.35, 1.9));
   }
 
-  // Real 3D Stacked Bruna Luxury Ribbon Gift Boxes inside left side of glass vitrine
+  // Real 3D Stacked Bruna Luxury Ribbon Gift Boxes + Live Updating Editorial Card behind them!
   const brunaItem = byId.get('bruna-brand-packaging');
   if (brunaItem) {
     const brunaGrp = new THREE.Group();
     brunaGrp.position.set(-1.5, cBaseH + 0.055, 0.4 + 0.24);
-    brunaGrp.add(createBrunaGiftBoxes());
+    const boxes = createBrunaGiftBoxes();
+    boxes.position.set(0, 0, 0.14);
+    brunaGrp.add(boxes);
+
+    const bStand = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 0.04), trimDarkMat);
+    bStand.scale.set(0.56, 0.4, 1);
+    bStand.position.set(0, 0.22, -0.14);
+    bStand.rotation.x = -0.25;
+    brunaGrp.add(bStand);
+
+    const bFace = createFittedArtPlane(brunaItem.image, 0.52, 0.36, {
+      emissiveIntensity: 0.28,
+      itemId: brunaItem.id,
+      slotKey: `counter-${brunaItem.id}`,
+      onFit(w, h) {
+        bStand.scale.set(w + 0.04, h + 0.04, 1);
+        bStand.position.y = h / 2 + 0.03;
+        bFace.position.y = h / 2 + 0.03;
+      },
+    });
+    bFace.position.set(0, 0.22, -0.115);
+    bFace.rotation.x = -0.25;
+    brunaGrp.add(bFace);
+
     const bHit = new THREE.Mesh(
-      new THREE.BoxGeometry(0.55, 0.44, 0.44),
+      new THREE.BoxGeometry(0.62, 0.48, 0.56),
       new THREE.MeshBasicMaterial({ visible: false })
     );
-    bHit.position.y = 0.18;
+    bHit.position.y = 0.2;
     brunaGrp.add(bHit);
     shop.add(brunaGrp);
     registerInteractable(brunaGrp, bHit, brunaItem, new THREE.Vector3(0, 1.35, 1.9));
@@ -1107,7 +1234,7 @@ export function buildStudioShop(scene, catalogItems) {
   ttHit.position.y = 0.5;
   turntable.add(ttHit);
 
-  function setTurntableItem(item) {
+  function setTurntableItem(item, mediaOverride = null) {
     if (!item) return;
     const applyHeroFit = (w, h) => {
       heroFront.scale.set(w, h, 1);
@@ -1115,17 +1242,25 @@ export function buildStudioShop(scene, catalogItems) {
       heroSlab.scale.set(w + 0.06, h + 0.06, 1);
       heroBorder.scale.set(w + 0.1, h + 0.1, 1);
     };
-    applyHeroFit(0.88, 0.56);
 
-    const tex = loadArtTexture(item.image, {
-      onAspect(aspect) {
-        const { w, h } = fitDimensionsToAspect(0.96, 0.72, aspect);
-        applyHeroFit(w, h);
-      },
-    });
-    heroFrontMat.map = tex;
-    heroFrontMat.emissiveMap = tex;
-    heroFrontMat.needsUpdate = true;
+    const imgSrc =
+      mediaOverride && mediaOverride.type === 'image'
+        ? mediaOverride.src
+        : mediaOverride && mediaOverride.poster
+          ? mediaOverride.poster
+          : item.image;
+
+    if (imgSrc) {
+      const tex = loadArtTexture(imgSrc, {
+        onAspect(aspect) {
+          const { w, h } = fitDimensionsToAspect(0.96, 0.72, aspect);
+          applyHeroFit(w, h);
+        },
+      });
+      heroFrontMat.map = tex;
+      heroFrontMat.emissiveMap = tex;
+      heroFrontMat.needsUpdate = true;
+    }
 
     ttHit.userData.itemId = item.id;
     ttHit.userData.title = item.title;
@@ -1136,6 +1271,19 @@ export function buildStudioShop(scene, catalogItems) {
     for (const af of animatedFigurines) {
       if (af.id === item.id) af.excited = 1.0;
     }
+  }
+
+  /**
+   * Updates the 3D frame, monitor, alcove, vitrine stand, AND central hero pedestal LIVE
+   * whenever the visitor switches slides/láminas inside the Collector Inspection Drawer!
+   */
+  function setItemDisplayMedia(item, mediaItem) {
+    if (!item || !mediaItem) return;
+    const updaters = displayUpdaters.get(item.id);
+    if (Array.isArray(updaters)) {
+      updaters.forEach((fn) => fn(mediaItem));
+    }
+    setTurntableItem(item, mediaItem);
   }
 
   const initialHeroItem = byId.get('centinel-ball-robot') || catalogItems[0];
@@ -1236,6 +1384,7 @@ export function buildStudioShop(scene, catalogItems) {
   return {
     shop,
     setTurntableItem,
+    setItemDisplayMedia,
     setHoveredItem,
     getFocusForItem,
     update,

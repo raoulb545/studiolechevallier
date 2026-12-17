@@ -1,22 +1,21 @@
-import { resolveAssetUrl } from '../three/textures.js?v=4';
+import { resolveAssetUrl } from '../three/textures.js?v=5';
 
 export function createShowroomHUD({
   catalog,
   stations,
   initialStation,
   onSelectStation,
-  onSelectItem,
+  onChangeItemMedia,
   onToggleAutoRotate,
   onToggleHotspots,
 }) {
   const root = document.getElementById('hud-root');
   let lang = 'es';
   let activeStationId = initialStation.id;
-  let activeCategory = 'all';
-  let activeItemId = null;
+  let activeItem = null;
+  let activeMediaIdx = 0;
   let isAutoRotate = false;
   let hotspotsVisible = true;
-  let railCollapsed = false;
 
   const homeHref =
     typeof window !== 'undefined' && window.SLC_CONFIG && window.SLC_CONFIG.homeUrl
@@ -31,48 +30,32 @@ export function createShowroomHUD({
     es: {
       sub: 'SHOWROOM 3D · TOY & COMIC SHOP',
       back: '← Web',
-      neon: 'Neón',
-      warm: 'Galería',
       rotate: 'Girar',
       pins: 'Guías',
-      all: 'Todo',
-      rig: 'Figuras 3D',
-      '2d': 'Cómics 2D',
-      canva: '✦ Canva',
-      arcade: 'Arcade & Motion',
-      web: 'Web & Apps',
-      marketing: 'Marcas',
-      hint: 'Arrastra para orbitar · Clic en cualquier obra · Teclas 1-5',
-      hideRail: 'Ocultar estante ↓',
-      showRail: 'Abrir catálogo ↑',
+      hint: 'Arrastra para orbitar · Clic en cualquier figura, cuadro o pantalla · Teclas 1-5',
       openPortfolio: 'Ver en Portafolio ↗',
       openLive: 'Abrir proyecto en vivo ↗',
       openArtstation: 'Ver en ArtStation ↗',
-      canvaBadge: 'ARTE ORIGINAL DE CANVA',
-      webBadge: 'PUBLICADO EN STUDIOLECHEVALLIER.COM',
+      canvaBadge: 'CANVA GALLERY',
+      webBadge: 'STUDIOLECHEVALLIER.COM',
+      liveSyncHint: '✦ Cambia de lámina para actualizar el marco 3D en vivo',
+      prev: '◀ Anterior',
+      next: 'Siguiente ▶',
     },
     en: {
       sub: '3D SHOWROOM · TOY & COMIC SHOP',
       back: '← Site',
-      neon: 'Neon',
-      warm: 'Gallery',
       rotate: 'Orbit',
       pins: 'Pins',
-      all: 'All',
-      rig: '3D Figures',
-      '2d': '2D Comics',
-      canva: '✦ Canva',
-      arcade: 'Arcade & Motion',
-      web: 'Web & Apps',
-      marketing: 'Brands',
-      hint: 'Drag to orbit · Click any artwork · Keys 1-5',
-      hideRail: 'Hide shelf ↓',
-      showRail: 'Open catalog ↑',
+      hint: 'Drag to orbit · Click any figure, frame or screen · Keys 1-5',
       openPortfolio: 'View in Portfolio ↗',
       openLive: 'Open live project ↗',
       openArtstation: 'View on ArtStation ↗',
-      canvaBadge: 'CANVA ORIGINAL ARTWORK',
-      webBadge: 'LIVE ON STUDIOLECHEVALLIER.COM',
+      canvaBadge: 'CANVA GALLERY',
+      webBadge: 'STUDIOLECHEVALLIER.COM',
+      liveSyncHint: '✦ Switch slides to update the 3D frame live',
+      prev: '◀ Prev',
+      next: 'Next ▶',
     },
   };
 
@@ -115,22 +98,10 @@ export function createShowroomHUD({
       <div class="inspector-body" id="insp-body"></div>
     </aside>
 
-    <section class="hud-bottom-dock">
-      <div class="dock-toolbar">
-        <div class="dock-filters" id="dock-filters"></div>
-        <div class="dock-hint">
-          <span id="dock-hint-text">${COPY.es.hint}</span>
-          <span>·</span>
-          <button type="button" class="dock-toggle-btn" id="dock-toggle-btn">${COPY.es.hideRail}</button>
-        </div>
-      </div>
-      <div class="dock-rail" id="dock-rail"></div>
-    </section>
+    <div class="hud-minimal-hint" id="hud-minimal-hint">${COPY.es.hint}</div>
   `;
 
   const stationsEl = document.getElementById('hud-stations');
-  const filtersEl = document.getElementById('dock-filters');
-  const railEl = document.getElementById('dock-rail');
   const tooltipEl = document.getElementById('hud-tooltip');
   const tooltipTag = document.getElementById('tooltip-tag');
   const tooltipTitle = document.getElementById('tooltip-title');
@@ -143,7 +114,6 @@ export function createShowroomHUD({
   const btnRotate = document.getElementById('btn-rotate');
   const btnHotspots = document.getElementById('btn-hotspots');
   const btnLang = document.getElementById('btn-lang');
-  const dockToggleBtn = document.getElementById('dock-toggle-btn');
 
   let toastTimer = null;
   function showToast(msg) {
@@ -172,73 +142,8 @@ export function createShowroomHUD({
     });
   }
 
-  function matchesFilter(item, filterKey) {
-    if (filterKey === 'all') return true;
-    if (filterKey === 'canva') return item.origin === 'canva';
-    if (filterKey === 'arcade') return item.category === 'other' || item.category === 'motion';
-    return item.category === filterKey;
-  }
-
-  function renderFilters() {
-    const t = COPY[lang];
-    const filters = [
-      { key: 'all', label: `${t.all} (${catalog.length})` },
-      { key: 'canva', label: `${t.canva} (${catalog.filter((c) => c.origin === 'canva').length})`, cls: 'canva-chip' },
-      { key: 'rig', label: t.rig },
-      { key: '2d', label: t['2d'] },
-      { key: 'arcade', label: t.arcade },
-      { key: 'web', label: t.web },
-      { key: 'marketing', label: t.marketing },
-    ];
-
-    filtersEl.innerHTML = filters
-      .map(
-        (f) => `
-      <button type="button" class="filter-chip ${f.cls || ''} ${activeCategory === f.key ? 'active' : ''}" data-filter="${f.key}">
-        ${f.label}
-      </button>
-    `
-      )
-      .join('');
-
-    filtersEl.querySelectorAll('.filter-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.filter;
-        renderFilters();
-        renderRail();
-      });
-    });
-  }
-
-  function renderRail() {
-    const filtered = catalog.filter((item) => matchesFilter(item, activeCategory));
-    railEl.innerHTML = filtered
-      .map((item) => {
-        const isCanva = item.origin === 'canva';
-        const thumb = resolveAssetUrl(item.image);
-        return `
-          <button type="button" class="rail-card ${item.id === activeItemId ? 'active' : ''}" data-item="${item.id}">
-            <div class="rail-thumb">
-              <img src="${thumb}" alt="${item.title}" loading="lazy" />
-              <span class="rail-source-badge ${isCanva ? 'canva' : ''}">${isCanva ? 'CANVA' : item.zoneTag}</span>
-            </div>
-            <div class="rail-title">${item.title}</div>
-            <div class="rail-sub">${item.shelfLabel || item.sourceLabel}</div>
-          </button>
-        `;
-      })
-      .join('');
-
-    railEl.querySelectorAll('.rail-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const item = catalog.find((c) => c.id === card.dataset.item);
-        if (item) onSelectItem(item, { flyToItem: true });
-      });
-    });
-  }
-
   function renderMediaStage(container, mediaItem) {
-    if (!mediaItem) return;
+    if (!mediaItem || !container) return;
     if (mediaItem.type === 'video') {
       const src = resolveAssetUrl(mediaItem.src);
       const poster = mediaItem.poster ? resolveAssetUrl(mediaItem.poster) : '';
@@ -251,10 +156,45 @@ export function createShowroomHUD({
     }
   }
 
-  function openInspector(item) {
+  function getGallery(item) {
+    return Array.isArray(item.mediaGallery) && item.mediaGallery.length > 0
+      ? item.mediaGallery
+      : [{ type: 'image', src: item.image, label: 'Vista' }];
+  }
+
+  function selectSlide(idx) {
+    if (!activeItem) return;
+    const gallery = getGallery(activeItem);
+    const nextIdx = ((idx % gallery.length) + gallery.length) % gallery.length;
+    activeMediaIdx = nextIdx;
+    const mediaItem = gallery[nextIdx];
+
+    const stageEl = document.getElementById('insp-stage');
+    renderMediaStage(stageEl, mediaItem);
+
+    const counterEl = document.getElementById('insp-slide-counter');
+    if (counterEl) {
+      counterEl.textContent = `${nextIdx + 1} / ${gallery.length}`;
+    }
+
+    const thumbsEl = document.getElementById('insp-thumbs');
+    if (thumbsEl) {
+      thumbsEl.querySelectorAll('.inspector-thumb-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.midx) === nextIdx);
+      });
+    }
+
+    // Update the live 3D frame / monitor / vitrine / hero pedestal in real time!
+    if (typeof onChangeItemMedia === 'function') {
+      onChangeItemMedia(activeItem, mediaItem, nextIdx);
+    }
+  }
+
+  function openInspector(item, initialSlideIdx = 0) {
     if (!item) return;
-    activeItemId = item.id;
-    renderRail();
+    activeItem = item;
+    const gallery = getGallery(item);
+    activeMediaIdx = Math.max(0, Math.min(initialSlideIdx, gallery.length - 1));
 
     const t = COPY[lang];
     const locale = item[lang] || item.es || {};
@@ -263,10 +203,6 @@ export function createShowroomHUD({
     inspKicker.className = `inspector-kicker ${isCanva ? 'canva' : ''}`;
     inspKicker.textContent = isCanva ? `✦ ${t.canvaBadge}` : `◆ ${item.zoneTag} · ${t.webBadge}`;
     inspTitle.textContent = item.title;
-
-    const gallery = Array.isArray(item.mediaGallery) && item.mediaGallery.length > 0
-      ? item.mediaGallery
-      : [{ type: 'image', src: item.image, label: 'Vista' }];
 
     const descParagraphs = Array.isArray(locale.description)
       ? locale.description
@@ -304,11 +240,17 @@ export function createShowroomHUD({
       <div class="inspector-stage" id="insp-stage"></div>
       ${
         gallery.length > 1
-          ? `<div class="inspector-thumbs" id="insp-thumbs">
+          ? `<div class="inspector-slide-nav">
+              <button type="button" class="slide-arrow-btn" id="insp-prev">${t.prev}</button>
+              <span class="slide-counter" id="insp-slide-counter">${activeMediaIdx + 1} / ${gallery.length}</span>
+              <button type="button" class="slide-arrow-btn" id="insp-next">${t.next}</button>
+            </div>
+            <div class="inspector-live-hint">${t.liveSyncHint}</div>
+            <div class="inspector-thumbs" id="insp-thumbs">
               ${gallery
                 .map(
                   (m, idx) =>
-                    `<button type="button" class="inspector-thumb-btn ${idx === 0 ? 'active' : ''}" data-midx="${idx}">${m.type === 'video' || m.type === 'youtube' ? '▶ ' : ''}${m.label || `#${idx + 1}`}</button>`
+                    `<button type="button" class="inspector-thumb-btn ${idx === activeMediaIdx ? 'active' : ''}" data-midx="${idx}">${m.type === 'video' || m.type === 'youtube' ? '▶ ' : ''}${m.label || `#${idx + 1}`}</button>`
                 )
                 .join('')}
             </div>`
@@ -321,17 +263,17 @@ export function createShowroomHUD({
     `;
 
     const stageEl = document.getElementById('insp-stage');
-    renderMediaStage(stageEl, gallery[0]);
+    renderMediaStage(stageEl, gallery[activeMediaIdx]);
+
+    const prevBtn = document.getElementById('insp-prev');
+    const nextBtn = document.getElementById('insp-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => selectSlide(activeMediaIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectSlide(activeMediaIdx + 1));
 
     const thumbsEl = document.getElementById('insp-thumbs');
     if (thumbsEl) {
       thumbsEl.querySelectorAll('.inspector-thumb-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.midx);
-          thumbsEl.querySelectorAll('.inspector-thumb-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderMediaStage(stageEl, gallery[idx]);
-        });
+        btn.addEventListener('click', () => selectSlide(Number(btn.dataset.midx)));
       });
     }
 
@@ -340,9 +282,18 @@ export function createShowroomHUD({
 
   function closeInspector() {
     drawerEl.classList.remove('open');
-    // Stop any playing video when closed
+    activeItem = null;
     const stageEl = document.getElementById('insp-stage');
     if (stageEl) stageEl.innerHTML = '';
+  }
+
+  function isInspectorOpen() {
+    return drawerEl.classList.contains('open') && Boolean(activeItem);
+  }
+
+  function stepSlide(delta) {
+    if (!isInspectorOpen()) return;
+    selectSlide(activeMediaIdx + delta);
   }
 
   function showTooltip(hit, clientX, clientY) {
@@ -373,18 +324,13 @@ export function createShowroomHUD({
     document.getElementById('lbl-rotate').textContent = t.rotate;
     document.getElementById('lbl-pins').textContent = t.pins;
     document.getElementById('btn-back-web').textContent = t.back;
-    document.getElementById('dock-hint-text').textContent = t.hint;
-    dockToggleBtn.textContent = railCollapsed ? t.showRail : t.hideRail;
+    document.getElementById('hud-minimal-hint').textContent = t.hint;
     renderStations();
-    renderFilters();
-    renderRail();
-    if (drawerEl.classList.contains('open') && activeItemId) {
-      const current = catalog.find((c) => c.id === activeItemId);
-      if (current) openInspector(current);
+    if (drawerEl.classList.contains('open') && activeItem) {
+      openInspector(activeItem, activeMediaIdx);
     }
   }
 
-  // Wire buttons
   document.getElementById('insp-close').addEventListener('click', closeInspector);
 
   btnRotate.addEventListener('click', () => {
@@ -404,20 +350,14 @@ export function createShowroomHUD({
     refreshStaticLabels();
   });
 
-  dockToggleBtn.addEventListener('click', () => {
-    railCollapsed = !railCollapsed;
-    railEl.classList.toggle('collapsed', railCollapsed);
-    refreshStaticLabels();
-  });
-
   renderStations();
-  renderFilters();
-  renderRail();
 
   return {
     setActiveStation,
     openInspector,
     closeInspector,
+    isInspectorOpen,
+    stepSlide,
     showTooltip,
     showToast,
   };

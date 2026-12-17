@@ -49,6 +49,8 @@ export function createCameraRig(camera, domElement, initialStation) {
   window.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     const k = e.key.toLowerCase();
+    const drawerOpen = Boolean(document.querySelector('.inspector-drawer.open'));
+    if (drawerOpen && (k === 'arrowleft' || k === 'arrowright')) return;
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
       keys.add(k);
     }

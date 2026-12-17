@@ -4,14 +4,14 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=4';
-import { createShopEnvironments } from './three/studioEnv.js?v=4';
-import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=4';
-import { buildStudioShop } from './three/shopBuilder.js?v=4';
-import { buildCameraHotspots } from './three/hotspots.js?v=4';
-import { createCentinelMascot } from './three/centinel3d.js?v=4';
-import { createCameraRig } from './three/cameraRig.js?v=4';
-import { createShowroomHUD } from './ui/hud.js?v=4';
+import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=5';
+import { createShopEnvironments } from './three/studioEnv.js?v=5';
+import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=5';
+import { buildStudioShop } from './three/shopBuilder.js?v=5';
+import { buildCameraHotspots } from './three/hotspots.js?v=5';
+import { createCentinelMascot } from './three/centinel3d.js?v=5';
+import { createCameraRig } from './three/cameraRig.js?v=5';
+import { createShowroomHUD } from './ui/hud.js?v=5';
 
 const CENTINEL_QUIPS = [
   'Centinel: ¡Bienvenido al Showroom 3D de Studio Le Chevallier! 🤖',
@@ -107,7 +107,9 @@ function initShowroom() {
     stations: CAMERA_STATIONS,
     initialStation,
     onSelectStation: goToStation,
-    onSelectItem: selectCatalogItem,
+    onChangeItemMedia(item, mediaItem) {
+      shopCtrl.setItemDisplayMedia(item, mediaItem);
+    },
     onToggleAutoRotate(enabled) {
       cameraRig.setAutoRotate(enabled);
     },
@@ -181,11 +183,17 @@ function initShowroom() {
     }
   });
 
-  // Keyboard shortcuts (1-5 zones, Esc closes drawer, R resets overview)
+  // Keyboard shortcuts (1-5 zones, Left/Right arrows switch slides live when inspector is open, Esc closes, R resets)
   window.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     if (e.key === 'Escape') {
       hud.closeInspector();
+    } else if (hud.isInspectorOpen() && e.key === 'ArrowRight') {
+      e.preventDefault();
+      hud.stepSlide(1);
+    } else if (hud.isInspectorOpen() && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      hud.stepSlide(-1);
     } else if (e.key.toLowerCase() === 'r') {
       goToStation('overview');
     } else if (/^[1-5]$/.test(e.key)) {

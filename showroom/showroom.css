@@ -314,200 +314,29 @@ body.embedded-mode .hud-topbar {
   color: var(--slc-cyan);
 }
 
-/* Bottom Collector Shelf Rail */
-.hud-bottom-dock {
+/* Minimal unobtrusive bottom hint pill (no bottom project rail) */
+.hud-minimal-hint {
   position: fixed;
-  left: 16px;
-  right: 16px;
+  left: 50%;
   bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  transform: translateX(-50%);
   pointer-events: none;
-}
-
-.dock-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dock-filters {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: var(--slc-panel);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--slc-border);
-  overflow-x: auto;
-  max-width: 78vw;
-  scrollbar-width: none;
-}
-
-.dock-filters::-webkit-scrollbar {
-  display: none;
-}
-
-.filter-chip {
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: var(--slc-text-dim);
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.filter-chip:hover {
-  color: var(--slc-text);
-}
-
-.filter-chip.active {
-  background: rgba(244, 241, 234, 0.14);
-  color: var(--slc-text);
-}
-
-.filter-chip.canva-chip.active {
-  background: rgba(94, 194, 230, 0.22);
-  color: var(--slc-cyan);
-}
-
-.dock-hint {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--slc-panel);
+  background: rgba(14, 14, 18, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--slc-border);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--slc-text-dim);
-}
-
-.dock-toggle-btn {
-  background: none;
-  border: none;
-  color: var(--slc-accent);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 0 2px;
-}
-
-.dock-rail {
-  pointer-events: auto;
-  display: flex;
-  align-items: stretch;
-  gap: 9px;
-  padding: 9px 10px;
-  border-radius: 16px;
-  background: var(--slc-panel);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--slc-border);
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(224, 90, 43, 0.5) transparent;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-
-.dock-rail.collapsed {
-  display: none;
-}
-
-.rail-card {
-  flex: 0 0 156px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 6px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(244, 241, 234, 0.09);
-  color: var(--slc-text);
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-}
-
-.rail-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--slc-accent);
-  background: rgba(224, 90, 43, 0.12);
-}
-
-.rail-card.active {
-  border-color: var(--slc-accent);
-  background: rgba(224, 90, 43, 0.2);
-  box-shadow: 0 0 16px var(--slc-accent-glow);
-}
-
-.rail-thumb {
-  width: 100%;
-  height: 78px;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #0a0a0f;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px;
-}
-
-.rail-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.rail-source-badge {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  background: rgba(12, 12, 14, 0.82);
-  color: var(--slc-accent);
-  border: 1px solid rgba(224, 90, 43, 0.45);
-}
-
-.rail-source-badge.canva {
-  color: var(--slc-cyan);
-  border-color: rgba(94, 194, 230, 0.5);
-}
-
-.rail-title {
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.rail-sub {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--slc-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@media (max-width: 768px) {
+  .hud-minimal-hint {
+    display: none;
+  }
 }
 
 /* Floating 3D Hover Tooltip */
@@ -583,12 +412,12 @@ body.embedded-mode .hud-topbar {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Collector Inspection Drawer (Right Side Panel) */
+/* Collector Inspection Drawer (Right Side Panel — full vertical height without bottom bar) */
 .inspector-drawer {
   position: fixed;
-  top: 68px;
+  top: 66px;
   right: 16px;
-  bottom: 168px;
+  bottom: 18px;
   width: min(410px, calc(100vw - 32px));
   z-index: 35;
   pointer-events: auto;
@@ -690,6 +519,46 @@ body.embedded-mode .hud-topbar {
   object-fit: contain;
   display: block;
   background: #0a0a0d;
+}
+
+.inspector-slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slide-arrow-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--slc-border);
+  background: rgba(244, 241, 234, 0.06);
+  color: var(--slc-text);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.slide-arrow-btn:hover {
+  border-color: var(--slc-cyan);
+  background: rgba(94, 194, 230, 0.16);
+  color: var(--slc-cyan);
+}
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--slc-accent);
+}
+
+.inspector-live-hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--slc-cyan);
+  opacity: 0.9;
 }
 
 .inspector-thumbs {
