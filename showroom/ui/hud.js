@@ -1,4 +1,4 @@
-import { resolveAssetUrl } from '../three/textures.js?v=3';
+import { resolveAssetUrl } from '../three/textures.js?v=4';
 
 export function createShowroomHUD({
   catalog,
@@ -6,7 +6,6 @@ export function createShowroomHUD({
   initialStation,
   onSelectStation,
   onSelectItem,
-  onToggleNeon,
   onToggleAutoRotate,
   onToggleHotspots,
 }) {
@@ -15,7 +14,6 @@ export function createShowroomHUD({
   let activeStationId = initialStation.id;
   let activeCategory = 'all';
   let activeItemId = null;
-  let isNeon = false;
   let isAutoRotate = false;
   let hotspotsVisible = true;
   let railCollapsed = false;
@@ -91,7 +89,6 @@ export function createShowroomHUD({
       <nav class="hud-stations" id="hud-stations" aria-label="Zonas del Showroom"></nav>
 
       <div class="hud-controls">
-        <button type="button" class="hud-icon-btn" id="btn-lighting" title="Cambiar iluminación Galería / Neón">✦ <span id="lbl-lighting">${COPY.es.neon}</span></button>
         <button type="button" class="hud-icon-btn" id="btn-rotate" title="Auto-rotación suave">↻ <span id="lbl-rotate">${COPY.es.rotate}</span></button>
         <button type="button" class="hud-icon-btn active" id="btn-hotspots" title="Mostrar/ocultar marcadores 3D">◎ <span id="lbl-pins">${COPY.es.pins}</span></button>
         <button type="button" class="hud-icon-btn" id="btn-lang" title="Cambiar idioma">ES/EN</button>
@@ -143,7 +140,6 @@ export function createShowroomHUD({
   const inspKicker = document.getElementById('insp-kicker');
   const inspTitle = document.getElementById('insp-title');
   const inspBody = document.getElementById('insp-body');
-  const btnLighting = document.getElementById('btn-lighting');
   const btnRotate = document.getElementById('btn-rotate');
   const btnHotspots = document.getElementById('btn-hotspots');
   const btnLang = document.getElementById('btn-lang');
@@ -374,7 +370,6 @@ export function createShowroomHUD({
   function refreshStaticLabels() {
     const t = COPY[lang];
     document.getElementById('hud-brand-sub').textContent = t.sub;
-    document.getElementById('lbl-lighting').textContent = isNeon ? t.warm : t.neon;
     document.getElementById('lbl-rotate').textContent = t.rotate;
     document.getElementById('lbl-pins').textContent = t.pins;
     document.getElementById('btn-back-web').textContent = t.back;
@@ -391,13 +386,6 @@ export function createShowroomHUD({
 
   // Wire buttons
   document.getElementById('insp-close').addEventListener('click', closeInspector);
-
-  btnLighting.addEventListener('click', () => {
-    isNeon = !isNeon;
-    btnLighting.classList.toggle('active', isNeon);
-    onToggleNeon(isNeon);
-    refreshStaticLabels();
-  });
 
   btnRotate.addEventListener('click', () => {
     isAutoRotate = !isAutoRotate;

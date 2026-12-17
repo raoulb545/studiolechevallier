@@ -17,10 +17,27 @@ const textureLoader = new THREE.TextureLoader();
 textureLoader.setCrossOrigin('anonymous');
 const textureCache = new Map();
 
-export function loadArtTexture(relPath, { repeat = false } = {}) {
+export function loadArtTexture(relPath, { repeat = false, onAspect = null } = {}) {
   const url = resolveAssetUrl(relPath);
   if (!url) return createFallbackArtTexture('STUDIO LC');
-  if (textureCache.has(url)) return textureCache.get(url);
+
+  const notifyAspect = (texObj) => {
+    if (typeof onAspect === 'function' && texObj && texObj.image && texObj.image.naturalWidth > 0) {
+      onAspect(texObj.image.naturalWidth / texObj.image.naturalHeight, texObj.image.naturalWidth, texObj.image.naturalHeight);
+    }
+  };
+
+  if (textureCache.has(url)) {
+    const cached = textureCache.get(url);
+    if (cached.image && cached.image.naturalWidth > 0) {
+      notifyAspect(cached);
+    } else if (typeof onAspect === 'function') {
+      cached.userData = cached.userData || {};
+      cached.userData._aspectWaiters = cached.userData._aspectWaiters || [];
+      cached.userData._aspectWaiters.push(onAspect);
+    }
+    return cached;
+  }
 
   const tex = textureLoader.load(
     url,
@@ -28,6 +45,12 @@ export function loadArtTexture(relPath, { repeat = false } = {}) {
       loaded.colorSpace = THREE.SRGBColorSpace;
       loaded.anisotropy = 8;
       loaded.needsUpdate = true;
+      notifyAspect(loaded);
+      if (loaded.userData && Array.isArray(loaded.userData._aspectWaiters)) {
+        const aspect = loaded.image.naturalWidth / loaded.image.naturalHeight;
+        loaded.userData._aspectWaiters.forEach((fn) => fn(aspect, loaded.image.naturalWidth, loaded.image.naturalHeight));
+        loaded.userData._aspectWaiters = [];
+      }
     },
     undefined,
     () => {
@@ -42,6 +65,21 @@ export function loadArtTexture(relPath, { repeat = false } = {}) {
   }
   textureCache.set(url, tex);
   return tex;
+}
+
+/**
+ * Computes exact aspect-ratio-preserving dimensions inside a bounding box (maxW x maxH)
+ * so artworks never stretch, squish, or crop.
+ */
+export function fitDimensionsToAspect(maxW, maxH, aspect) {
+  if (!aspect || !Number.isFinite(aspect) || aspect <= 0) {
+    return { w: maxW, h: maxH };
+  }
+  const boxAspect = maxW / maxH;
+  if (aspect > boxAspect) {
+    return { w: maxW, h: maxW / aspect };
+  }
+  return { w: maxH * aspect, h: maxH };
 }
 
 export function createFallbackArtTexture(title = 'STUDIO LE CHEVALLIER') {
@@ -389,9 +427,11 @@ export function createNameplateTexture(code, title, accentHex = '#e05a2b') {
   ctx.textBaseline = 'middle';
   ctx.fillText(code, c.width / 2, 34);
 
+  const label = title.toUpperCase();
+  const fontSize = label.length > 26 ? 22 : label.length > 20 ? 26 : 32;
   ctx.fillStyle = '#f4f1ea';
-  ctx.font = '800 32px Inter, system-ui, sans-serif';
-  ctx.fillText(title.slice(0, 22).toUpperCase(), c.width / 2, 74);
+  ctx.font = `800 ${fontSize}px Inter, system-ui, sans-serif`;
+  ctx.fillText(label.slice(0, 32), c.width / 2, 74);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

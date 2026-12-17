@@ -4,20 +4,20 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=3';
-import { createShopEnvironments } from './three/studioEnv.js?v=3';
-import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=3';
-import { buildStudioShop } from './three/shopBuilder.js?v=3';
-import { buildCameraHotspots } from './three/hotspots.js?v=3';
-import { createCentinelMascot } from './three/centinel3d.js?v=3';
-import { createCameraRig } from './three/cameraRig.js?v=3';
-import { createShowroomHUD } from './ui/hud.js?v=3';
+import { CAMERA_STATIONS, buildUnifiedCatalog } from './data/catalog.js?v=4';
+import { createShopEnvironments } from './three/studioEnv.js?v=4';
+import { buildFloatingIslandWorld } from './three/floatingIsland.js?v=4';
+import { buildStudioShop } from './three/shopBuilder.js?v=4';
+import { buildCameraHotspots } from './three/hotspots.js?v=4';
+import { createCentinelMascot } from './three/centinel3d.js?v=4';
+import { createCameraRig } from './three/cameraRig.js?v=4';
+import { createShowroomHUD } from './ui/hud.js?v=4';
 
 const CENTINEL_QUIPS = [
   'Centinel: ¡Bienvenido al Showroom 3D de Studio Le Chevallier! 🤖',
-  'Centinel: Todo el arte en estas estanterías es 100% de Raoul (Web + Canva) ✦',
-  'Centinel: Haz clic en cualquier cómic, figura o gabinete arcade para inspeccionarlo ⚡',
-  'Centinel: Prueba el modo Neón arriba a la derecha para vibra cyberpunk ✦',
+  'Centinel: Cada proyecto aparece una sola vez en formato galería ✦',
+  'Centinel: Haz clic en cualquier figura 3D animada, cuadro o gabinete arcade ⚡',
+  'Centinel: Usa las teclas 1-5 o arrastra para orbitar toda la isla flotante ✨',
 ];
 
 function initShowroom() {
@@ -29,10 +29,10 @@ function initShowroom() {
   const catalog = buildUnifiedCatalog();
   const initialStation = CAMERA_STATIONS[0];
 
-  // Scene & Atmospheric Sky Fog (subtle horizon haze, never hiding sky dome or clouds)
+  // Scene & Starry Neon Night Horizon Fog (Direct Neon Mood)
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x282032);
-  scene.fog = new THREE.FogExp2(0x3a2a38, 0.0052);
+  scene.background = new THREE.Color(0x070a18);
+  scene.fog = new THREE.FogExp2(0x0a1228, 0.0048);
 
   const camera = new THREE.PerspectiveCamera(
     initialStation.fov,
@@ -48,22 +48,22 @@ function initShowroom() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
+  renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
 
-  // Dual Studio PMREM Environments (Warm Gallery / Cyberpunk Neon)
+  // Direct Neon Cyberpunk Studio PMREM Environment
   const envs = createShopEnvironments(renderer);
-  scene.environment = envs.warm;
-  scene.environmentIntensity = 0.85;
+  scene.environment = envs.neon;
+  scene.environmentIntensity = 0.88;
 
-  // Subtle Bloom Post-Processing for Neon Strips, Arcade Marquee & Centinel Core
+  // Bloom Post-Processing tuned for vibrant Neon + crisp artwork readability
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    0.26,
+    0.34,
     0.45,
     0.84
   );
@@ -108,14 +108,6 @@ function initShowroom() {
     initialStation,
     onSelectStation: goToStation,
     onSelectItem: selectCatalogItem,
-    onToggleNeon(neonEnabled) {
-      scene.environment = neonEnabled ? envs.neon : envs.warm;
-      scene.background.setHex(neonEnabled ? 0x070a18 : 0x282032);
-      scene.fog.color.setHex(neonEnabled ? 0x0a1228 : 0x3a2a38);
-      bloomPass.strength = neonEnabled ? 0.42 : 0.24;
-      islandWorld.setMood(neonEnabled ? 'neon' : 'warm');
-      shopCtrl.setLightingMode(neonEnabled ? 'neon' : 'warm');
-    },
     onToggleAutoRotate(enabled) {
       cameraRig.setAutoRotate(enabled);
     },

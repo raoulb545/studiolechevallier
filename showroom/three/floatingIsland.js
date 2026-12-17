@@ -148,11 +148,10 @@ export function buildFloatingIslandWorld(scene) {
   world.name = 'floating-island-world';
   scene.add(world);
 
-  // 1. Atmospheric Sky Dome
-  const warmSkyTex = createSkyDomeTexture('warm');
+  // 1. Atmospheric Starry Night Neon Sky Dome (Direct Neon Default)
   const neonSkyTex = createSkyDomeTexture('neon');
   const skyMat = new THREE.MeshBasicMaterial({
-    map: warmSkyTex,
+    map: neonSkyTex,
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
@@ -350,12 +349,12 @@ export function buildFloatingIslandWorld(scene) {
     satellites.push({ group: sg, baseY: s.pos[1], speed: s.speed, phase: s.phase });
   });
 
-  // 4. Stylized Soft Drifting Clouds
+  // 4. Stylized Soft Drifting Night-Neon Clouds
   const clouds = [];
   const cloudMat = new THREE.MeshStandardMaterial({
-    color: 0xffe4d0,
-    emissive: 0x6b3a3a,
-    emissiveIntensity: 0.34,
+    color: 0x263459,
+    emissive: 0x163854,
+    emissiveIntensity: 0.52,
     roughness: 0.95,
     metalness: 0.0,
     transparent: true,
@@ -399,24 +398,12 @@ export function buildFloatingIslandWorld(scene) {
     clouds.push({ group: cl, baseX: cs.pos[0], baseY: cs.pos[1], speed: cs.speed, phase: idx * 1.1 });
   });
 
-  const underLight = new THREE.PointLight(0xe05a2b, 15, 25, 1.5);
+  const underLight = new THREE.PointLight(0x5ec2e6, 22, 26, 1.5);
   underLight.position.set(0, -5.0, 0.5);
   world.add(underLight);
 
-  function setMood(mode) {
-    const isNeon = mode === 'neon';
-    skyMat.map = isNeon ? neonSkyTex : warmSkyTex;
-    skyMat.needsUpdate = true;
-
-    cloudMat.color.setHex(isNeon ? 0x263459 : 0xffe4d0);
-    cloudMat.emissive.setHex(isNeon ? 0x163854 : 0x6b3a3a);
-    cloudMat.emissiveIntensity = isNeon ? 0.54 : 0.34;
-
-    underLight.color.setHex(isNeon ? 0x5ec2e6 : 0xe05a2b);
-    underLight.intensity = isNeon ? 22 : 15;
-    crystalVermilionMat.emissiveIntensity = isNeon ? 3.2 : 2.0;
-    crystalCyanMat.emissiveIntensity = isNeon ? 3.4 : 2.0;
-  }
+  crystalVermilionMat.emissiveIntensity = 3.1;
+  crystalCyanMat.emissiveIntensity = 3.3;
 
   function update(elapsed) {
     for (const sat of satellites) {
@@ -431,7 +418,6 @@ export function buildFloatingIslandWorld(scene) {
 
   return {
     world,
-    setMood,
     update,
   };
 }
